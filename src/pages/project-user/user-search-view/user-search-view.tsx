@@ -110,7 +110,7 @@ const UserSearchView = () => {
         <h1>Korisnici</h1>
         <Form onSubmit={formik.handleSubmit}>
           <FormField>
-            <label htmlFor="search">Pronadi korisnika projekta</label>
+            <label htmlFor="search">Pronadi korisnika</label>
             <FormContent>
               <input type="text" id="search" {...formik.getFieldProps('search')} />
               <button type="submit">&#x1F50E;</button>
