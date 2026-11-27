@@ -35,9 +35,9 @@ export function Settings() {
       <ContentContainer>
         <DashboardHeader text={t('Settings')} showSubtext={false} />
         <SingleSetting>
-          <HeaderText as="label" htmlFor="language">
-            {t('Choose language')}
-          </HeaderText>
+          <label htmlFor="language">
+            <HeaderText>{t('Choose language')}</HeaderText>
+          </label>
           <SettingsSelect id="language" onChange={onLanguageChange} value={i18n.language}>
             <option value="en">{t('English')}</option>
             <option value="hr"> {t('Croatian')}</option>
