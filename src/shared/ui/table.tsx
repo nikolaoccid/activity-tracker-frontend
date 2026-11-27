@@ -12,27 +12,36 @@ export const TableContainer = styled.div<{ padded?: boolean }>`
   height: 100%;
   padding: ${({ padded }) => (padded ? '10px 25px 0 25px' : '0 25px')};
   overflow-x: auto;
+  container-type: inline-size;
   ${media.phone} {
     padding-left: ${space.lg};
     padding-right: ${space.lg};
   }
 `;
 
+/** Width of the table's own container (sheet or page column) below which rows stack into cards. */
+const DEFAULT_STACK_BELOW = 540;
+
 /**
- * `stackOnMobile`: under 900px each row becomes a card of labelled values (give data cells a `label`).
+ * `stackOnMobile`: when its container is narrower than `stackBelow` px (default 540, tables with few narrow columns can pass less) each row becomes a card of labelled values (give data cells a `label`).
  * `scrollOnMobile`: opt-out with a reason, for a table that must stay a grid; keep it scrollable and focusable.
  * One of the two is required, see `table-guard.test.ts`.
  */
-export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean; scrollOnMobile?: string }>`
+export const Table = styled.table<{
+  fullWidth?: boolean;
+  stackOnMobile?: boolean;
+  scrollOnMobile?: string;
+  stackBelow?: number;
+}>`
   font-family: Axiforma;
   font-size: ${fontSize.sm};
   color: ${colors.textMutedAlt};
   font-weight: normal;
   ${({ fullWidth }) => fullWidth && 'width: 100%;'}
-  ${({ stackOnMobile }) =>
+  ${({ stackOnMobile, stackBelow = DEFAULT_STACK_BELOW }) =>
     stackOnMobile &&
     `
-    ${media.tablet} {
+    @container (max-width: ${stackBelow}px) {
       display: block;
       thead { display: none; }
       tbody { display: block; }

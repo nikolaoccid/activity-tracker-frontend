@@ -18,7 +18,7 @@ export function CategoryStatsTable({ data, columns, limit }: CategoryStatsTableP
   const rows = (limit === undefined ? data : data.slice(0, limit)).filter((c) => c.totalAssociatesPerCategory > 0);
   return (
     <TableContainer>
-      <Table stackOnMobile>
+      <Table stackOnMobile stackBelow={488}>
         <thead>
           <tr>
             <th></th>
