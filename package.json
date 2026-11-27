@@ -25,6 +25,7 @@
     "formik": "^2.4.3",
     "hamburger-react": "^2.5.0",
     "i18next": "^23.10.1",
+    "normalize.css": "^3.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-i18next": "^14.1.0",

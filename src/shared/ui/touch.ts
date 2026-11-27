@@ -6,3 +6,4 @@ const TOUCH = '@media (pointer: coarse), (max-width: 900px)';
 
 export const touchTarget = `${TOUCH} { min-height: 44px; }`;
 export const touchInput = `${TOUCH} { min-height: 44px; font-size: 16px; }`;
+export const touchMinWidth = `${TOUCH} { min-width: 44px; }`;

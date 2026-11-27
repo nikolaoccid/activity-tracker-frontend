@@ -15,6 +15,10 @@ const Container = styled.button`
   justify-content: center;
   width: 124px;
   height: 44px;
+  @media (pointer: fine) and (min-width: 901px) {
+    width: 115px;
+    height: 38px;
+  }
   padding: 0;
   overflow: hidden;
   background-color: #ccc;

@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import { CSSProperties } from 'react';
 import { IconType } from 'react-icons';
 
-import { touchTarget } from './touch.ts';
+import { touchMinWidth, touchTarget } from './touch.ts';
 
 const Button = styled.button`
   display: inline-flex;
@@ -13,8 +13,8 @@ const Button = styled.button`
   border-radius: 4px;
   color: inherit;
   cursor: pointer;
-  min-width: 44px;
   justify-content: center;
+  ${touchMinWidth}
   ${touchTarget}
 `;
 

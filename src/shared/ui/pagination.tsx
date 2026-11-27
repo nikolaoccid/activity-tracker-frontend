@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { touchTarget } from './touch.ts';
+import { touchMinWidth, touchTarget } from './touch.ts';
 
 const PaginationContainer = styled.div`
   display: flex;
@@ -15,7 +15,7 @@ const PaginationContainer = styled.div`
 const PageButton = styled.button<{ active: boolean }>`
   border: 1px solid #e0e9ff;
   padding: 5px 10px;
-  min-width: 44px;
+  ${touchMinWidth}
   ${touchTarget}
   border-radius: 5px;
   background-color: #e0e9ff;

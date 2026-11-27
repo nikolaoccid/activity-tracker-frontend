@@ -13,7 +13,7 @@ const Backdrop = styled.div`
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(37, 54, 64, 0.8);
 `;
 
 /** Side panel on desktop, full-screen sheet on phones. Height follows the visible viewport (dvh), never the page. */
