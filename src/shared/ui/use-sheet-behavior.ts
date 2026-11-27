@@ -5,10 +5,12 @@ const FOCUSABLE =
 
 /**
  * Behaviour of a modal sheet: locks the page scroll behind it, moves focus into it and back out on close,
- * closes on Escape and keeps Tab inside. Spread `onKeyDown` on the panel and attach `panel` to it.
+ * closes on Escape (document-wide) and keeps Tab inside. Spread `onKeyDown` on the panel and attach `panel` to it.
  */
 export function useSheetBehavior(onClose: () => void) {
   const panel = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -21,8 +23,14 @@ export function useSheetBehavior(onClose: () => void) {
     };
   }, []);
 
+  // On the document, so Escape also works when focus fell back to the page (tap on plain text, resize).
+  useEffect(() => {
+    const onEscape = (event: globalThis.KeyboardEvent) => event.key === 'Escape' && close.current();
+    document.addEventListener('keydown', onEscape);
+    return () => document.removeEventListener('keydown', onEscape);
+  }, []);
+
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') return onClose();
     if (event.key !== 'Tab' || !panel.current) return;
     const items = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
     const [first, last] = [items[0], items[items.length - 1]];

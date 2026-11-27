@@ -27,6 +27,14 @@ describe('Sheet', () => {
     expect(onClose).toHaveBeenCalledTimes(3);
   });
 
+  it('closes on Escape when focus fell back to the page', async () => {
+    const onClose = vi.fn();
+    open(onClose);
+    (document.activeElement as HTMLElement).blur();
+    await userEvent.keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   it('keeps the page behind from scrolling while open and restores it after', () => {
     document.body.style.overflow = 'auto';
     const { unmount } = open();
