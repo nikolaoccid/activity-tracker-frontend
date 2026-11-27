@@ -3,6 +3,8 @@ import { dirname, join, normalize, relative, sep } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { sourceFiles } from './test/source-files.ts';
+
 /**
  * Architecture fitness test: the dependency rules from the README, enforced on the real import graph.
  *
@@ -16,14 +18,6 @@ const IMPORT = /(?:from|import)\s+['"](\.[^'"]*)['"]/g;
 interface Edge {
   from: string;
   to: string;
-}
-
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return name === 'codegen' ? [] : sourceFiles(path);
-    return /\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
-  });
 }
 
 function edges(): Edge[] {

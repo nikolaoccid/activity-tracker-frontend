@@ -1,22 +1,15 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { sourceFiles } from '../../test/source-files.ts';
 import en from './locale/en.json';
 import hr from './locale/hr.json';
 
 const SRC = join(process.cwd(), 'src');
 const enKeys = Object.keys(en.translation);
 const hrKeys = Object.keys(hr.translation);
-
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return name === 'codegen' ? [] : sourceFiles(path);
-    return /\.(ts|tsx)$/.test(name) && !/\.test\.tsx?$/.test(name) ? [path] : [];
-  });
-}
 
 /** Keys passed to t(...) / i18n.t(...) as plain string literals. */
 function usedKeys(): Map<string, string> {

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelectedSchoolYear } from '../../school-year';
 import { navEnum } from '../model/dashboard-sections.ts';
 
-export const HeaderTitle = styled.span<{ active: boolean }>`
+const HeaderTitle = styled.span<{ active: boolean }>`
   font-family: Axiforma;
   font-weight: bold;
   font-size: 14px;

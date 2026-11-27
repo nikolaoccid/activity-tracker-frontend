@@ -9,11 +9,3 @@ export function toastSuccess(text: string) {
 export function toastError(text: string) {
   toast.error(text, { position: 'top-right' });
 }
-
-export function toastWarn(text: string) {
-  toast.warn(text, { position: 'top-right' });
-}
-
-export function toastInfo(text: string) {
-  toast.info(text, { position: 'top-right' });
-}

@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
-import { MdDelete } from 'react-icons/md';
 
 import { UserRequestResponse } from '../../../shared/api';
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 
 const statusColor = (status: UserRequestResponse['userRequestStatus']) =>
@@ -53,12 +52,7 @@ export function RequestTable({ requests, onEdit, onDelete }: RequestTableProps) 
                 {request.userRequestCostPerUnit}
               </TableData>
               <Icon>
-                <IconButton
-                  icon={MdDelete}
-                  label={t('Delete')}
-                  onClick={() => onDelete(request.id)}
-                  style={{ margin: '10px' }}
-                />
+                <DeleteButton onClick={() => onDelete(request.id)} style={{ margin: '10px' }} />
               </Icon>
             </TableRow>
           ))}

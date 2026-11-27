@@ -2,11 +2,14 @@ import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
+import { useNavigate } from 'react-router-dom';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { ErrorState } from '../../../shared/ui/error-state.tsx';
 import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { SearchField } from '../../../shared/ui/search-field.tsx';
+import { useSelectedSchoolYear } from '../../school-year';
+import { useListScreen } from '../hooks/use-list-screen.ts';
 import { DashboardHeader } from './dashboard-header.tsx';
 import { ContentContainer, DashboardContainer } from './layout.tsx';
 import { Navigation } from './navigation.tsx';
@@ -18,25 +21,23 @@ const Records = styled.span`
   font-weight: 400;
 `;
 
+type ListState = ReturnType<typeof useListScreen>['list'];
+
 interface ListScreenProps {
   /** Text in the top bar. */
   headerText: string;
   /** Heading above the toolbar. */
   title: string;
   addLabel: string;
-  onAdd: () => void;
+  /** Where "Add" goes, relative to the selected school year, e.g. `users/new`. */
+  addTo: string;
   addIcon?: IconType;
-  onSearch: (query: string) => void;
+  /** What `useListScreen` returns as `list`: search, paging and the query behind the table. */
+  list: ListState;
   /** True right after the caller reset the query, so the search box empties too. */
   clearSearch?: boolean;
   /** Extra controls rendered before the search box, e.g. a filter select. */
   toolbar?: ReactNode;
-  totalItems?: number;
-  totalPages?: number;
-  currentPage: number;
-  onPageChange: (page: number) => void;
-  /** The list's query: when it failed, an error with a retry replaces the table. */
-  query?: { error: unknown; refetch: () => unknown };
   /** The table or list itself. */
   children: ReactNode;
 }
@@ -44,6 +45,8 @@ interface ListScreenProps {
 /** Page frame shared by every paginated, searchable list: navigation, header, toolbar, records count, pager. */
 export function ListScreen(props: ListScreenProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { data: schoolYear } = useSelectedSchoolYear();
   return (
     <DashboardContainer>
       <Navigation />
@@ -53,23 +56,27 @@ export function ListScreen(props: ListScreenProps) {
           <HeaderTitle>{props.title}</HeaderTitle>
           <RowContainer>
             {props.toolbar}
-            <SearchField onSearch={props.onSearch} clearSearch={props.clearSearch} />
-            <AddNewButton text={props.addLabel} onClick={props.onAdd} Icon={props.addIcon} />
+            <SearchField onSearch={props.list.onSearch} clearSearch={props.clearSearch} />
+            <AddNewButton
+              text={props.addLabel}
+              onClick={() => navigate(`/${schoolYear?.startYear}/${props.addTo}`)}
+              Icon={props.addIcon}
+            />
           </RowContainer>
           <Records>
-            {props.totalItems} {t('records found')}
+            {props.list.totalItems} {t('records found')}
           </Records>
         </UsersHeader>
         <Divider />
-        {props.query?.error ? (
-          <ErrorState error={props.query.error} onRetry={() => props.query?.refetch()} />
+        {props.list.query.error ? (
+          <ErrorState error={props.list.query.error} onRetry={() => props.list.query.refetch()} />
         ) : (
           props.children
         )}
         <Pagination
-          totalPages={props.totalPages ?? 0}
-          currentPage={props.currentPage}
-          setCurrentPage={props.onPageChange}
+          totalPages={props.list.totalPages ?? 0}
+          currentPage={props.list.currentPage}
+          setCurrentPage={props.list.onPageChange}
         />
       </ContentContainer>
     </DashboardContainer>

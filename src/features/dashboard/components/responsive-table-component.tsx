@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
 import { HeaderData, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { legacyColumns } from '../model/category-columns.ts';
+import { CategoryColumnCells, CategoryColumnHeaders } from './category-column-cells.tsx';
 
 const ZebraRow = styled(TableRow)`
   color: #252424;
@@ -22,22 +24,14 @@ export const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStat
         <thead>
           <tr>
             <HeaderData>{t('Category')}</HeaderData>
-            <HeaderData>{t('Associates in category')}</HeaderData>
-            <HeaderData>{t('Free activities')}</HeaderData>
-            <HeaderData>{t('Paid activities')}</HeaderData>
-            <HeaderData>{t('Users on free activities')}</HeaderData>
-            <HeaderData>{t('Users on paid activities')}</HeaderData>
+            <CategoryColumnHeaders columns={legacyColumns} />
           </tr>
         </thead>
         <tbody>
           {data.map((item) => (
             <ZebraRow key={item.categoryName}>
               <TableData>{item.categoryName}</TableData>
-              <TableData label={t('Associates in category')}>{item.totalAssociatesPerCategory}</TableData>
-              <TableData label={t('Free activities')}>{item.totalFreeActivities}</TableData>
-              <TableData label={t('Paid activities')}>{item.totalPaidActivities}</TableData>
-              <TableData label={t('Users on free activities')}>{item.usersAttendingFreeActivities}</TableData>
-              <TableData label={t('Users on paid activities')}>{item.usersAttendingPaidActivities}</TableData>
+              <CategoryColumnCells category={item} columns={legacyColumns} />
             </ZebraRow>
           ))}
         </tbody>

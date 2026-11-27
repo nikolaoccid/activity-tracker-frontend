@@ -1,8 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import i18n from 'i18next';
+import { useQuery } from '@tanstack/react-query';
 
 import { CreateStudentOnSchoolYearDto, queryRoots, StudentOnSchoolYearResponse } from '../../../shared/api';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
+import { useResourceMutation } from '../../../shared/api/use-resource-mutation.ts';
 import { createEnrollment, enrollmentKeys, getEnrollment, updateEnrollment } from '../api/enrollment.api.ts';
 import { projectUserKeys } from '../api/project-user.api.ts';
 
@@ -15,44 +14,29 @@ export function useEnrollment(userId: number | undefined, schoolYearId: number |
   });
 }
 
-function useInvalidateEnrollmentData() {
-  const queryClient = useQueryClient();
-  return () =>
-    Promise.all(
-      [projectUserKeys.all, enrollmentKeys.all, [queryRoots.statistics]].map((key) =>
-        queryClient.invalidateQueries(key),
-      ),
-    );
-}
+/** An enrollment change also moves the user lists and the statistics. */
+const STALE_WITH_ENROLLMENT = [projectUserKeys.all, enrollmentKeys.all, [queryRoots.statistics]];
 
 export type EnrollmentForm = Pick<CreateStudentOnSchoolYearDto, 'sourceSystem' | 'protectionType' | 'dateOfEnrollment'>;
 
 /** Enrolls a user in a school year: creates the enrollment, or re-activates and updates an existing one. */
-export function useEnrollUser(userId: number, schoolYearId: number) {
-  const invalidate = useInvalidateEnrollmentData();
-  return useMutation({
+export const useEnrollUser = (userId: number, schoolYearId: number) =>
+  useResourceMutation({
     mutationFn: ({ existing, form }: { existing?: StudentOnSchoolYearResponse | null; form: EnrollmentForm }) =>
       existing
         ? updateEnrollment(existing.id, { id: existing.id, status: 'active', ...form })
         : createEnrollment({ userId, schoolYearId, status: 'active', ...form }),
-    onSuccess: async () => {
-      await invalidate();
-      toastSuccess(i18n.t('Successfully enrolled on the academic year.'));
-    },
-    onError: () => toastError(i18n.t('The user was not enrolled on the academic year')),
+    invalidate: STALE_WITH_ENROLLMENT,
+    success: 'Successfully enrolled on the academic year.',
+    error: 'The user was not enrolled on the academic year',
   });
-}
 
 /** Marks an enrollment inactive. */
-export function useUnenrollUser() {
-  const invalidate = useInvalidateEnrollmentData();
-  return useMutation({
+export const useUnenrollUser = () =>
+  useResourceMutation({
     mutationFn: (enrollment: StudentOnSchoolYearResponse) =>
       updateEnrollment(enrollment.id, { id: enrollment.id, status: 'inactive' }),
-    onSuccess: async () => {
-      await invalidate();
-      toastSuccess(i18n.t('The user was successfully updated for the academic year.'));
-    },
-    onError: () => toastError(i18n.t('The user was not updated for the academic year')),
+    invalidate: STALE_WITH_ENROLLMENT,
+    success: 'The user was successfully updated for the academic year.',
+    error: 'The user was not updated for the academic year',
   });
-}

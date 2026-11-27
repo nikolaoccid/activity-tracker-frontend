@@ -7,4 +7,4 @@ export type * from './codegen';
 export { ApiError, type ApiErrorKind, isApiError } from './errors.ts';
 export { queryRoots } from './query-roots.ts';
 export { request } from './request.ts';
-export { clearSession, getToken, onSessionExpired, readSession, saveSession } from './session.ts';
+export { clearSession, onSessionExpired, readSession, saveSession } from './session.ts';

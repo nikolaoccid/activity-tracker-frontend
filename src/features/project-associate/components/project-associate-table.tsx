@@ -1,17 +1,14 @@
-import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
-import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { GridLoader } from 'react-spinners';
 
 import { ProjectAssociateResponse } from '../../../shared/api';
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { EditButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, RowLink, Table, TableContainer, TableData, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 
 export function ProjectAssociateTable({ associates }: { associates: ProjectAssociateResponse[] }) {
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: schoolYear, isLoading } = useSelectedSchoolYear();
   const onEditClick = (club: ProjectAssociateResponse) =>
@@ -49,7 +46,7 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
                 {club.mobilePhone}
               </TableData>
               <Icon>
-                <IconButton icon={MdEdit} label={t('Edit')} onClick={() => onEditClick(club)} />
+                <EditButton onClick={() => onEditClick(club)} />
               </Icon>
             </TableRow>
           ))}

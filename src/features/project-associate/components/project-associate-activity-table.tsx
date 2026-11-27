@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
-import { MdDelete } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
 import { AssociateActivityResponse } from '../../../shared/api';
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { formatPrice } from '../../../shared/utils/format-price.ts';
@@ -46,12 +45,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
                 {formatPrice(activity.activityPrice, t('Free'))}
               </TableData>
               <Icon>
-                <IconButton
-                  icon={MdDelete}
-                  label={t('Delete')}
-                  onClick={() => deleteActivity(activity.id)}
-                  style={{ margin: '10px' }}
-                />
+                <DeleteButton onClick={() => deleteActivity(activity.id)} style={{ margin: '10px' }} />
               </Icon>
             </TableRow>
           ))}

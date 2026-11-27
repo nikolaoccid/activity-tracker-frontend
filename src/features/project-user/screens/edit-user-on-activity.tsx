@@ -1,9 +1,10 @@
-import { FormikProvider, useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { Button, CenterContent, Form } from '../../../shared/ui/common-styles.ts';
-import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { ReadOnlyField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { StatusSelect } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { useActivityEnrollments, useUpdateActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
@@ -52,34 +53,22 @@ export function EditUserOnActivity() {
   const disableUnenrollmentDate = formik.values.activityStatus !== 'inactive';
 
   return (
-    <>
-      <FormikProvider value={formik}>
-        <Form onSubmit={formik.handleSubmit}>
-          <ReadOnlyField id="activityInfo" label={t('Activity')} value={associateInfo} />
-          <ReadOnlyField id="userInfo" label={t('User')} value={projectUserInfo} />
+    <FormScreen formik={formik} bare>
+      <ReadOnlyField id="activityInfo" label={t('Activity')} value={associateInfo} />
+      <ReadOnlyField id="userInfo" label={t('User')} value={projectUserInfo} />
 
-          <SelectField name="activityStatus" label={t('Status')}>
-            <option value="active">{t('Active')}</option>
-            <option value="pending">{t('Pending')}</option>
-            <option value="inactive">{t('Inactive')}</option>
-          </SelectField>
+      <StatusSelect name="activityStatus" />
 
-          <TextField name="actualActivityCost" label={t('Actual activity price (EUR)')} type="number" />
+      <TextField name="actualActivityCost" label={t('Actual activity price (EUR)')} type="number" />
 
-          <TextField name="enrollmentDate" label={t('Enrollment date')} type="date" />
+      <TextField name="enrollmentDate" label={t('Enrollment date')} type="date" />
 
-          <TextField
-            name="unenrollmentDate"
-            label={t('Activity withdrawal date')}
-            type="date"
-            disabled={disableUnenrollmentDate}
-          />
-
-          <CenterContent>
-            <Button type="submit">{t('Confirm')}</Button>
-          </CenterContent>
-        </Form>
-      </FormikProvider>
-    </>
+      <TextField
+        name="unenrollmentDate"
+        label={t('Activity withdrawal date')}
+        type="date"
+        disabled={disableUnenrollmentDate}
+      />
+    </FormScreen>
   );
 }

@@ -1,102 +1,35 @@
-import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { useSelectedSchoolYear } from '../../school-year';
 import { HeaderTitle } from '../../shell';
 import { useAssociateStatistics, useProjectUserStatistics } from '../hooks/use-statistics.ts';
-import { DashboardSingleWidget } from './dashboard-single-widget.tsx';
-import { OverviewActivityTable } from './overview-activity-table.tsx';
-import { PieChartComponent } from './pie-chart-component.tsx';
-const Row = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 30px;
+import { overviewColumns } from '../model/category-columns.ts';
+import { overviewWidgets } from '../model/widgets.ts';
+import { CategoryStatsTable } from './category-stats-table.tsx';
+import { Column, Container, Row } from './dashboard-layout.styles.ts';
+import { SourceSystemPie } from './user-pies.tsx';
+import { WidgetRow } from './widget-row.tsx';
 
-  @media (max-width: 900px) {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 50px;
-  }
-`;
-const Column = styled.div<{ gap?: string }>`
-  display: flex;
-  flex-direction: column;
-  width: 50%;
-  gap: ${(props) => props.gap ?? ''};
-  @media (max-width: 900px) {
-    width: 100%;
-  }
-`;
-const Container = styled.div<{ show: boolean }>`
-  display: ${(props) => (props.show ? 'flex' : 'none')};
-  flex-direction: column;
-  gap: 30px;
-`;
+/** The dashboard's first tab: headline figures, where users come from, and the top categories. */
 export function Overview({ show }: { show: boolean }) {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
-  const { data: associateStatistics } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
-  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: associates } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: users } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
 
   return (
     <Container show={show}>
+      <WidgetRow widgets={overviewWidgets({ t, users, associates })} />
       <Row>
-        {projectUserStatistics && (
-          <DashboardSingleWidget
-            type={'Value'}
-            title={t('Estimated project value')}
-            value={projectUserStatistics?.estimatedProjectValue}
-            euro={true}
-          />
-        )}
-        {projectUserStatistics && (
-          <DashboardSingleWidget
-            type={'Value2'}
-            title={t('Real project costs')}
-            value={projectUserStatistics?.realProjectCosts}
-            euro={true}
-          />
-        )}
-        {associateStatistics && (
-          <DashboardSingleWidget
-            type={'Associate'}
-            title={t('Total project associates')}
-            value={associateStatistics[0]?.totalAssociates}
-          />
-        )}
-        {projectUserStatistics && (
-          <DashboardSingleWidget
-            type={'Activity'}
-            title={t('Total activities')}
-            value={projectUserStatistics?.associatesTotalActivities}
-          />
-        )}
-        {projectUserStatistics && (
-          <>
-            <DashboardSingleWidget type={'Users'} title={t('Total users')} value={projectUserStatistics.totalUsers} />
-          </>
-        )}
-      </Row>
-
-      <Row>
-        {projectUserStatistics && (
+        {users && (
           <Column>
             <HeaderTitle>{t('User source system')}</HeaderTitle>
-            <PieChartComponent
-              data={[
-                { name: t('Social welfare'), value: projectUserStatistics.sourceSystems.czss },
-                {
-                  name: t('Family center'),
-                  value: projectUserStatistics.sourceSystems.obiteljskicentar,
-                },
-              ]}
-            />
+            <SourceSystemPie users={users} />
           </Column>
         )}
         <Column gap="2vw">
           <HeaderTitle>{t('Associates and users by categories')}</HeaderTitle>
-          {associateStatistics && <OverviewActivityTable data={associateStatistics} />}
+          {associates && <CategoryStatsTable data={associates} columns={overviewColumns} limit={10} />}
         </Column>
       </Row>
     </Container>

@@ -1,8 +1,7 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import i18n from 'i18next';
+import { useQuery } from '@tanstack/react-query';
 
 import { CreateUserRequestDto, UpdateUserRequestDto, UserRequestResponse } from '../../../shared/api';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
+import { useResourceMutation } from '../../../shared/api/use-resource-mutation.ts';
 import {
   createUserRequest,
   deleteUserRequest,
@@ -28,29 +27,23 @@ export function splitRequests(requests: UserRequestResponse[] | undefined) {
   };
 }
 
-function useUserRequestMutation<TVariables>(
-  mutationFn: (variables: TVariables) => Promise<unknown>,
-  successMessage: string,
-) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries(userRequestKeys.all);
-      toastSuccess(i18n.t(successMessage));
-    },
-    onError: () => toastError(i18n.t('Error, try again')),
-  });
-}
-
 export const useCreateUserRequest = () =>
-  useUserRequestMutation((request: CreateUserRequestDto) => createUserRequest(request), 'Operation successful');
+  useResourceMutation({
+    mutationFn: (request: CreateUserRequestDto) => createUserRequest(request),
+    invalidate: [userRequestKeys.all],
+    success: 'Operation successful',
+  });
 
 export const useUpdateUserRequest = () =>
-  useUserRequestMutation(
-    ({ id, changes }: { id: number; changes: UpdateUserRequestDto }) => updateUserRequest(id, changes),
-    'Operation successful',
-  );
+  useResourceMutation({
+    mutationFn: ({ id, changes }: { id: number; changes: UpdateUserRequestDto }) => updateUserRequest(id, changes),
+    invalidate: [userRequestKeys.all],
+    success: 'Operation successful',
+  });
 
 export const useDeleteUserRequest = () =>
-  useUserRequestMutation((id: number) => deleteUserRequest(id), 'Request deleted');
+  useResourceMutation({
+    mutationFn: (id: number) => deleteUserRequest(id),
+    invalidate: [userRequestKeys.all],
+    success: 'Request deleted',
+  });

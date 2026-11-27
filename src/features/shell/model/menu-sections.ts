@@ -7,7 +7,7 @@ import { IoMdHome, IoMdSettings } from 'react-icons/io';
 import { IoLogOut } from 'react-icons/io5';
 import { MdOutlineSportsSoccer } from 'react-icons/md';
 
-export interface MenuItem {
+interface MenuItem {
   name: string;
   icon: IconType;
   /** Matched against the current path to highlight the item. */

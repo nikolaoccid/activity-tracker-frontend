@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
-import { MdDelete } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
 import { StudentOnActivityDetailResponse } from '../../../shared/api';
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
@@ -73,9 +72,7 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
                   {croatianDateFormat(activity?.unenrollmentDate, true)}
                 </TableData>
                 <Icon>
-                  <IconButton
-                    icon={MdDelete}
-                    label={t('Delete')}
+                  <DeleteButton
                     onClick={() =>
                       studentOnSchoolYear?.status === 'active' ? removeActivityEnrollment(activity.id) : undefined
                     }

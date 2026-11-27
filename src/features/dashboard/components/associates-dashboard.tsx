@@ -1,66 +1,23 @@
-import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { useSelectedSchoolYear } from '../../school-year';
 import { useAssociateStatistics, useProjectUserStatistics } from '../hooks/use-statistics.ts';
-import { AssociatesDashboardTable } from './associates-dashboard-table.tsx';
-import { DashboardSingleWidget } from './dashboard-single-widget.tsx';
-
-const Container = styled.div<{ show: boolean }>`
-  display: ${(props) => (props.show ? 'flex' : 'none')};
-  flex-direction: column;
-  gap: 30px;
-`;
-const Row = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 30px;
-
-  @media (max-width: 900px) {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 50px;
-  }
-`;
+import { associatesTabColumns } from '../model/category-columns.ts';
+import { associatesTabWidgets } from '../model/widgets.ts';
+import { CategoryStatsTable } from './category-stats-table.tsx';
+import { Container, Row } from './dashboard-layout.styles.ts';
+import { WidgetRow } from './widget-row.tsx';
 export function AssociatesDashboard({ show }: { show: boolean }) {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
   const { data: associateStatistics } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
-  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: users } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
 
   return (
     <Container show={show}>
+      <WidgetRow widgets={associatesTabWidgets({ t, users, associates: associateStatistics })} />
       <Row>
-        {associateStatistics && (
-          <DashboardSingleWidget
-            type={'Value'}
-            title={t('Total project associates')}
-            value={associateStatistics[0]?.totalAssociates}
-          />
-        )}
-        {projectUserStatistics && (
-          <>
-            <DashboardSingleWidget
-              type={'Activity'}
-              title={t('Total associates activities')}
-              value={projectUserStatistics?.associatesTotalActivities}
-            />
-            <DashboardSingleWidget
-              type={'Users'}
-              title={t('Active activities')}
-              value={projectUserStatistics.associatesActiveActivities}
-            />
-            <DashboardSingleWidget
-              type={'Associate'}
-              title={t('Inactive activities')}
-              value={projectUserStatistics.associatesInactiveActivities}
-            />
-          </>
-        )}
-      </Row>
-      <Row>
-        <AssociatesDashboardTable data={associateStatistics ?? []} />
+        <CategoryStatsTable data={associateStatistics ?? []} columns={associatesTabColumns} />
       </Row>
     </Container>
   );

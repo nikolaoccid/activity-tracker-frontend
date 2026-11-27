@@ -1,11 +1,11 @@
-import { FormikProvider, useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 
-import { CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
@@ -40,41 +40,31 @@ export const EnrollStudentOnSchoolYear = () => {
   }
 
   return (
-    <PageContainer>
-      <CenterContent>
-        <FormikProvider value={formik}>
-          <Form onSubmit={formik.handleSubmit}>
-            <ReadOnlyField
-              id="childName"
-              label={t("Child's full name")}
-              value={`${projectUser?.childName} ${projectUser?.childSurname}`}
-            />
+    <FormScreen formik={formik} submit={<button type="submit">{t('Confirm')}</button>}>
+      <ReadOnlyField
+        id="childName"
+        label={t("Child's full name")}
+        value={`${projectUser?.childName} ${projectUser?.childSurname}`}
+      />
 
-            <SelectField name="sourceSystem" label={t('User source system')}>
-              <option defaultChecked value="">
-                {t('Choose source system')}
-              </option>
-              <option value="czss">{t('Social welfare')}</option>
-              <option value="obiteljskicentar">{t('Family center')}</option>
-            </SelectField>
+      <SelectField name="sourceSystem" label={t('User source system')}>
+        <option defaultChecked value="">
+          {t('Choose source system')}
+        </option>
+        <option value="czss">{t('Social welfare')}</option>
+        <option value="obiteljskicentar">{t('Family center')}</option>
+      </SelectField>
 
-            <SelectField name="protectionType" label={t('Enrollment basis')}>
-              <option defaultChecked value="">
-                {t('Choose enrollment basis')}
-              </option>
-              <option value="zmn">{t('ZMN')}</option>
-              <option value="preporuka">{t('Recommendation')}</option>
-              <option value="udomiteljstvo">{t('Foster parents')}</option>
-            </SelectField>
+      <SelectField name="protectionType" label={t('Enrollment basis')}>
+        <option defaultChecked value="">
+          {t('Choose enrollment basis')}
+        </option>
+        <option value="zmn">{t('ZMN')}</option>
+        <option value="preporuka">{t('Recommendation')}</option>
+        <option value="udomiteljstvo">{t('Foster parents')}</option>
+      </SelectField>
 
-            <TextField name="dateOfEnrollment" label={t('Enrollment date')} type="date" />
-
-            <CenterContent>
-              <button type="submit">{t('Confirm')}</button>
-            </CenterContent>
-          </Form>
-        </FormikProvider>
-      </CenterContent>
-    </PageContainer>
+      <TextField name="dateOfEnrollment" label={t('Enrollment date')} type="date" />
+    </FormScreen>
   );
 };

@@ -1,11 +1,12 @@
-import { FormikProvider, useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
 
-import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
-import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { TextField } from '../../../shared/ui/form-fields.tsx';
+import { StatusSelect } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useSchoolYear } from '../../school-year';
 import { useActivity } from '../hooks/use-activity.ts';
@@ -45,25 +46,11 @@ export function ManageActivity() {
   }
 
   return (
-    <PageContainer>
-      <CenterContent>
-        <FormikProvider value={formik}>
-          <Form onSubmit={formik.handleSubmit}>
-            <TextField name="activityName" label={t('Activity name')} />
-            <TextField name="activityPrice" label={t('Activity price (EUR)')} type="number" />
+    <FormScreen formik={formik}>
+      <TextField name="activityName" label={t('Activity name')} />
+      <TextField name="activityPrice" label={t('Activity price (EUR)')} type="number" />
 
-            <SelectField name="activityStatus" label={t('Status')}>
-              <option value="active">{t('Active')}</option>
-              <option value="pending">{t('Pending')}</option>
-              <option value="inactive">{t('Inactive')}</option>
-            </SelectField>
-
-            <CenterContent>
-              <Button type="submit">{t('Confirm')}</Button>
-            </CenterContent>
-          </Form>
-        </FormikProvider>
-      </CenterContent>
-    </PageContainer>
+      <StatusSelect name="activityStatus" />
+    </FormScreen>
   );
 }

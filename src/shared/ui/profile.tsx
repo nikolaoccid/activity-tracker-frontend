@@ -28,7 +28,7 @@ export const HeaderContainer = styled.div`
   gap: 10px;
 `;
 
-export const ProfileItem = styled.div`
+const ProfileItem = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -36,13 +36,13 @@ export const ProfileItem = styled.div`
   margin: 5px 0;
 `;
 
-export const Label = styled.span`
+const Label = styled.span`
   font-weight: bold;
   font-size: 14px;
 `;
 
 /** An empty value shows an en dash, so a label is never left dangling. */
-export const Value = styled.span`
+const Value = styled.span`
   font-weight: normal;
   font-size: 14px;
   min-width: 0;

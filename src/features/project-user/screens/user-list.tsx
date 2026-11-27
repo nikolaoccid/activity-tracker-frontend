@@ -1,12 +1,12 @@
 import styled from '@emotion/styled';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { useSelectedSchoolYear } from '../../school-year';
-import { ListScreen } from '../../shell';
-import { UserListItem } from '../api/project-user.api.ts';
+import { ListScreen, useListScreen } from '../../shell';
 import { UsersTable } from '../components/user-table.tsx';
+import { useUsers } from '../hooks/use-users.ts';
 
 const Select = styled.select`
   font-family: Axiforma;
@@ -24,58 +24,39 @@ const Select = styled.select`
   ${touchInput}
 `;
 
-interface UserListProps {
-  usersQuery: { error: unknown; refetch: () => unknown };
-  users: { items: UserListItem[]; meta: { totalItems: number; totalPages: number } } | undefined;
-  onScopeChange: (scope: 'all' | 'enrolled') => void;
-  onSearch: (query: string) => void;
-  searchQuery: string;
-  page: number;
-  onPageChange: (page: number) => void;
-}
-
-export function UserList({
-  usersQuery,
-  users,
-  onScopeChange,
-  onSearch,
-  searchQuery,
-  page,
-  onPageChange,
-}: UserListProps) {
+/** The users list with its "all users / enrolled in this year" filter. */
+export function UserList() {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
-  const navigate = useNavigate();
+  const [scope, setScope] = useState<'all' | 'enrolled'>('all');
+  const useUsersOfScope = (page: number, query: string) =>
+    useUsers({ page, query, scope, schoolYearId: schoolYear?.id ?? 0 });
+  const { items, search, searchText, list } = useListScreen(useUsersOfScope);
 
   return (
     <ListScreen
       headerText={t('Manage users')}
       title={t('Users list')}
       addLabel={t('Add user')}
-      onAdd={() => navigate(`/${schoolYear?.startYear}/users/new`)}
-      onSearch={onSearch}
-      clearSearch={searchQuery === ''}
+      addTo="users/new"
+      list={list}
+      clearSearch={searchText === ''}
       toolbar={
         <Select
           name="users"
           id="user-select"
           aria-label={t('Users list')}
           onChange={(event) => {
-            onScopeChange(event.target.value === 'enrolled' ? 'enrolled' : 'all');
-            onSearch('');
+            setScope(event.target.value === 'enrolled' ? 'enrolled' : 'all');
+            search('');
           }}
         >
           <option value="all">{t('All users')}</option>
           <option value="enrolled">{t('Users enrolled on the academic year')}</option>
         </Select>
       }
-      totalItems={users?.meta.totalItems}
-      totalPages={users?.meta.totalPages}
-      currentPage={page}
-      onPageChange={onPageChange}
-      query={usersQuery}
     >
-      <UsersTable users={users?.items ?? []} />
+      <UsersTable users={items} />
     </ListScreen>
   );
 }

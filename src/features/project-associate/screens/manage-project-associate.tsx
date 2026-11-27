@@ -1,11 +1,12 @@
-import { FormikProvider, useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 
-import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { StatusSelect } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategoryOptions } from '../../category';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
@@ -48,42 +49,28 @@ export function ManageProjectAssociate() {
     return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
   }
   return (
-    <PageContainer>
-      <CenterContent>
-        <FormikProvider value={formik}>
-          <Form onSubmit={formik.handleSubmit}>
-            <TextField name="clubName" label={t('Club name')} />
+    <FormScreen formik={formik}>
+      <TextField name="clubName" label={t('Club name')} />
 
-            <TextField name="email" label={t('Email')} type="email" />
-            <TextField name="mobilePhone" label={t('Phone number')} type="tel" />
+      <TextField name="email" label={t('Email')} type="email" />
+      <TextField name="mobilePhone" label={t('Phone number')} type="tel" />
 
-            <TextField name="contactPerson" label={t('Contact person')} />
+      <TextField name="contactPerson" label={t('Contact person')} />
 
-            <TextField name="address" label={t('Address')} />
+      <TextField name="address" label={t('Address')} />
 
-            <TextField name="city" label={t('City')} />
+      <TextField name="city" label={t('City')} />
 
-            <SelectField name="projectAssociateStatus" label={t('Status')}>
-              <option value="active">{t('Active')}</option>
-              <option value="pending">{t('Pending')}</option>
-              <option value="inactive">{t('Inactive')}</option>
-            </SelectField>
+      <StatusSelect name="projectAssociateStatus" />
 
-            <SelectField name="categoryId" label={t('Category')}>
-              <option value="">{t('Choose the category')}</option>
-              {categories?.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.categoryName}
-                </option>
-              ))}
-            </SelectField>
-
-            <CenterContent>
-              <Button type="submit">{t('Confirm')}</Button>
-            </CenterContent>
-          </Form>
-        </FormikProvider>
-      </CenterContent>
-    </PageContainer>
+      <SelectField name="categoryId" label={t('Category')}>
+        <option value="">{t('Choose the category')}</option>
+        {categories?.map((category) => (
+          <option key={category.id} value={category.id}>
+            {category.categoryName}
+          </option>
+        ))}
+      </SelectField>
+    </FormScreen>
   );
 }

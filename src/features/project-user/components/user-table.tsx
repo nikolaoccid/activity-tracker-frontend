@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
-import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { EditButton } from '../../../shared/ui/row-actions.tsx';
 import { Icon, RowLink, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
 import { useSelectedSchoolYear } from '../../school-year';
@@ -39,11 +38,7 @@ export function UsersTable({ users }: { users: UserListItem[] }) {
                 {croatianDateFormat(user.dateOfBirth)}
               </TableData>
               <Icon>
-                <IconButton
-                  icon={MdEdit}
-                  label={t('Edit')}
-                  onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}/edit`)}
-                />
+                <EditButton onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}/edit`)} />
               </Icon>
             </TableRow>
           ))}

@@ -1,5 +1,4 @@
-import styled from '@emotion/styled';
-import { FormikProvider, useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
@@ -8,19 +7,13 @@ import type {
   CreateUserRequestDtoUserRequestCategoryEnum,
   CreateUserRequestDtoUserRequestStatusEnum,
 } from '../../../shared/api';
-import { Button, CenterContent } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 import { requestSchema } from '../model/request-schema.ts';
-export const Form = styled.form`
-  display: flex;
-  flex-direction: column;
-  gap: 45px;
-  width: 90%;
-`;
 export function AddEditRequestView() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -73,33 +66,27 @@ export function AddEditRequestView() {
     return <Spinner SpinnerComponent={RiseLoader} color={'#2196f3'} />;
   }
   return (
-    <FormikProvider value={formik}>
-      <Form onSubmit={formik.handleSubmit}>
-        <TextField name="userRequestTitle" label={t('Title')} />
+    <FormScreen formik={formik} bare>
+      <TextField name="userRequestTitle" label={t('Title')} />
 
-        <TextField name="userRequestDescription" label={t('Description')} />
+      <TextField name="userRequestDescription" label={t('Description')} />
 
-        <TextField name="userRequestQuantity" label={t('Quantity')} type="number" />
+      <TextField name="userRequestQuantity" label={t('Quantity')} type="number" />
 
-        <TextField name="userRequestCostPerUnit" label={t('Price per unit')} type="number" />
+      <TextField name="userRequestCostPerUnit" label={t('Price per unit')} type="number" />
 
-        <TextField name="userRequestStoreInfo" label={t('Store')} />
+      <TextField name="userRequestStoreInfo" label={t('Store')} />
 
-        <SelectField name="userRequestStatus" label={t('Status')}>
-          <option value="approved">{t('Approved')}</option>
-          <option value="pending">{t('Pending')}</option>
-          <option value="rejected">{t('Rejected')}</option>
-        </SelectField>
+      <SelectField name="userRequestStatus" label={t('Status')}>
+        <option value="approved">{t('Approved')}</option>
+        <option value="pending">{t('Pending')}</option>
+        <option value="rejected">{t('Rejected')}</option>
+      </SelectField>
 
-        <SelectField name="userRequestCategory" label={t('Category')}>
-          <option value="sportsequipment">{t('Sports equipment')}</option>
-          <option value="other">{t('Other')}</option>
-        </SelectField>
-
-        <CenterContent>
-          <Button type="submit">{t('Confirm')}</Button>
-        </CenterContent>
-      </Form>
-    </FormikProvider>
+      <SelectField name="userRequestCategory" label={t('Category')}>
+        <option value="sportsequipment">{t('Sports equipment')}</option>
+        <option value="other">{t('Other')}</option>
+      </SelectField>
+    </FormScreen>
   );
 }

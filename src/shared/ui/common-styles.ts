@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { Link } from 'react-router-dom';
 
 import { touchInput, touchTarget } from './touch.ts';
 
@@ -43,21 +42,6 @@ export const Button = styled.button<{ backgroundColor?: string }>`
   ${touchTarget}
 `;
 
-export const SecondaryButton = styled.button`
-  background-color: #f39e21;
-  font-weight: 800;
-  font-family: Axiforma, sans-serif;
-  text-transform: uppercase;
-  border-radius: 4px;
-  padding: 20px 35px;
-  color: white;
-  &:disabled {
-    background-color: lightgray;
-    color: #4a4a4a;
-  }
-  ${touchTarget}
-`;
-
 export const CenterContent = styled.div`
   display: flex;
   flex-direction: column;
@@ -67,32 +51,17 @@ export const CenterContent = styled.div`
   gap: 15px;
 `;
 
-export const AlignRight = styled.div`
-  display: flex;
-  width: 100%;
-  justify-content: flex-end;
-`;
-
-export const NavLink = styled(Link)`
-  color: black;
-  text-decoration: none;
-  margin-left: 1rem;
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-
 export const FormField = styled.div`
   display: flex;
   flex-direction: column;
   flex: 1;
   gap: 10px;
 `;
-export const Form = styled.form`
+export const Form = styled.form<{ wide?: boolean }>`
   display: flex;
   flex-direction: column;
   gap: 45px;
-  width: 90%;
+  width: ${({ wide }) => (wide ? '100%' : '90%')};
 `;
 
 export const FormError = styled.div`
@@ -107,9 +76,4 @@ export const ProfileSubmenu = styled.div`
   align-items: center;
   gap: 30px;
   width: 100%;
-`;
-export const HalfWidthDiv = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 50%;
 `;
