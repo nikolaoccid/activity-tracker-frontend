@@ -24,7 +24,7 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
   }
   return (
     <TableContainer>
-      <Table fullWidth>
+      <Table fullWidth stackOnMobile>
         <tbody>
           {associates.map((club) => (
             <TableRow clickable key={club.id}>

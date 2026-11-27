@@ -76,6 +76,9 @@ async function shot(page, label, name, { axe = true } = {}) {
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1800); // let chart animations finish
   await page.screenshot({ path: `${out}${label}-${name}.png`, fullPage: true });
+  // a page wider than the viewport means something is clipped or needs sideways scrolling
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (overflow > 1) problem(`${label}/${name}`, `horizontal overflow of ${overflow}px`);
   if (!axe) return;
   await page.evaluate(axeSource);
   const result = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));

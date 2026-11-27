@@ -10,6 +10,10 @@ const PageContainer = styled.main`
   flex-direction: row;
   align-items: center;
   justify-content: start;
+  @media (max-width: 670px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 
 const FormContainer = styled.div`
@@ -23,6 +27,10 @@ const FormContainer = styled.div`
   gap: 30px;
   @media (max-width: 800px) {
     width: 100%;
+  }
+  @media (max-width: 670px) {
+    height: auto;
+    box-sizing: border-box;
   }
 `;
 
@@ -52,6 +60,11 @@ const Content = styled.div`
   align-items: center;
   height: 100vh;
   width: 80%;
+  @media (max-width: 670px) {
+    height: auto;
+    width: 100%;
+    padding: 8px 0 80px;
+  }
 `;
 const InputContainer = styled.div`
   display: flex;

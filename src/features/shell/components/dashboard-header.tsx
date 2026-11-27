@@ -9,16 +9,23 @@ const Container = styled.header`
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  height: 65px;
-  padding: 25px;
+  min-height: 65px;
+  padding: 12px 25px;
+  gap: 12px;
   box-shadow: 0 1px 5px -1px gray;
   border-top-right-radius: 15px;
   font-family: Axiforma;
+  @media (max-width: 600px) {
+    padding: 10px 16px;
+  }
 `;
 const HeaderText = styled.h1`
   margin: 0;
   font-weight: bold;
   font-size: 24px;
+  @media (max-width: 600px) {
+    font-size: 20px;
+  }
 `;
 const HeaderSubtext = styled.span`
   font-style: normal;

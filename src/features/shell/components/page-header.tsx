@@ -14,6 +14,7 @@ export const HeaderTitle = styled.span`
 `;
 
 export const Divider = styled.hr`
+  box-sizing: border-box;
   width: 100%;
   border: 1px solid #ececec;
   margin: 0;

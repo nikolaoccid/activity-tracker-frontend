@@ -19,4 +19,8 @@ export const ContentContainer = styled.main`
   flex-direction: column;
   width: 100%;
   height: 100%;
+
+  @media (max-width: 600px) {
+    padding-bottom: 64px; /* keeps the last rows clear of the fixed language switch */
+  }
 `;

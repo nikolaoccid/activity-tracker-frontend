@@ -11,7 +11,7 @@ import { LandingSection } from '../components/landing-section.tsx';
 import { landingSections } from '../model/landing-page-sections.ts';
 
 const LandingPageContainer = styled.div`
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   position: relative;
   background-position: 50% 50%;

@@ -34,7 +34,7 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
 
   return (
     <TableContainer padded>
-      <Table>
+      <Table stackOnMobile>
         <thead>
           <tr>
             <td></td>
@@ -56,19 +56,21 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
                 <TableData centered onClick={() => onRowClick(activity)}>
                   {activity?.activity?.activityName}
                 </TableData>
-                <TableData centered onClick={() => onRowClick(activity)}>
+                <TableData centered label={t('Club')} onClick={() => onRowClick(activity)}>
                   {activity?.activity?.projectAssociate?.clubName}
                 </TableData>
-                <TableData centered onClick={() => onRowClick(activity)}>
+                <TableData centered label={t('Price')} onClick={() => onRowClick(activity)}>
                   {activity?.activity.activityPrice > 0 ? activity?.activity.activityPrice + 'EUR' : t('Free')}
                 </TableData>
-                <TableData centered onClick={() => onRowClick(activity)}>
+                <TableData centered label={t('Activity cost')} onClick={() => onRowClick(activity)}>
                   {activity?.actualActivityCost > 0 ? activity.actualActivityCost + 'EUR' : t('Free')}
                 </TableData>
-                <TableData centered onClick={() => onRowClick(activity)}>
+                <TableData centered label={t('Enrollment date')} onClick={() => onRowClick(activity)}>
                   {croatianDateFormat(activity?.enrollmentDate ?? activity?.createdAt)}
                 </TableData>
-                <TableData centered>{croatianDateFormat(activity?.unenrollmentDate, true)}</TableData>
+                <TableData centered label={t('Withdrawal date')}>
+                  {croatianDateFormat(activity?.unenrollmentDate, true)}
+                </TableData>
                 <Icon>
                   <IconButton
                     icon={MdDelete}

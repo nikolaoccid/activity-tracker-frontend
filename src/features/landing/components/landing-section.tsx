@@ -13,24 +13,32 @@ const Container = styled.div`
   box-shadow: 0 4px 4px rgba(18, 22, 39, 0.02);
   @media (max-width: 900px) {
     flex-direction: column;
+    margin: 16px;
+    padding: 8px;
+    border-radius: 10px;
   }
 `;
 const LeftContent = styled.div`
   display: flex;
   flex-direction: column;
   padding: 2.5vw;
+  box-sizing: border-box;
   width: 40%;
   gap: 1.85vw;
   @media (max-width: 900px) {
     width: 100%;
+    padding: 16px;
+    gap: 12px;
   }
 `;
 const RightContent = styled.div`
   display: flex;
+  box-sizing: border-box;
   width: 60%;
   padding: 0.75vw;
   @media (max-width: 900px) {
     width: 100%;
+    padding: 8px;
   }
 
   background:

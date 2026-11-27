@@ -14,7 +14,7 @@ const HeaderContainer = styled.div`
 export const HeaderText = styled.span`
   font-family: Axiforma;
   font-weight: bold;
-  font-size: 1.2vw;
+  font-size: clamp(14px, 1.2vw, 20px);
 `;
 interface HeaderProps {
   title: string;

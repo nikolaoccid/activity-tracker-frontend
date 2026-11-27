@@ -16,7 +16,8 @@ const HeroWrapper = styled.div<{ shouldHide: boolean }>`
   height: 100vh;
   background-color: #041643;
   @media (max-width: 670px) {
-    width: 30%;
+    width: 100%;
+    height: 160px;
   }
 `;
 const Logo = styled.span`
