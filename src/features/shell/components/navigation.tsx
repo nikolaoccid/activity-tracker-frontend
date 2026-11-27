@@ -100,7 +100,8 @@ const LogoSection = styled.div`
   align-items: center;
   padding-bottom: 20px;
 `;
-const Logo = styled.span`
+const Logo = styled(Link)`
+  text-decoration: none;
   font-family: 'Mr Dafoe', cursive;
   line-height: 1.5;
   font-weight: 400;
@@ -158,7 +159,7 @@ export function Navigation() {
   return (
     <NavigationContainer aria-label={t('Main navigation')}>
       <LogoSection>
-        <Logo>{t('Activity Tracker')}</Logo>
+        <Logo to={startYear ? `/${startYear}/dashboard` : '/school-year'}>{t('Activity Tracker')}</Logo>
         <HamburgerContainer>
           <Hamburger color="#ffffff" size={25} toggled={isOpen} toggle={setOpen} label={t('Menu')} />
         </HamburgerContainer>

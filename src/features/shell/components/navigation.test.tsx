@@ -43,4 +43,14 @@ describe('Navigation', () => {
     renderAt('/2025/dashboard');
     expect(await screen.findByText('2025 / 2026')).toBeInTheDocument();
   });
+
+  it('links the product name to the dashboard of the selected year', async () => {
+    renderAt('/2025/users');
+    expect(await screen.findByRole('link', { name: 'Activity Tracker' })).toHaveAttribute('href', '/2025/dashboard');
+  });
+
+  it('links the product name to the year chooser when no year is selected', () => {
+    renderWithProviders(<Navigation />, '/school-year');
+    expect(screen.getByRole('link', { name: 'Activity Tracker' })).toHaveAttribute('href', '/school-year');
+  });
 });
