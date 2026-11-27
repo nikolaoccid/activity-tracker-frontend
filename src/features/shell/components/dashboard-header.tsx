@@ -27,6 +27,9 @@ const Container = styled.header`
     padding: 6px ${space.md};
     border-radius: 0;
   }
+  @media (max-height: 500px) {
+    position: static;
+  }
 `;
 const HeaderText = styled.h1`
   margin: 0;

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import { buttonReset } from '../../../shared/ui/button-reset.ts';
 import { colors, media, space } from '../../../shared/ui/theme.ts';
-import { MOBILE_BAR_HEIGHT } from './layout.tsx';
+import { MOBILE_BAR_HEIGHT, TABLET_SIDEBAR } from './layout.tsx';
 
 /** On phones this is the dark top bar: it sticks to the top, the menu opens as a panel under it. */
 export const NavigationContainer = styled.nav`
@@ -21,12 +21,31 @@ export const NavigationContainer = styled.nav`
   line-height: 1.5;
   font-weight: 400;
 
+  ${TABLET_SIDEBAR} {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
   ${media.phone} {
     position: sticky;
     top: 0;
     z-index: 50;
+    align-self: stretch;
+    height: auto;
     padding: env(safe-area-inset-top) ${space.sm} 0;
     border-radius: 0 0 15px 15px;
+  }
+
+  /* short screens (folded flip phones, landscape): the bar scrolls away instead of eating the view */
+  @media (max-height: 500px) {
+    position: relative;
+    height: auto;
   }
 `;
 export const SectionContainer = styled.div<{ isOpen: boolean }>`
