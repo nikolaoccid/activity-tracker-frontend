@@ -3,17 +3,20 @@ import { useField } from 'formik';
 import { HTMLInputTypeAttribute, ReactNode } from 'react';
 
 import { FormError, FormField } from './common-styles.ts';
+import { touchInput } from './touch.ts';
 
-const Input = styled.input`
+export const Input = styled.input`
   font-size: 14px;
   font-weight: normal;
   font-family: Axiforma;
+  ${touchInput}
 `;
 
 const Select = styled.select`
   font-size: 14px;
   font-weight: normal;
   font-family: Axiforma;
+  ${touchInput}
 `;
 
 /** Shows a field's validation error once the field was touched, tied to the control for screen readers. */
@@ -32,7 +35,12 @@ interface FieldProps {
 }
 
 /** Label + input + validation message bound to a Formik field. Must be rendered inside a Formik provider. */
-export function TextField({ name, label, type = 'text' }: FieldProps & { type?: HTMLInputTypeAttribute }) {
+export function TextField({
+  name,
+  label,
+  type = 'text',
+  disabled,
+}: FieldProps & { type?: HTMLInputTypeAttribute; disabled?: boolean }) {
   const [field, meta] = useField(name);
   const invalid = meta.touched && !!meta.error;
   return (
@@ -42,6 +50,7 @@ export function TextField({ name, label, type = 'text' }: FieldProps & { type?: 
         {...field}
         id={name}
         type={type}
+        disabled={disabled}
         aria-invalid={invalid}
         aria-describedby={invalid ? `${name}-error` : undefined}
       />
@@ -61,6 +70,16 @@ export function SelectField({ name, label, children }: FieldProps & { children: 
         {children}
       </Select>
       <FieldError id={name} error={meta.error} touched={meta.touched} />
+    </FormField>
+  );
+}
+
+/** A labelled, non-editable value shown in the same shape as a field. */
+export function ReadOnlyField({ id, label, value }: { id: string; label: ReactNode; value: string }) {
+  return (
+    <FormField>
+      <label htmlFor={id}>{label}</label>
+      <Input id={id} value={value} readOnly disabled />
     </FormField>
   );
 }

@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { CenterContent, Form, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
-import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
@@ -43,15 +43,11 @@ export const EnrollStudentOnSchoolYear = () => {
       <CenterContent>
         <FormikProvider value={formik}>
           <Form onSubmit={formik.handleSubmit}>
-            <FormField>
-              <label htmlFor="childName">{t("Child's full name")}</label>
-              <input
-                id="childName"
-                type="text"
-                value={`${projectUser?.childName} ${projectUser?.childSurname}`}
-                disabled
-              />
-            </FormField>
+            <ReadOnlyField
+              id="childName"
+              label={t("Child's full name")}
+              value={`${projectUser?.childName} ${projectUser?.childSurname}`}
+            />
 
             <SelectField name="sourceSystem" label={t('User source system')}>
               <option defaultChecked value="">

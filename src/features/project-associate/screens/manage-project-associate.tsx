@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategoryOptions } from '../../category';
@@ -54,23 +54,19 @@ export const ManageProjectAssociate = () => {
   return (
     <PageContainer>
       <CenterContent>
-        <Form onSubmit={formik.handleSubmit}>
-          <TextField name="clubName" label={t('Club name')} />
+        <FormikProvider value={formik}>
+          <Form onSubmit={formik.handleSubmit}>
+            <TextField name="clubName" label={t('Club name')} />
 
-          <TextField name="email" label={t('Email')} type="email" />
-          <TextField name="mobilePhone" label={t('Phone number')} type="tel" />
+            <TextField name="email" label={t('Email')} type="email" />
+            <TextField name="mobilePhone" label={t('Phone number')} type="tel" />
 
-          <TextField name="contactPerson" label={t('Contact person')} />
+            <TextField name="contactPerson" label={t('Contact person')} />
 
-          <FormField>
-            <label htmlFor="childSurname">{t('Address')}</label>
-            <input type="text" id="address" {...formik.getFieldProps('address')} />
-            {formik.touched.address && formik.errors.address ? <FormError>{formik.errors.address}</FormError> : null}
-          </FormField>
+            <TextField name="address" label={t('Address')} />
 
-          <TextField name="city" label={t('City')} />
+            <TextField name="city" label={t('City')} />
 
-          <FormikProvider value={formik}>
             <SelectField name="projectAssociateStatus" label={t('Status')}>
               <option value="active">{t('Active')}</option>
               <option value="pending">{t('Pending')}</option>
@@ -85,12 +81,12 @@ export const ManageProjectAssociate = () => {
                 </option>
               ))}
             </SelectField>
-          </FormikProvider>
 
-          <CenterContent>
-            <Button type="submit">{t('Confirm')}</Button>
-          </CenterContent>
-        </Form>
+            <CenterContent>
+              <Button type="submit">{t('Confirm')}</Button>
+            </CenterContent>
+          </Form>
+        </FormikProvider>
       </CenterContent>
     </PageContainer>
   );
