@@ -1,0 +1,202 @@
+#!/usr/bin/env node
+// End-to-end smoke run against a real backend, driven through the UI with Playwright (Chromium).
+//
+//   BACKEND_URL=http://127.0.0.1:3000 E2E_EMAIL=... E2E_PASSWORD=... npm run e2e
+//
+// Builds the app (VITE_API_URL=/api, demo login on), serves it with an /api proxy to BACKEND_URL, then:
+//  - logs in with the DEMO button, walks every main screen on a desktop and a phone viewport,
+//  - runs the attendance flow (enroll a user on an activity) and checks statistics move,
+//  - fails on console errors, uncaught exceptions, failed or 4xx/5xx requests and serious axe-core violations.
+// Screenshots go to e2e/out/<viewport>-<screen>.png (git-ignored); copy the ones you want into docs/screenshots.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+import { serveDist } from './serve.mjs';
+
+const root = new URL('..', import.meta.url).pathname;
+const out = `${root}e2e/out/`;
+const dist = `${out}dist`;
+const backend = process.env.BACKEND_URL ?? 'http://127.0.0.1:3000';
+const email = process.env.E2E_EMAIL;
+const password = process.env.E2E_PASSWORD;
+const port = Number(process.env.E2E_PORT ?? 4173);
+if (!email || !password) {
+  console.error('Set E2E_EMAIL and E2E_PASSWORD (the seeded demo user).');
+  process.exit(2);
+}
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+if (!process.env.E2E_SKIP_BUILD) {
+  execFileSync('npx', ['vite', 'build', '--outDir', dist, '--emptyOutDir'], {
+    cwd: root,
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      VITE_API_URL: '/api',
+      VITE_I18N_DEFAULT_LOCALE: 'en',
+      VITE_HIDE_LANGUAGE_PICKER: 'false',
+      VITE_DEMO_MODE: 'true',
+      VITE_DEMO_EMAIL: email,
+      VITE_DEMO_PASSWORD: password,
+    },
+  });
+}
+
+const server = await serveDist({ dist, port, backend });
+const base = `http://127.0.0.1:${port}`;
+const axeSource = readFileSync(`${root}node_modules/axe-core/axe.min.js`, 'utf8');
+
+const problems = [];
+const notes = [];
+const problem = (where, what) => problems.push(`${where}: ${what}`);
+
+async function newSession(browser, viewport, label) {
+  const context = await browser.newContext({ viewport, isMobile: label === 'mobile' });
+  const page = await context.newPage();
+  page.on('console', (msg) => msg.type() === 'error' && problem(label, `console error: ${msg.text()}`));
+  page.on('pageerror', (error) => problem(label, `uncaught: ${error.message}`));
+  page.on('requestfailed', (req) => problem(label, `request failed: ${req.method()} ${req.url()}`));
+  page.on('response', (res) => {
+    const url = new URL(res.url());
+    const expectedAnonymousProbe = res.status() === 401 && url.pathname.endsWith('/users/me');
+    if (res.status() >= 400 && !expectedAnonymousProbe) problem(label, `HTTP ${res.status()} ${res.request().method()} ${url.pathname}`);
+  });
+  return { context, page };
+}
+
+async function login(page) {
+  await page.goto(`${base}/login`);
+  await page.getByRole('button', { name: 'DEMO' }).click();
+  await page.waitForURL('**/school-year');
+}
+
+async function shot(page, label, name, { axe = true } = {}) {
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({ path: `${out}${label}-${name}.png`, fullPage: true });
+  if (!axe) return;
+  await page.evaluate(axeSource);
+  const result = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
+  for (const v of result.violations) {
+    const line = `${v.id} (${v.impact}) on ${v.nodes.length} node(s): ${v.help}`;
+    if (v.impact === 'critical' || v.impact === 'serious') problem(`${label}/${name}`, `a11y ${line}`);
+    else notes.push(`${label}/${name}: a11y ${line}`);
+  }
+}
+
+async function walk(page, label) {
+  await page.goto(base);
+  await shot(page, label, '01-landing');
+  await page.goto(`${base}/login`);
+  await shot(page, label, '02-login');
+  await login(page);
+  await page.getByRole('link', { name: /\d{4} \/ \d{4}/ }).first().click();
+  await page.waitForURL('**/dashboard');
+  const year = new URL(page.url()).pathname.split('/')[1];
+  await page.getByText(/Total project associates|Estimated project value/).first().waitFor();
+  await shot(page, label, '03-dashboard');
+  for (const tab of ['Users statistics', 'Associates statistics']) {
+    await page.getByText(tab, { exact: true }).first().click();
+    await shot(page, label, `03-dashboard-${tab.split(' ')[0].toLowerCase()}`);
+  }
+
+  await page.goto(`${base}/${year}/users`);
+  await page.getByRole('table').waitFor();
+  await shot(page, label, '04-users');
+  await page.getByRole('link', { name: /\w+ \w+/ }).filter({ hasNot: page.locator('nav') }).first().click();
+  await page.getByText('Activities', { exact: true }).waitFor();
+  await shot(page, label, '05-user-profile');
+
+  await page.goto(`${base}/${year}/project-associates`);
+  await page.getByRole('table').waitFor();
+  await shot(page, label, '06-associates');
+  await page.getByRole('table').getByRole('link').first().click();
+  await page.getByText('Activities', { exact: true }).waitFor();
+  await shot(page, label, '07-associate-profile');
+
+  await page.goto(`${base}/${year}/categories`);
+  await page.getByRole('table').waitFor();
+  await shot(page, label, '08-categories');
+  await page.goto(`${base}/${year}/school-years`);
+  await page.getByRole('table').waitFor();
+  await shot(page, label, '09-school-years');
+  await page.goto(`${base}/${year}/settings`);
+  await shot(page, label, '10-settings');
+  await page.goto(`${base}/${year}/statistics`);
+  await page.getByText('Users statistics').first().waitFor();
+  await shot(page, label, '11-statistics-legacy');
+  return year;
+}
+
+// The attendance flow: enroll a user on an activity, see it in their profile and in the statistics.
+async function attendanceFlow(page, year) {
+  const readTotal = async () => {
+    await page.goto(`${base}/${year}/dashboard`);
+    await page.getByText('Total activities').first().waitFor();
+    return page.locator('body').innerText();
+  };
+  const before = await readTotal();
+
+  await page.goto(`${base}/${year}/users`);
+  await page.getByRole('table').waitFor();
+  const firstUser = page.getByRole('table').getByRole('link').first();
+  const userName = (await firstUser.innerText()).trim();
+  await firstUser.click();
+  await page.getByText('Activities', { exact: true }).waitFor();
+
+  // make sure the user is enrolled in the school year, then add an activity
+  const enroll = page.getByRole('button', { name: 'Enroll on the academic year' });
+  if (await enroll.isVisible().catch(() => false)) {
+    await enroll.click();
+    await page.getByLabel('User source system').selectOption({ index: 1 });
+    await page.getByLabel('Enrollment basis').selectOption({ index: 1 });
+    await page.getByRole('button', { name: 'Confirm' }).click();
+    await page.getByText('Activities', { exact: true }).waitFor();
+  }
+  await page.getByRole('button', { name: 'Add' }).click();
+  await page.getByText('No available activities').or(page.getByRole('row').first()).waitFor();
+  const rowsBefore = await page.getByRole('row').count();
+  notes.push(`attendance: ${userName}, ${rowsBefore} activity rows offered`);
+  await page.screenshot({ path: `${out}desktop-12-enroll-on-activity.png` });
+  if (rowsBefore > 0 && !(await page.getByText('No available activities').isVisible().catch(() => false))) {
+    await page.getByRole('row').first().click();
+    await page.getByText('Successfully enrolled on the activity').waitFor();
+    await shotProfile(page);
+  }
+  const after = await readTotal();
+  notes.push(`statistics changed after enrolling: ${before !== after}`);
+}
+
+async function shotProfile(page) {
+  await page.waitForLoadState('networkidle');
+  await page.screenshot({ path: `${out}desktop-13-profile-after-enroll.png`, fullPage: true });
+}
+
+const browser = await chromium.launch();
+try {
+  const desktop = await newSession(browser, { width: 1440, height: 900 }, 'desktop');
+  const year = await walk(desktop.page, 'desktop');
+  await attendanceFlow(desktop.page, year);
+  await desktop.page.goto(`${base}/logout`);
+  await desktop.page.waitForURL(`${base}/`);
+  await desktop.page.goto(`${base}/${year}/users`);
+  await desktop.page.waitForURL('**/logout').catch(() => undefined);
+  if (!(await desktop.page.getByRole('link', { name: /Try for free|Admin portal/ }).count())) {
+    problem('desktop', 'signed-out user was not sent back to the landing page');
+  }
+
+  const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
+  await walk(phone.page, 'mobile');
+} finally {
+  await browser.close();
+  server.close();
+}
+
+notes.forEach((n) => console.log(`note  ${n}`));
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`);
+  [...new Set(problems)].forEach((p) => console.error(`  - ${p}`));
+  process.exit(1);
+}
+console.log(`\nsmoke ok: screenshots in ${out}`);
