@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { touchInput } from '../../../shared/ui/touch.ts';
+
 const SearchContainer = styled.div`
   display: flex;
   align-items: center;
@@ -23,6 +25,7 @@ const Input = styled.input`
   font-style: normal;
   font-size: 16px;
   background-color: #f5f5f5;
+  ${touchInput}
 `;
 
 const ClearButton = styled.button`

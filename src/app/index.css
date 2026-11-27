@@ -63,9 +63,9 @@ button:hover {
   border-color: #0271ce;
   color: white;
 }
-button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: 2px solid #1352f1;
+  outline-offset: 2px;
 }
 input,
 select {
@@ -85,4 +85,21 @@ label {
 :focus-visible {
   outline: 2px solid #1352f1;
   outline-offset: 2px;
+}
+
+/* Phones and other touch screens: 16px inputs (iOS zooms into smaller ones) and 44px tap targets. */
+@media (pointer: coarse), (max-width: 900px) {
+  /* room under the last row for the fixed language switch */
+  #root {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  button {
+    min-height: 44px;
+  }
 }

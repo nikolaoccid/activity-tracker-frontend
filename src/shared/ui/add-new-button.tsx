@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { IconType } from 'react-icons';
 import { IoPersonAdd } from 'react-icons/io5';
 
+import { touchTarget } from './touch.ts';
+
 const Button = styled.button<{ maxWidth: string }>`
   font-family: Axiforma;
   font-weight: 400;
@@ -22,6 +24,7 @@ const Button = styled.button<{ maxWidth: string }>`
     background-color: #d3d3d3;
     color: #ffffff;
   }
+  ${touchTarget}
 `;
 export function AddNewButton({
   text,

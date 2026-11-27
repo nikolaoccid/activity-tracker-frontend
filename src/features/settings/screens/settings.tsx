@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Select } from '../../../shared/ui/common-styles.ts';
 import { HeaderText } from '../../../shared/ui/header-text-with-subtext.tsx';
+import { touchInput } from '../../../shared/ui/touch.ts';
 import { DashboardHeader } from '../../shell';
 import { ContentContainer, DashboardContainer } from '../../shell';
 import { Navigation } from '../../shell';
@@ -23,6 +24,7 @@ const SettingsSelect = styled(Select)`
   border-radius: 1vw;
   border-width: 0;
   color: #424242;
+  ${touchInput}
 `;
 
 export function Settings() {

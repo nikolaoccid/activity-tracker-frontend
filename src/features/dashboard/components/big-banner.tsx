@@ -4,6 +4,8 @@ const Container = styled.div`
   display: flex;
   flex-direction: row;
   width: 350px;
+  max-width: 100%;
+  box-sizing: border-box;
 
   background-color: #f39e21;
   padding: 5px 10px;

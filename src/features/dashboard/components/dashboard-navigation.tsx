@@ -17,7 +17,8 @@ export const HeaderTitle = styled.span<{ active: boolean }>`
 const Container = styled.div`
   display: flex;
   flex-direction: row;
-  gap: 35px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 `;
 export function DashboardNavigation({ nav, setNav }: { nav: string; setNav: (nav: string) => void }) {
   const { t } = useTranslation();

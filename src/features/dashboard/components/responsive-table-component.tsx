@@ -1,59 +1,44 @@
-// Define the styled components
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
-import { HeaderData } from '../../../shared/ui/table.tsx';
+import { HeaderData, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 
-const TableContainer = styled.div`
-  width: 100%;
-  overflow-x: auto;
-`;
-
-const ResponsiveTable = styled.table`
-  width: 100%;
-  border-collapse: collapse;
-`;
-
-const TableRow = styled.tr`
-  border: 1px solid #dddddd;
-  font-size: 16px;
-
+const ZebraRow = styled(TableRow)`
   &:nth-of-type(even) {
     background-color: #f39e21;
   }
 `;
 
-const TableCell = styled.td`
-  border: 1px solid #dddddd;
-  padding: 8px;
-  text-align: left;
-  font-size: 20px;
-`;
+/** Per-category counts on the legacy statistics page. */
 const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsResponse[] }) => {
   const { t } = useTranslation();
   return (
     <TableContainer>
-      <ResponsiveTable>
+      <Table fullWidth stackOnMobile>
         <thead>
           <tr>
             <HeaderData>{t('Category')}</HeaderData>
             <HeaderData>{t('Associates in category')}</HeaderData>
+            <HeaderData>{t('Free activities')}</HeaderData>
+            <HeaderData>{t('Paid activities')}</HeaderData>
+            <HeaderData>{t('Users on free activities')}</HeaderData>
+            <HeaderData>{t('Users on paid activities')}</HeaderData>
           </tr>
         </thead>
         <tbody>
           {data.map((item) => (
-            <TableRow key={item.categoryName}>
-              <TableCell>{item.categoryName}</TableCell>
-              <TableCell>{item.totalAssociatesPerCategory}</TableCell>
-              <TableCell>{item.totalFreeActivities}</TableCell>
-              <TableCell>{item.totalPaidActivities}</TableCell>
-              <TableCell>{item.usersAttendingFreeActivities}</TableCell>
-              <TableCell>{item.usersAttendingPaidActivities}</TableCell>
-            </TableRow>
+            <ZebraRow key={item.categoryName}>
+              <TableData>{item.categoryName}</TableData>
+              <TableData label={t('Associates in category')}>{item.totalAssociatesPerCategory}</TableData>
+              <TableData label={t('Free activities')}>{item.totalFreeActivities}</TableData>
+              <TableData label={t('Paid activities')}>{item.totalPaidActivities}</TableData>
+              <TableData label={t('Users on free activities')}>{item.usersAttendingFreeActivities}</TableData>
+              <TableData label={t('Users on paid activities')}>{item.usersAttendingPaidActivities}</TableData>
+            </ZebraRow>
           ))}
         </tbody>
-      </ResponsiveTable>
+      </Table>
     </TableContainer>
   );
 };

@@ -4,6 +4,7 @@ import { RiseLoader } from 'react-spinners';
 
 import { config } from '../../../shared/config.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { touchTarget } from '../../../shared/ui/touch.ts';
 import { useLogin } from '../hooks/use-login.ts';
 
 const Container = styled.div`
@@ -23,6 +24,7 @@ const Title = styled.h3`
 `;
 const Button = styled.button`
   color: white;
+  ${touchTarget}
 `;
 
 export const DemoLogin = () => {

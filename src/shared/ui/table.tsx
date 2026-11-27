@@ -25,7 +25,7 @@ export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean
   ${({ stackOnMobile }) =>
     stackOnMobile &&
     `
-    @media (max-width: 600px) {
+    @media (max-width: 900px) {
       display: block;
       thead { display: none; }
       tbody { display: block; }
@@ -38,11 +38,10 @@ export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean
         padding: 10px 0;
         border-bottom: 1px solid #ececec;
       }
-      td { display: block; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
-      td:first-of-type { grid-column: 1; grid-row: 1; }
-      td:nth-of-type(2) { grid-column: 2; grid-row: 1; font-weight: bold; }
-      td:last-of-type { grid-column: 3; grid-row: 1; }
-      td:nth-of-type(n + 3):not(:last-of-type) { grid-column: 2 / span 2; }
+      td { display: block; grid-column: 2 / span 3; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
+      td[data-icon]:first-of-type { grid-column: 1; grid-row: 1; }
+      td[data-icon]:first-of-type + td, td:first-of-type:not([data-icon]) { grid-column: 2; grid-row: 1; font-weight: bold; }
+      td[data-icon]:last-of-type:not(:first-of-type) { grid-column: 3; grid-row: 1; }
     }
   `}
 `;
@@ -71,14 +70,18 @@ export const TableDataLeft = styled.td`
   text-align: left;
 `;
 
-/** Narrow leading or trailing cell that holds an icon. */
-export const Icon = styled.td<{ pointer?: boolean }>`
+const IconCell = styled.td<{ pointer?: boolean }>`
   width: 2%;
   padding-top: 10px;
   padding-right: 10px;
   white-space: nowrap;
   ${({ pointer }) => pointer && 'cursor: pointer;'}
 `;
+
+/** Narrow leading or trailing cell that holds an icon; marked so stacked phone rows can place it. */
+export function Icon(props: ComponentProps<typeof IconCell>) {
+  return <IconCell data-icon {...props} />;
+}
 
 export const HeaderData = styled.th`
   font-weight: bold;

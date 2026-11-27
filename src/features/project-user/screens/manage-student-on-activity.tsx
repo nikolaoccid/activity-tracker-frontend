@@ -6,6 +6,7 @@ import { PuffLoader } from 'react-spinners';
 
 import { ActivityDetailResponse } from '../../../shared/api';
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { Input } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { backendFormattedDate } from '../../../shared/utils/backend-formatted-date.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
@@ -14,11 +15,6 @@ import { StudentOnActivityTable } from '../components/student-on-activity-table.
 import { useEnrollOnActivity } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
-const Input = styled.input`
-  font-size: 14px;
-  font-weight: normal;
-  font-family: Axiforma;
-`;
 const Section = styled.div`
   display: flex;
   width: 100%;
@@ -64,12 +60,13 @@ export const ManageStudentOnActivity = ({ query }: { query?: string }) => {
     <ContentContainer>
       <CenterContent>
         <Section>
-          <label> {t('Enrollment date')}</label>
-          <Input type="date" value={enrollmentDate} onChange={handleDateChange} />
+          <label htmlFor="enrollmentDate">{t('Enrollment date')}</label>
+          <Input id="enrollmentDate" type="date" value={enrollmentDate} onChange={handleDateChange} />
         </Section>
         <Section>
-          <label> {t('Actual activity price (EUR)')}</label>
+          <label htmlFor="actualActivityPrice">{t('Actual activity price (EUR)')}</label>
           <Input
+            id="actualActivityPrice"
             type="number"
             value={actualActivityPrice}
             onChange={(e) => setActualActivityPrice(Number(e.target.value) || 0)}

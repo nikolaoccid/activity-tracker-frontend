@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
+import { touchInput } from '../../../shared/ui/touch.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { ListScreen } from '../../shell';
 import { UserListItem } from '../api/project-user.api.ts';
@@ -20,6 +21,7 @@ const Select = styled.select`
   background-repeat: no-repeat;
   background-position: right 0.7rem top 50%;
   background-size: 0.65rem auto;
+  ${touchInput}
 `;
 
 interface UserListProps {

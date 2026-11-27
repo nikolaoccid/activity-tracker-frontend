@@ -14,12 +14,18 @@ const Content = styled.div`
   @media (max-width: 800px) {
     width: 70%;
   }
+  @media (max-width: 670px) {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 12px;
+  }
 `;
 const InnerContent = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 25px;
+  box-sizing: border-box;
   width: 100%;
   padding: 20px;
 

@@ -2,15 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
-import {
-  HeaderData,
-  Icon,
-  Table,
-  TableContainer,
-  TableData,
-  TableDataLeft,
-  TableRow,
-} from '../../../shared/ui/table.tsx';
+import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 
 export function OverviewActivityTable({ data }: { data: ProjectAssociatesStatisticsResponse[] }) {
   const numberOfRows = 10;
@@ -18,7 +10,7 @@ export function OverviewActivityTable({ data }: { data: ProjectAssociatesStatist
   const { t } = useTranslation();
   return (
     <TableContainer>
-      <Table>
+      <Table stackOnMobile>
         <thead>
           <tr>
             <th></th>
@@ -35,9 +27,13 @@ export function OverviewActivityTable({ data }: { data: ProjectAssociatesStatist
                   <Icon>
                     <GoDotFill size={18} color={'#00193f'} />
                   </Icon>
-                  <TableDataLeft>{category.categoryName}</TableDataLeft>
-                  <TableData centered>{category.totalAssociatesPerCategory}</TableData>
-                  <TableData centered>{category.totalUsersPerCategory}</TableData>
+                  <TableData>{category.categoryName}</TableData>
+                  <TableData centered label={t('Associates in category')}>
+                    {category.totalAssociatesPerCategory}
+                  </TableData>
+                  <TableData centered label={t('Users in category')}>
+                    {category.totalUsersPerCategory}
+                  </TableData>
                 </TableRow>
               ),
           )}

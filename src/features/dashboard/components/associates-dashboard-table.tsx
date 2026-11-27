@@ -2,21 +2,13 @@ import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
-import {
-  HeaderData,
-  Icon,
-  Table,
-  TableContainer,
-  TableData,
-  TableDataLeft,
-  TableRow,
-} from '../../../shared/ui/table.tsx';
+import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 
 export function AssociatesDashboardTable({ data }: { data: ProjectAssociatesStatisticsResponse[] }) {
   const { t } = useTranslation();
   return (
     <TableContainer>
-      <Table>
+      <Table stackOnMobile>
         <thead>
           <tr>
             <td></td>
@@ -38,13 +30,25 @@ export function AssociatesDashboardTable({ data }: { data: ProjectAssociatesStat
                     <Icon>
                       <GoDotFill size={18} color={'#00193f'} />
                     </Icon>
-                    <TableDataLeft>{category.categoryName}</TableDataLeft>
-                    <TableData centered>{category.totalAssociatesPerCategory}</TableData>
-                    <TableData centered>{category.totalFreeActivities}</TableData>
-                    <TableData centered>{category.totalPaidActivities}</TableData>
-                    <TableData centered>{category.totalUsersPerCategory}</TableData>
-                    <TableData centered>{category.usersAttendingFreeActivities}</TableData>
-                    <TableData centered>{category.usersAttendingPaidActivities}</TableData>
+                    <TableData>{category.categoryName}</TableData>
+                    <TableData centered label={t('Associates in category')}>
+                      {category.totalAssociatesPerCategory}
+                    </TableData>
+                    <TableData centered label={t('Free activities')}>
+                      {category.totalFreeActivities}
+                    </TableData>
+                    <TableData centered label={t('Paid activities')}>
+                      {category.totalPaidActivities}
+                    </TableData>
+                    <TableData centered label={t('Total users')}>
+                      {category.totalUsersPerCategory}
+                    </TableData>
+                    <TableData centered label={t('Users on free activities')}>
+                      {category.usersAttendingFreeActivities}
+                    </TableData>
+                    <TableData centered label={t('Users on paid activities')}>
+                      {category.usersAttendingPaidActivities}
+                    </TableData>
                   </TableRow>
                 ),
             )}

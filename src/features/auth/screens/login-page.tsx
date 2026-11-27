@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { HalfScreenHero } from '../../../shared/ui/half-screen-hero.tsx';
+import { touchInput } from '../../../shared/ui/touch.ts';
+import { touchTarget } from '../../../shared/ui/touch.ts';
 import { DemoLogin } from '../components/demo-login.tsx';
 import { useLogin } from '../hooks/use-login.ts';
 const PageContainer = styled.main`
@@ -38,6 +40,7 @@ const Input = styled.input`
   width: 90%;
   padding: 0.5rem;
   margin-bottom: 0.5rem;
+  ${touchInput}
 `;
 
 const Button = styled.button`
@@ -46,6 +49,7 @@ const Button = styled.button`
   color: white;
   border: none;
   cursor: pointer;
+  ${touchTarget}
 `;
 
 const ErrorMessage = styled.p`

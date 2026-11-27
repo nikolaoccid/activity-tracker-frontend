@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
-import { Flyout } from 'pivotal-ui/react/flyout';
 import { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Sheet } from '../../../shared/ui/sheet.tsx';
 import { PanelSubtitle, PanelTitle } from '../../../shared/ui/typography.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 const Column = styled.div`
@@ -22,11 +22,10 @@ export function FlyoutComponent({ flyoutWidth, flyoutTitle, onHide, RenderCompon
   const { data: schoolYear } = useSelectedSchoolYear();
   const { t } = useTranslation();
   return (
-    <Flyout
-      show
-      ariaLabelledBy="flyout-title"
-      animationDuration={100}
-      width={flyoutWidth && `min(100vw, max(${flyoutWidth}, 420px))`}
+    <Sheet
+      titleId="flyout-title"
+      width={flyoutWidth && `max(${flyoutWidth}, 420px)`}
+      onClose={onHide}
       header={
         <Column>
           <PanelTitle id="flyout-title">{flyoutTitle}</PanelTitle>
@@ -35,9 +34,8 @@ export function FlyoutComponent({ flyoutWidth, flyoutTitle, onHide, RenderCompon
           </PanelSubtitle>
         </Column>
       }
-      onHide={onHide}
     >
       <RenderComponent />
-    </Flyout>
+    </Sheet>
   );
 }

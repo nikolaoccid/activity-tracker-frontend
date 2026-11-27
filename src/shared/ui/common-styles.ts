@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 
+import { touchInput, touchTarget } from './touch.ts';
+
 export const PageContainer = styled.div`
   display: flex;
   flex-direction: column;
@@ -13,6 +15,9 @@ export const PageContainer = styled.div`
 export const FlexRowContainer = styled.div`
   display: flex;
   flex-direction: row;
+  @media (max-width: 670px) {
+    flex-direction: column;
+  }
 `;
 
 export const Select = styled.select`
@@ -20,6 +25,7 @@ export const Select = styled.select`
   width: 100%;
   font-size: 1em;
   padding: 15px 20px;
+  ${touchInput}
 `;
 
 export const Button = styled.button<{ backgroundColor?: string }>`
@@ -33,6 +39,7 @@ export const Button = styled.button<{ backgroundColor?: string }>`
   &:disabled {
     background-color: lightgray;
   }
+  ${touchTarget}
 `;
 
 export const SecondaryButton = styled.button`
@@ -46,6 +53,7 @@ export const SecondaryButton = styled.button`
   &:disabled {
     background-color: lightgray;
   }
+  ${touchTarget}
 `;
 
 export const CenterContent = styled.div`

@@ -11,7 +11,9 @@ const Container = styled.div<{ backgroundColor: string }>`
   background-color: ${(props) => props.backgroundColor};
   padding: 20px;
   @media (max-width: 900px) {
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
   }
 `;
 const Title = styled.span`

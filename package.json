@@ -14,7 +14,8 @@
     "size": "node scripts/check-bundle-size.mjs",
     "api:generate": "node scripts/generate-api.mjs",
     "e2e": "node e2e/smoke.mjs",
-    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run size"
+    "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run size",
+    "e2e:mobile": "node e2e/mobile.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -24,7 +25,6 @@
     "formik": "^2.4.3",
     "hamburger-react": "^2.5.0",
     "i18next": "^23.10.1",
-    "pivotal-ui": "^19.2.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-i18next": "^14.1.0",
