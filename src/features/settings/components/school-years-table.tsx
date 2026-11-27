@@ -1,11 +1,9 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
-import i18n from 'i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete } from 'react-icons/md';
 
-import { deleteSchoolYear } from '../../../shared/api/api.ts';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
+import { SchoolYear } from '../../../shared/api';
+import { useDeleteSchoolYear } from '../../school-year';
 
 const TableContainer = styled.div`
   height: 100%;
@@ -36,43 +34,26 @@ const Icon = styled.td`
   white-space: nowrap;
   cursor: pointer;
 `;
-export function SchoolYearsTable({
-  data,
-}: {
-  data: {
-    items: any[];
-    meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-  };
-}) {
-  const queryClient = useQueryClient();
-  const onDeleteClick = async (schoolYear) => {
-    try {
-      await deleteSchoolYear(schoolYear.id);
-      await queryClient.invalidateQueries(['getAllSchoolYears']);
-      toastSuccess(i18n.t('The academic year was deleted successfully'));
-    } catch (e) {
-      toastError(i18n.t('Error deleting the academic year'));
-    }
-  };
+export function SchoolYearsTable({ schoolYears }: { schoolYears: SchoolYear[] }) {
+  const { mutate: deleteSchoolYear } = useDeleteSchoolYear();
 
   return (
     <TableContainer>
       <Table>
         <tbody>
-          {data &&
-            data.items.map((schoolYear, i) => (
-              <TableRow key={i}>
-                <Icon>
-                  <GoDotFill size={18} color={'#00193f'} />
-                </Icon>
-                <TableDataLeft>
-                  {schoolYear.startYear} / {schoolYear.endYear}
-                </TableDataLeft>
-                <Icon>
-                  <MdDelete size={18} color={'#00193f'} onClick={() => onDeleteClick(schoolYear)} />
-                </Icon>
-              </TableRow>
-            ))}
+          {schoolYears.map((schoolYear) => (
+            <TableRow key={schoolYear.id}>
+              <Icon>
+                <GoDotFill size={18} color={'#00193f'} />
+              </Icon>
+              <TableDataLeft>
+                {schoolYear.startYear} / {schoolYear.endYear}
+              </TableDataLeft>
+              <Icon>
+                <MdDelete size={18} color={'#00193f'} onClick={() => deleteSchoolYear(schoolYear.id)} />
+              </Icon>
+            </TableRow>
+          ))}
         </tbody>
       </Table>
     </TableContainer>

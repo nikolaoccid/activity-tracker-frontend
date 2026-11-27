@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
-const Container = styled.div<{ status }>`
+const Container = styled.div<{ status: StatusValue }>`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,7 +17,8 @@ const Text = styled.span`
   font-size: 9px;
   color: white;
 `;
-export const Status = ({ status }: { status: 'active' | 'pending' | 'inactive' }) => {
+export type StatusValue = 'active' | 'pending' | 'inactive';
+export const Status = ({ status }: { status: StatusValue }) => {
   const { t } = useTranslation();
   return (
     <Container status={status}>

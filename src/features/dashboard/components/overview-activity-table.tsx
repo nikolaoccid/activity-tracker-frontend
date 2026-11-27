@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
+import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
+
 const TableContainer = styled.div`
   height: 100%;
   padding: 0px 25px 0 25px;
@@ -37,7 +39,7 @@ const HeaderData = styled.th`
 const TableDataLeft = styled.td`
   text-align: left;
 `;
-export function OverviewActivityTable({ data }: { data: any[] }) {
+export function OverviewActivityTable({ data }: { data: ProjectAssociatesStatisticsResponse[] }) {
   const numberOfRows = 10;
   const filteredData = data.slice(0, numberOfRows);
   const { t } = useTranslation();

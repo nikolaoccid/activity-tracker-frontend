@@ -37,17 +37,14 @@ export function Pagination({
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
+  // Mirror the page in the URL without adding a history entry per page.
   useEffect(() => {
-    navigate(pathname + `?page=${currentPage}`);
-  }, [currentPage]);
-  const onButtonClick = (page: number) => {
-    setCurrentPage(page);
-    navigate(pathname + `?page=${page}`);
-  };
+    navigate(`${pathname}?page=${currentPage}`, { replace: true });
+  }, [currentPage, navigate, pathname]);
   return (
     <PaginationContainer>
       {Array.from({ length: totalPages }, (_, index) => (
-        <PageButton active={currentPage === index + 1} key={index + 1} onClick={() => onButtonClick(index + 1)}>
+        <PageButton active={currentPage === index + 1} key={index + 1} onClick={() => setCurrentPage(index + 1)}>
           {index + 1}
         </PageButton>
       ))}

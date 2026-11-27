@@ -1,18 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { api } from '../../../shared/api';
+import { getSchoolYears, schoolYearKeys } from '../api/school-year.api.ts';
 
 export function useSchoolYears(page = 1, query = '') {
   return useQuery({
-    queryKey: ['getAllSchoolYears'],
-    queryFn: async () => {
-      try {
-        const result = await api.getAllSchoolYears(page, query);
-        return result;
-      } catch (e) {
-        console.error('Could not fetch school years', e);
-        throw e;
-      }
-    },
+    queryKey: schoolYearKeys.list(page, query),
+    queryFn: () => getSchoolYears(page, query),
+    keepPreviousData: true,
   });
 }

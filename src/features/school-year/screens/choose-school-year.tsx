@@ -15,7 +15,7 @@ export function ChooseSchoolYear() {
     return <Spinner SpinnerComponent={ClockLoader} color="#2196f3" />;
   }
 
-  if (!schoolYears || (schoolYears as any)?.items.length === 0) {
+  if (!schoolYears || schoolYears.items.length === 0) {
     return <Navigate to="/school-year/new" />;
   }
   return (

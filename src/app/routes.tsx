@@ -1,6 +1,6 @@
 import { ReactElement } from 'react';
 
-import { LoginPage,Logout } from '../features/auth';
+import { LoginPage, Logout } from '../features/auth';
 import { CategoriesContainer } from '../features/category';
 import { Dashboard, Statistics } from '../features/dashboard';
 import { LandingPage } from '../features/landing';

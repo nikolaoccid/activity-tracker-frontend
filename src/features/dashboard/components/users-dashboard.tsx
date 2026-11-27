@@ -1,10 +1,9 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
 
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
 import { HeaderTitle } from '../../shell';
-import { useProjectUserStatistics } from '../hooks/use-project-user-statistics.ts';
+import { useProjectUserStatistics } from '../hooks/use-statistics.ts';
 import { DashboardSingleWidget } from './dashboard-single-widget.tsx';
 import { PieChartComponent } from './pie-chart-component.tsx';
 
@@ -35,11 +34,9 @@ const Column = styled.div`
 `;
 export function UsersDashboard({ show }: { show: boolean }) {
   const { t } = useTranslation();
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
-  const { data: projectUserStatisticsAPI } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
 
-  const projectUserStatistics = projectUserStatisticsAPI as any;
   return (
     <Container show={show}>
       <Row>

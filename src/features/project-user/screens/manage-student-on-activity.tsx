@@ -1,20 +1,18 @@
 import styled from '@emotion/styled';
 import { ChangeEventHandler, useState } from 'react';
-import { useAsync } from 'react-async-hook';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 
+import { Activity } from '../../../shared/api';
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { backendFormattedDate } from '../../../shared/utils/backend-formatted-date.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
-import { useSchoolYear } from '../../school-year';
+import { useActivities } from '../../activity';
 import { StudentOnActivityTable } from '../components/student-on-activity-table.tsx';
-import { useStudentOnSchoolYear } from '../hooks/get-student-on-school-year.ts';
-import { useActivities } from '../hooks/use-activities.ts';
-import { useCreateStudentOnActivity } from '../hooks/use-create-student-on-activity.ts';
-import { useProjectUser } from '../hooks/use-project-user.ts';
+import { useEnrollOnActivity } from '../hooks/use-activity-enrollments.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
 const Input = styled.input`
   font-size: 14px;
@@ -31,51 +29,35 @@ const Section = styled.div`
 const ContentContainer = styled(PageContainer)`
   width: 100%;
 `;
-export const ManageStudentOnActivity = ({ onClose, query }: { onClose?: () => void; query: string }) => {
+export const ManageStudentOnActivity = ({ query }: { query?: string }) => {
   const { t } = useTranslation();
-  const { startYear, userId } = useParams();
-  const startYearInt = parseInt(startYear ?? '0');
-  const { data: schoolYear, isLoading: isLoadingSchoolYear } = useSchoolYear(startYearInt);
-  const { data: projectUser, isLoading: isLoadingProjectUser } = useProjectUser(userId);
-  const { data: studentOnSchoolYear, isLoading: isLoadingStudentOnSchoolYear } = useStudentOnSchoolYear(
-    schoolYear ? schoolYear?.id : 0,
-    projectUser?.id,
+  const navigate = useNavigate();
+  const { schoolYear, enrollment: studentOnSchoolYear, isLoading: isLoadingUser } = useUserEnrollment();
+  const { mutate: enrollOnActivity, isLoading: isEnrolling } = useEnrollOnActivity();
+  const { data: activities, isLoading: isLoadingActivities } = useActivities(
+    { query, status: 'active', schoolYearId: schoolYear?.id, studentOnSchoolYearId: studentOnSchoolYear?.id },
+    schoolYear !== undefined && studentOnSchoolYear !== undefined,
   );
-  const { execute: createStudentOnActivity, loading: isLoadingCreateStudentOnActivity } = useCreateStudentOnActivity();
-  const { getActivities, activities, isLoading: isLoadingActivities } = useActivities();
   const [enrollmentDate, setEnrollmentDate] = useState(frontendFormattedDate());
   const [actualActivityPrice, setActualActivityPrice] = useState(0);
 
-  useAsync(async () => {
-    await getActivities(
-      query,
-      'active',
-      schoolYear ? schoolYear?.id : 0,
-      studentOnSchoolYear ? (studentOnSchoolYear as any).id : 0,
+  const handleActivityClick = (activity: Activity) =>
+    studentOnSchoolYear &&
+    enrollOnActivity(
+      {
+        activityId: activity.id,
+        activityStatus: 'active',
+        actualActivityCost: actualActivityPrice,
+        studentOnSchoolYearId: studentOnSchoolYear.id,
+        enrollmentDate: backendFormattedDate(enrollmentDate).toISOString(),
+      },
+      { onSuccess: () => navigate(-1) },
     );
-  }, [schoolYear, projectUser, studentOnSchoolYear, query]);
-
-  const handleActivityClick = async (item) => {
-    await createStudentOnActivity({
-      activityId: item.id,
-      activityStatus: 'active',
-      actualActivityCost: actualActivityPrice,
-      studentOnSchoolYearId: studentOnSchoolYear ? (studentOnSchoolYear as any).id : 0,
-      enrollmentDate: backendFormattedDate(enrollmentDate),
-    });
-    onClose?.();
-  };
   const handleDateChange: ChangeEventHandler<HTMLInputElement> = (event) => {
     setEnrollmentDate(event.target.value);
   };
 
-  if (
-    isLoadingSchoolYear ||
-    isLoadingCreateStudentOnActivity ||
-    isLoadingProjectUser ||
-    isLoadingStudentOnSchoolYear ||
-    isLoadingActivities
-  ) {
+  if (isLoadingUser || isEnrolling || isLoadingActivities) {
     return <Spinner SpinnerComponent={PuffLoader} color={'#2196f3'} />;
   }
   return (
@@ -90,7 +72,7 @@ export const ManageStudentOnActivity = ({ onClose, query }: { onClose?: () => vo
           <Input
             type="number"
             value={actualActivityPrice}
-            onChange={(e) => setActualActivityPrice(parseInt(e.target.value))}
+            onChange={(e) => setActualActivityPrice(Number(e.target.value) || 0)}
           />
         </Section>
 

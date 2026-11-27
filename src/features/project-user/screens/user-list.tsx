@@ -2,14 +2,9 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
-import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
-import { DashboardHeader } from '../../shell';
-import { GlobalSearch } from '../../shell';
-import { ContentContainer, DashboardContainer } from '../../shell';
-import { Navigation } from '../../shell';
-import { Divider, HeaderTitle, RowContainer, UsersHeader } from '../../shell';
+import { ListScreen } from '../../shell';
+import { UserListItem } from '../api/project-user.api.ts';
 import { UsersTable } from '../components/user-table.tsx';
 
 const Select = styled.select`
@@ -26,62 +21,49 @@ const Select = styled.select`
   background-position: right 0.7rem top 50%;
   background-size: 0.65rem auto;
 `;
-const Records = styled.span`
-  font-family: Axiforma;
-  font-size: 15px;
-  font-weight: 400;
-`;
-export function UserList({
-  users,
-  setUserType,
-  setSearchQuery,
-  searchQuery,
-  setCurrentPage,
-}: {
-  users: {
-    items: [];
-    meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-  };
-  setUserType: (type: string) => void;
-  setSearchQuery: (query: string) => void;
-  setCurrentPage: (page: number) => void;
+
+interface UserListProps {
+  users: { items: UserListItem[]; meta: { totalItems: number; totalPages: number } } | undefined;
+  onScopeChange: (scope: 'all' | 'enrolled') => void;
+  onSearch: (query: string) => void;
   searchQuery: string;
-}) {
+  page: number;
+  onPageChange: (page: number) => void;
+}
+
+export function UserList({ users, onScopeChange, onSearch, searchQuery, page, onPageChange }: UserListProps) {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
   const navigate = useNavigate();
-  const handleSelectChange = (event) => {
-    setUserType(event.target.value);
-    setSearchQuery('');
-  };
 
   return (
-    <DashboardContainer>
-      <Navigation />
-      <ContentContainer>
-        <DashboardHeader text={t('Manage users')} />
-        <UsersHeader>
-          <HeaderTitle>{t('Users list')}</HeaderTitle>
-          <RowContainer>
-            <Select name="users" id="user-select" onChange={handleSelectChange}>
-              <option value="all">{t('All users')}</option>
-              <option value="schoolYearUsers">{t('Users enrolled on the academic year')}</option>
-            </Select>
-            <GlobalSearch setSearchQuery={setSearchQuery} clearSearch={searchQuery === ''} />
-            <AddNewButton text={t('Add user')} onClick={() => navigate(`/${schoolYear?.startYear}/users/new`)} />
-          </RowContainer>
-          <Records>
-            {(users as any)?.meta?.totalItems} {t('records found')}
-          </Records>
-        </UsersHeader>
-        <Divider />
-        <UsersTable users={users as any} />
-        <Pagination
-          totalPages={(users as any)?.meta?.totalPages}
-          currentPage={(users as any)?.meta?.currentPage}
-          setCurrentPage={setCurrentPage}
-        />
-      </ContentContainer>
-    </DashboardContainer>
+    <ListScreen
+      headerText={t('Manage users')}
+      title={t('Users list')}
+      addLabel={t('Add user')}
+      onAdd={() => navigate(`/${schoolYear?.startYear}/users/new`)}
+      onSearch={onSearch}
+      clearSearch={searchQuery === ''}
+      toolbar={
+        <Select
+          name="users"
+          id="user-select"
+          aria-label={t('Users list')}
+          onChange={(event) => {
+            onScopeChange(event.target.value === 'enrolled' ? 'enrolled' : 'all');
+            onSearch('');
+          }}
+        >
+          <option value="all">{t('All users')}</option>
+          <option value="enrolled">{t('Users enrolled on the academic year')}</option>
+        </Select>
+      }
+      totalItems={users?.meta.totalItems}
+      totalPages={users?.meta.totalPages}
+      currentPage={page}
+      onPageChange={onPageChange}
+    >
+      <UsersTable users={users?.items ?? []} />
+    </ListScreen>
   );
 }

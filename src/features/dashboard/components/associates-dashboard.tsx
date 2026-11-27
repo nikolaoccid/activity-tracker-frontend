@@ -1,10 +1,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
 
-import { useSchoolYear } from '../../school-year';
-import { useAssociateStatistics } from '../hooks/use-associate-statistics.ts';
-import { useProjectUserStatistics } from '../hooks/use-project-user-statistics.ts';
+import { useSelectedSchoolYear } from '../../school-year';
+import { useAssociateStatistics, useProjectUserStatistics } from '../hooks/use-statistics.ts';
 import { AssociatesDashboardTable } from './associates-dashboard-table.tsx';
 import { DashboardSingleWidget } from './dashboard-single-widget.tsx';
 
@@ -27,13 +25,10 @@ const Row = styled.div`
 `;
 export function AssociatesDashboard({ show }: { show: boolean }) {
   const { t } = useTranslation();
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
-  const { data: associateStatisticsAPI } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
-  const { data: projectUserStatisticsAPI } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { data: associateStatistics } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
 
-  const associateStatistics = associateStatisticsAPI as any;
-  const projectUserStatistics = projectUserStatisticsAPI as any;
   return (
     <Container show={show}>
       <Row>
@@ -65,7 +60,7 @@ export function AssociatesDashboard({ show }: { show: boolean }) {
         )}
       </Row>
       <Row>
-        <AssociatesDashboardTable data={associateStatistics} />
+        <AssociatesDashboardTable data={associateStatistics ?? []} />
       </Row>
     </Container>
   );

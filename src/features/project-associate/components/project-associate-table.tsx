@@ -4,6 +4,7 @@ import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { GridLoader } from 'react-spinners';
 
+import { ProjectAssociate } from '../../../shared/api';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 
@@ -40,22 +41,12 @@ const Icon = styled.td`
   padding-right: 10px;
   white-space: nowrap;
 `;
-export function ProjectAssociateTable({
-  data,
-}: {
-  data: {
-    items: any[];
-    meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-  };
-}) {
+export function ProjectAssociateTable({ associates }: { associates: ProjectAssociate[] }) {
   const navigate = useNavigate();
   const { data: schoolYear, isLoading } = useSelectedSchoolYear();
-  const onEditClick = (club) => {
+  const onEditClick = (club: ProjectAssociate) =>
     navigate(`/${schoolYear?.startYear}/project-associates/${club.id}/edit`);
-  };
-  const onRowClick = (club) => {
-    navigate(`/${schoolYear?.startYear}/project-associates/${club.id}`);
-  };
+  const onRowClick = (club: ProjectAssociate) => navigate(`/${schoolYear?.startYear}/project-associates/${club.id}`);
 
   if (isLoading) {
     return <Spinner SpinnerComponent={GridLoader} color={'#2196f3'} />;
@@ -64,21 +55,20 @@ export function ProjectAssociateTable({
     <TableContainer>
       <Table>
         <tbody>
-          {data &&
-            data.items.map((club, i) => (
-              <TableRow key={i}>
-                <Icon onClick={() => onRowClick(club)}>
-                  <GoDotFill size={18} color={'#00193f'} />
-                </Icon>
-                <TableDataLeft onClick={() => onRowClick(club)}>{club.clubName}</TableDataLeft>
-                <TableData onClick={() => onRowClick(club)}>{club.contactPerson}</TableData>
-                <TableData onClick={() => onRowClick(club)}>{club.email}</TableData>
-                <TableData onClick={() => onRowClick(club)}>{club.mobilePhone}</TableData>
-                <Icon>
-                  <MdEdit size={18} color={'#00193f'} onClick={() => onEditClick(club)} />
-                </Icon>
-              </TableRow>
-            ))}
+          {associates.map((club) => (
+            <TableRow key={club.id}>
+              <Icon onClick={() => onRowClick(club)}>
+                <GoDotFill size={18} color={'#00193f'} />
+              </Icon>
+              <TableDataLeft onClick={() => onRowClick(club)}>{club.clubName}</TableDataLeft>
+              <TableData onClick={() => onRowClick(club)}>{club.contactPerson}</TableData>
+              <TableData onClick={() => onRowClick(club)}>{club.email}</TableData>
+              <TableData onClick={() => onRowClick(club)}>{club.mobilePhone}</TableData>
+              <Icon>
+                <MdEdit size={18} color={'#00193f'} onClick={() => onEditClick(club)} />
+              </Icon>
+            </TableRow>
+          ))}
         </tbody>
       </Table>
     </TableContainer>

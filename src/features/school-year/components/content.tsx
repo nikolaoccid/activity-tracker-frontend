@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
+import { ReactNode } from 'react';
 
+import { Paginated, SchoolYear } from '../../../shared/api';
 import { ChooserWidget } from './chooser-widget.tsx';
 
 const Content = styled.div`
@@ -41,8 +43,8 @@ const Center = styled.div`
 `;
 
 interface ComponentContentProps {
-  header: any;
-  schoolYears: { items: any[]; meta: any[] };
+  header: ReactNode;
+  schoolYears: Paginated<SchoolYear>;
 }
 export function ComponentContent({ header, schoolYears }: ComponentContentProps) {
   return (
@@ -50,12 +52,11 @@ export function ComponentContent({ header, schoolYears }: ComponentContentProps)
       <Center>
         {header}
         <InnerContent>
-          {schoolYears &&
-            schoolYears.items.map((item, index) => (
-              <div key={index}>
-                <ChooserWidget item={item} index={index} />
-              </div>
-            ))}
+          {schoolYears.items.map((item, index) => (
+            <div key={item.id}>
+              <ChooserWidget item={item} index={index} />
+            </div>
+          ))}
         </InnerContent>
       </Center>
     </Content>

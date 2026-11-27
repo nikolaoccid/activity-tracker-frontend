@@ -1,14 +1,13 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
-import { api } from '../../../shared/api';
+import { Activity } from '../../../shared/api';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
+import { useDeleteActivity } from '../../activity';
 
 const TableContainer = styled.div`
   height: 100%;
@@ -39,22 +38,12 @@ const Icon = styled.td`
   white-space: nowrap;
   gap: 12px;
 `;
-export function ProjectAssociateActivityTable({ activities }: { activities: any }) {
+export function ProjectAssociateActivityTable({ activities }: { activities: Activity[] | undefined }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { startYear, projectAssociateId } = useParams();
-  const queryClient = useQueryClient();
-  const deleteAssociateActivity = async (activity) => {
-    try {
-      await api.deleteActivity(activity.id);
-      await queryClient.invalidateQueries(['getProjectAssociateById']);
-      toastSuccess(t('Successfully deleted the activity'));
-    } catch (e) {
-      toastError(t('Error, try again'));
-      console.log(e);
-    }
-  };
-  const onRowClick = (activity) =>
+  const { mutate: deleteActivity } = useDeleteActivity();
+  const onRowClick = (activity: Activity) =>
     navigate(`/${startYear}/project-associates/${projectAssociateId}/activities/${activity?.id}/edit`);
 
   if (!activities) {
@@ -65,36 +54,35 @@ export function ProjectAssociateActivityTable({ activities }: { activities: any 
     <TableContainer>
       <Table>
         <tbody>
-          {activities &&
-            activities.map((activity) => (
-              <TableRow key={activity.id}>
-                <Icon onClick={() => onRowClick(activity)}>
-                  <GoDotFill
-                    size={18}
-                    color={
-                      activity.activityStatus === 'active'
-                        ? 'green'
-                        : activity.activityStatus === 'inactive'
-                        ? 'red'
-                        : '#ece61b'
-                    }
-                  />
-                </Icon>
-                <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
-                <TableData onClick={() => onRowClick(activity)}>{activity?.projectAssociate?.clubName}</TableData>
-                <TableData onClick={() => onRowClick(activity)}>
-                  {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
-                </TableData>
-                <Icon>
-                  <MdDelete
-                    size={18}
-                    color={'#00193f'}
-                    onClick={() => deleteAssociateActivity(activity)}
-                    style={{ margin: '10px' }}
-                  />
-                </Icon>
-              </TableRow>
-            ))}
+          {activities.map((activity) => (
+            <TableRow key={activity.id}>
+              <Icon onClick={() => onRowClick(activity)}>
+                <GoDotFill
+                  size={18}
+                  color={
+                    activity.activityStatus === 'active'
+                      ? 'green'
+                      : activity.activityStatus === 'inactive'
+                      ? 'red'
+                      : '#ece61b'
+                  }
+                />
+              </Icon>
+              <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
+              <TableData onClick={() => onRowClick(activity)}>{activity?.projectAssociate?.clubName}</TableData>
+              <TableData onClick={() => onRowClick(activity)}>
+                {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
+              </TableData>
+              <Icon>
+                <MdDelete
+                  size={18}
+                  color={'#00193f'}
+                  onClick={() => deleteActivity(activity.id)}
+                  style={{ margin: '10px' }}
+                />
+              </Icon>
+            </TableRow>
+          ))}
         </tbody>
       </Table>
     </TableContainer>

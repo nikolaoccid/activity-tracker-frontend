@@ -22,7 +22,7 @@ const Counter = styled.div`
   width: 45%;
   font-size: 45px;
 `;
-export const BigBanner = ({ text, count, euro = false }) => {
+export const BigBanner = ({ text, count, euro = false }: { text: string; count?: number; euro?: boolean }) => {
   return (
     <Container>
       <Text>{text.toUpperCase()}</Text>

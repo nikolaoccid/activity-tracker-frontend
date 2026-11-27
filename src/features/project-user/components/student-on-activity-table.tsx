@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
+
+import { Activity } from '../../../shared/api';
 const TableContainer = styled.div`
   height: 100%;
   width: 100%;
@@ -35,15 +37,15 @@ export function StudentOnActivityTable({
   activities,
   onActivityClick,
 }: {
-  activities: any;
-  onActivityClick: (activity: any) => void;
+  activities: Activity[] | undefined;
+  onActivityClick: (activity: Activity) => void;
 }) {
   const { t } = useTranslation();
   return (
     <TableContainer>
       <Table>
         <tbody>
-          {activities && activities?.length !== 0 ? (
+          {activities && activities.length !== 0 ? (
             activities.map((item) => (
               <TableRow key={item.id} onClick={() => onActivityClick(item)}>
                 <Icon>

@@ -67,12 +67,12 @@ const ArrowContainer = styled.div`
 function LandingPage() {
   const { t } = useTranslation();
   const { data: user } = useAuthenticatedUser();
-  const firstSectionRef = useRef(null);
+  const firstSectionRef = useRef<HTMLDivElement>(null);
 
   const handleArrowClick = () => {
     if (firstSectionRef.current) {
       window.scrollTo({
-        top: (firstSectionRef as any)?.current?.offsetTop,
+        top: firstSectionRef.current.offsetTop,
         behavior: 'smooth',
       });
     }

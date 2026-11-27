@@ -5,12 +5,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
 import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
 import { useSchoolYear } from '../../school-year';
 import { useActivity } from '../hooks/use-activity.ts';
+import { useSaveActivity } from '../hooks/use-activity-mutations.ts';
 
 const validationSchema = Yup.object({
   activityName: Yup.string().required(() => i18n.t('Activity name is required')),
@@ -21,9 +20,9 @@ export function ManageActivity() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { projectAssociateId, activityId, startYear } = useParams();
-  const startYearInt = startYear ? parseInt(startYear) : 0;
-  const { data: activity } = useActivity(activityId);
-  const { data: schoolYear } = useSchoolYear(startYearInt);
+  const { data: activity } = useActivity(activityId ? Number(activityId) : undefined);
+  const { data: schoolYear } = useSchoolYear(startYear ? Number(startYear) : 0);
+  const { mutate: saveActivity, isLoading: isSaving } = useSaveActivity();
 
   const formik = useFormik({
     initialValues: {
@@ -32,28 +31,18 @@ export function ManageActivity() {
       activityPrice: activity?.activityPrice ?? 0,
       projectAssociateId: Number(projectAssociateId ?? 0),
       activityStatus: activity?.activityStatus ?? 'active',
-      schoolYearId: schoolYear ? schoolYear.id : 0,
+      schoolYearId: schoolYear?.id ?? 0,
     },
     validationSchema: validationSchema,
-    onSubmit: async (activityFormData) => {
-      try {
-        if (activity && activity.id) {
-          await api.updateActivity(activity.id.toString(), activityFormData);
-          toastSuccess(t('Activity successfully updated'));
-          navigate(`/${startYear}/project-associates/${projectAssociateId}`);
-        } else {
-          await api.createActivity(activityFormData);
-          toastSuccess(t('Activity successfully created'));
-          navigate(`/${startYear}/project-associates/${projectAssociateId}`);
-        }
-      } catch (e) {
-        toastError(t('Error, try again'));
-      }
-    },
+    onSubmit: (activityFormData) =>
+      saveActivity(
+        { id: activity?.id, activity: activityFormData },
+        { onSuccess: () => navigate(`/${startYear}/project-associates/${projectAssociateId}`) },
+      ),
     enableReinitialize: true,
   });
 
-  if (formik.isSubmitting) {
+  if (isSaving) {
     return <Spinner SpinnerComponent={RiseLoader} color={'#2196f3'} />;
   }
 

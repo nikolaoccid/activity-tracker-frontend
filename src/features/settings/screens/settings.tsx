@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { useAsync } from 'react-async-hook';
 import { useTranslation } from 'react-i18next';
 
@@ -29,7 +29,7 @@ const SettingsSelect = styled(Select)`
 export function Settings() {
   const { t, i18n } = useTranslation();
   const [settings, setSettings] = useState({ language: i18n.language });
-  const onLanguageChange = (event) => {
+  const onLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
     setSettings({ ...settings, language: event.target.value });
   };
 

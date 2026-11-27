@@ -1,11 +1,16 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { api } from '../../../shared/api';
+import { type ActivityFilter, activityKeys, findActivities, getActivity } from '../api/activity.api.ts';
 
-export function useActivity(activityId: string | undefined) {
+export function useActivity(activityId: number | undefined) {
   return useQuery({
-    queryKey: ['getActivity', activityId],
-    queryFn: () => api.getActivity((activityId ?? 0).toString()),
+    queryKey: activityKeys.detail(activityId ?? 0),
+    queryFn: () => getActivity(activityId ?? 0),
     enabled: activityId !== undefined,
   });
+}
+
+/** Activities matching `filter`; fetches only while `enabled`. */
+export function useActivities(filter: ActivityFilter, enabled = true) {
+  return useQuery({ queryKey: activityKeys.search(filter), queryFn: () => findActivities(filter), enabled });
 }

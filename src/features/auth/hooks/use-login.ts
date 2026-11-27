@@ -1,33 +1,29 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import { useState } from 'react';
-import { useAsyncCallback } from 'react-async-hook';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import i18n from 'i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { api } from '../../../shared/api';
-import { persistToken } from '../../../shared/api/api.ts';
-import { LoginDto } from '../../../shared/api/codegen';
+import { isApiError, saveSession } from '../../../shared/api';
+import { login } from '../api/auth.api.ts';
 
-export function useLogin({ email, password }: LoginDto) {
+interface Credentials {
+  email: string;
+  password: string;
+}
+
+/** Signs in, stores the session and moves on to the school-year chooser. `errorMessages` is empty until a failure. */
+export function useLogin({ email, password }: Credentials) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const [errorApiMessages, setErrorApiMessages] = useState<string[]>(['']);
 
-  const { loading: isLoading, execute: login } = useAsyncCallback(async () => {
-    try {
-      const { token } = await api.login({ email, password });
-      persistToken(token);
+  const mutation = useMutation({
+    mutationFn: () => login({ email, password }),
+    onSuccess: async ({ token }) => {
+      saveSession(token);
       await queryClient.invalidateQueries();
       navigate('/school-year');
-    } catch (e) {
-      console.error(e);
-      const err = e as AxiosError<any>;
-
-      if (err && err.response && err.response.data && err.response.data.message) {
-        setErrorApiMessages([err.response.data.message]);
-      }
-    }
+    },
   });
 
-  return { isLoading, login, errorApiMessages };
+  const errorMessages = isApiError(mutation.error) ? mutation.error.messagesOr(i18n.t('Error, try again')) : [];
+  return { isLoading: mutation.isLoading, login: () => mutation.mutate(), errorMessages };
 }

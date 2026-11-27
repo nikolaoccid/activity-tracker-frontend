@@ -1,8 +1,7 @@
 import styled from '@emotion/styled';
-import { useParams } from 'react-router-dom';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
 import { RowContainer } from '../../shell';
 import { Submenu } from '../../shell';
 import { BarChartComponent } from '../components/bar-chart-component.tsx';
@@ -11,23 +10,16 @@ import { PieChartComponent } from '../components/pie-chart-component.tsx';
 import ResponsiveTableComponent from '../components/responsive-table-component.tsx';
 import { SmallBanner } from '../components/small-banner.tsx';
 import { TinyBarChartsComponent } from '../components/tiny-bar-charts.tsx';
-import { useAssociateStatistics } from '../hooks/use-associate-statistics.ts';
-import { useProjectUserStatistics } from '../hooks/use-project-user-statistics.ts';
+import { useAssociateStatistics, useProjectUserStatistics } from '../hooks/use-statistics.ts';
 
 const RowCenteredWithGap = styled(RowContainer)`
   justify-content: center;
   gap: 10px;
 `;
 export const Statistics = () => {
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
-  const { data: associateStatisticsAPI } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
-  const { data: projectUserStatisticsAPI } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
-
-  const associateStatistics = associateStatisticsAPI as any;
-  const projectUserStatistics = projectUserStatisticsAPI as any;
-  console.log('associateStatistics', associateStatistics);
-  console.log('projectUserStatistics', projectUserStatistics);
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { data: associateStatistics } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
 
   return (
     <PageContainer>
@@ -39,7 +31,7 @@ export const Statistics = () => {
         {projectUserStatistics && (
           <BigBanner
             text="Procijenjena vrijednost projekta"
-            count={projectUserStatistics?.totalProjectValue}
+            count={projectUserStatistics?.estimatedProjectValue}
             euro={true}
           />
         )}
@@ -67,7 +59,7 @@ export const Statistics = () => {
                 { name: '<6', value: projectUserStatistics.ageGroups.under6 },
                 { name: '7 - 12', value: projectUserStatistics.ageGroups.age7to12 },
                 { name: '13 - 18', value: projectUserStatistics.ageGroups.age13to18 },
-                { name: '19 - 24', value: projectUserStatistics.ageGroups.under6 },
+                { name: '19 - 24', value: projectUserStatistics.ageGroups.age19to24 },
               ]}
             />
           )}

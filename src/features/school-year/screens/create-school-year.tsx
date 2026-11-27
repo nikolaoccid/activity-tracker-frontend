@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GridLoader } from 'react-spinners';
 
@@ -25,14 +25,10 @@ export const CreateSchoolYear = ({ hideHero = false }) => {
   const { t } = useTranslation();
   const { data: schoolYears, isLoading: schoolYearLoading } = useSchoolYears();
   const [selectedYear, setSelectedYear] = useState('choose');
-  const generatedSchoolYears = generateSchoolYears(
-    (schoolYears as any)?.items?.map((schoolYear) => schoolYear.startYear),
-  );
+  const generatedSchoolYears = generateSchoolYears(schoolYears?.items.map((schoolYear) => schoolYear.startYear));
   const { createSchoolYear, isLoading, errorMessages } = useCreateSchoolYear();
 
-  const handleClick = () => {
-    createSchoolYear(parseInt(selectedYear));
-  };
+  const handleClick = () => createSchoolYear(parseInt(selectedYear));
   if (isLoading || schoolYearLoading) {
     return <Spinner SpinnerComponent={GridLoader} color="#2196f3" />;
   }
@@ -46,7 +42,7 @@ export const CreateSchoolYear = ({ hideHero = false }) => {
             subtext="Choose a academic year you would like to create"
           />
         )}
-        <Select onChange={(e) => setSelectedYear(e.target.value)} value={selectedYear}>
+        <Select onChange={(e: ChangeEvent<HTMLSelectElement>) => setSelectedYear(e.target.value)} value={selectedYear}>
           <option value="choose">{t('Choose a academic year')}</option>
           {generatedSchoolYears?.map((schoolYear) => (
             <option key={schoolYear} value={schoolYear}>
@@ -59,7 +55,7 @@ export const CreateSchoolYear = ({ hideHero = false }) => {
             {t('Confirm')}
           </Button>
         </CenterContent>
-        {(errorMessages as any).map((error, index) => (
+        {errorMessages.map((error, index) => (
           <ErrorMessage key={index}>{error}</ErrorMessage>
         ))}
       </Content>

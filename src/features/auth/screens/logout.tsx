@@ -1,18 +1,20 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useAsync } from 'react-async-hook';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { clearToken } from '../../../shared/api/api.ts';
+import { clearSession } from '../../../shared/api';
 
 export function Logout() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
-  useAsync(async () => {
-    clearToken();
-    await queryClient.invalidateQueries();
+  useEffect(() => {
+    clearSession();
+    queryClient.clear();
     navigate('/');
-  }, []);
+  }, [navigate, queryClient]);
 
-  return <h1>Logout</h1>;
+  return <h1>{t('Logout')}</h1>;
 }

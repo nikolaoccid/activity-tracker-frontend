@@ -1,10 +1,12 @@
 import styled from '@emotion/styled';
 import { GoDotFill } from 'react-icons/go';
 import { MdEdit } from 'react-icons/md';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
+import { UserListItem } from '../api/project-user.api.ts';
+import { enrollmentStatus, statusColor } from '../model/user-status.ts';
 
 const TableContainer = styled.div`
   height: 100%;
@@ -34,68 +36,37 @@ const Icon = styled.td`
   padding-right: 10px;
   white-space: nowrap;
 `;
-export function UsersTable({
-  users,
-}: {
-  users: {
-    items: any[];
-    meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-  };
-}) {
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
+export function UsersTable({ users }: { users: UserListItem[] }) {
+  const { data: schoolYear } = useSelectedSchoolYear();
   const navigate = useNavigate();
-  const onEditClick = (user) => {
-    navigate(`/${schoolYear?.startYear}/users/${user.id}/edit`);
-  };
-  const onRowClick = (user) => {
-    navigate(`/${schoolYear?.startYear}/users/${user.id}`);
-  };
-  const userStatusOnSchoolYear = (user) => {
-    if (user?.schoolYearStatus) {
-      return user.schoolYearStatus;
-    } else {
-      const currentSchoolYear = user.studentOnSchoolYear.find((sy) => {
-        return schoolYear?.id === sy.schoolYearId;
-      });
-      return currentSchoolYear ? currentSchoolYear.status : null;
-    }
-  };
-  const getIconColor = (status) => {
-    if (status === 'active') {
-      return 'green';
-    } else if (status === 'inactive') {
-      return 'red';
-    } else {
-      return '#00193f';
-    }
-  };
-  const getStatusColorForUser = (user) => {
-    const statusColor = userStatusOnSchoolYear(user);
-    return getIconColor(statusColor);
-  };
+
   return (
     <TableContainer>
       <Table>
         <tbody>
-          {users &&
-            users.items.map((user) => (
-              <TableRow key={user.id}>
-                <Icon onClick={() => onRowClick(user)}>
-                  <GoDotFill size={18} color={getStatusColorForUser(user)} />
-                </Icon>
-                <TableData onClick={() => onRowClick(user)}>
-                  {user.childName} {user.childSurname}
-                </TableData>
-                <TableData onClick={() => onRowClick(user)}>
-                  {user.guardianName} {user.guardianSurname}
-                </TableData>
-                <TableData onClick={() => onRowClick(user)}>{croatianDateFormat(user.dateOfBirth)}</TableData>
-                <Icon>
-                  <MdEdit size={18} color={'#00193f'} onClick={() => onEditClick(user)} />
-                </Icon>
-              </TableRow>
-            ))}
+          {users.map((user) => (
+            <TableRow key={user.id}>
+              <Icon onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+                <GoDotFill size={18} color={statusColor(enrollmentStatus(user, schoolYear?.id))} />
+              </Icon>
+              <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+                {user.childName} {user.childSurname}
+              </TableData>
+              <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+                {user.guardianName} {user.guardianSurname}
+              </TableData>
+              <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+                {croatianDateFormat(user.dateOfBirth)}
+              </TableData>
+              <Icon>
+                <MdEdit
+                  size={18}
+                  color={'#00193f'}
+                  onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}/edit`)}
+                />
+              </Icon>
+            </TableRow>
+          ))}
         </tbody>
       </Table>
     </TableContainer>

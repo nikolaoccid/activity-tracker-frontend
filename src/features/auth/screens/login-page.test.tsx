@@ -2,12 +2,15 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { api } from '../../../shared/api';
+import { ApiError, readSession } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
+import { login } from '../api/auth.api.ts';
 import LoginPage from './login-page.tsx';
 
-vi.mock('../../../shared/api/index.ts', () => ({ api: { login: vi.fn() } }));
-vi.mock('../../../shared/api/api.ts', () => ({ persistToken: (t: string) => localStorage.setItem('token', t) }));
+vi.mock('../api/auth.api.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api/auth.api.ts')>()),
+  login: vi.fn(),
+}));
 
 describe('LoginPage', () => {
   beforeEach(() => {
@@ -25,16 +28,16 @@ describe('LoginPage', () => {
   });
 
   it('stores the token on success', async () => {
-    vi.mocked(api.login).mockResolvedValue({ token: 'jwt' } as never);
+    vi.mocked(login).mockResolvedValue({ token: 'jwt' } as never);
     renderWithProviders(<LoginPage />);
     await userEvent.type(screen.getByPlaceholderText('Email'), 'a@b.hr');
     await userEvent.type(screen.getByPlaceholderText('Password'), 'secret');
     await userEvent.click(screen.getByRole('button', { name: 'Login' }));
-    await waitFor(() => expect(localStorage.getItem('token')).toBe('jwt'));
+    await waitFor(() => expect(readSession()?.token).toBe('jwt'));
   });
 
   it('shows the backend error message on failure', async () => {
-    vi.mocked(api.login).mockRejectedValue({ response: { data: { message: 'Bad credentials' } } });
+    vi.mocked(login).mockRejectedValue(new ApiError('unauthorized', ['Bad credentials'], 401));
     renderWithProviders(<LoginPage />);
     await userEvent.type(screen.getByPlaceholderText('Email'), 'a@b.hr');
     await userEvent.type(screen.getByPlaceholderText('Password'), 'nope');

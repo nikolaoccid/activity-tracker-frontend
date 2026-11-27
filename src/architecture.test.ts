@@ -30,7 +30,9 @@ function edges(): Edge[] {
   return sourceFiles(SRC).flatMap((file) =>
     [...readFileSync(file, 'utf8').matchAll(IMPORT)].map((m) => ({
       from: relative(SRC, file).split(sep).join('/'),
-      to: relative(SRC, normalize(join(dirname(file), m[1]))).split(sep).join('/'),
+      to: relative(SRC, normalize(join(dirname(file), m[1])))
+        .split(sep)
+        .join('/'),
     })),
   );
 }

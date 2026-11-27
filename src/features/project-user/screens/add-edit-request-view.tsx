@@ -1,23 +1,18 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
-import {
+import type {
   CreateUserRequestDtoUserRequestCategoryEnum,
   CreateUserRequestDtoUserRequestStatusEnum,
-} from '../../../shared/api/codegen';
+} from '../../../shared/api';
 import { Button, CenterContent, FormError, FormField } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
-import { useSchoolYear } from '../../school-year';
-import { useStudentOnSchoolYear } from '../hooks/get-student-on-school-year.ts';
-import { useGetUserRequest, useGetUserRequests } from '../hooks/use-get-user-requests.ts';
-import { useProjectUser } from '../hooks/use-project-user.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
+import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 const validationSchema = Yup.object({
   userRequestTitle: Yup.string().required('Required'),
   userRequestQuantity: Yup.number().required('Required'),
@@ -34,15 +29,14 @@ export const Form = styled.form`
 `;
 export function AddEditRequestView() {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { startYear, userId, activityId, requestId } = useParams();
-  const { data: schoolYear } = useSchoolYear(startYear ? parseInt(startYear) : 0);
-  const schoolYearId = (schoolYear && schoolYear.id) ?? 0;
-  const { data: projectUser } = useProjectUser(userId);
-  const { data: studentOnSchoolYear } = useStudentOnSchoolYear(schoolYearId, projectUser?.id);
-  const { data: userRequests } = useGetUserRequests((studentOnSchoolYear as any)?.id, parseInt(activityId ?? '0'));
-  const userRequest = useGetUserRequest(parseInt(requestId ?? '0'), userRequests);
+  const { enrollment: studentOnSchoolYear } = useUserEnrollment();
+  const { data: userRequests } = useUserRequests(studentOnSchoolYear?.id);
+  const userRequest = userRequests?.find((request) => request.id === Number(requestId));
+  const { mutate: createRequest, isLoading: isCreating } = useCreateUserRequest();
+  const { mutate: updateRequest, isLoading: isUpdating } = useUpdateUserRequest();
+  const backToActivity = () => navigate(`/${startYear}/users/${userId}/activities/${activityId}`);
 
   const formik = useFormik({
     initialValues: {
@@ -55,10 +49,10 @@ export function AddEditRequestView() {
       userRequestStoreInfo: (requestId && userRequest?.userRequestStoreInfo) ?? '',
     },
     validationSchema: validationSchema,
-    onSubmit: async (values) => {
-      const userRequest = {
-        studentOnActivityId: parseInt(activityId ?? '0'),
-        studentOnSchoolYearId: (studentOnSchoolYear as any)?.id,
+    onSubmit: (values) => {
+      const changes = {
+        studentOnActivityId: Number(activityId ?? 0),
+        studentOnSchoolYearId: studentOnSchoolYear?.id,
         userRequestStatus: values.userRequestStatus as CreateUserRequestDtoUserRequestStatusEnum,
         userRequestCategory: values.userRequestCategory as CreateUserRequestDtoUserRequestCategoryEnum,
         userRequestTitle: values.userRequestTitle,
@@ -67,37 +61,19 @@ export function AddEditRequestView() {
         userRequestCostPerUnit: values.userRequestCostPerUnit as number,
         userRequestStoreInfo: values.userRequestStoreInfo,
       };
-      if (!requestId) {
-        try {
-          console.log('create');
-          await api.createUserRequests(userRequest);
-          await queryClient.invalidateQueries(['getUserRequests', (studentOnSchoolYear as any)?.id]);
-          toastSuccess(t('Operation successful'));
-          navigate(`/${startYear}/users/${userId}/activities/${activityId}`);
-        } catch (e) {
-          toastError(t('Error, try again'));
-        }
+      if (requestId) {
+        updateRequest(
+          { id: Number(requestId), changes: { ...changes, id: Number(requestId) } },
+          { onSuccess: backToActivity },
+        );
       } else {
-        try {
-          console.log('update');
-          const res = await api.updateUserRequests(requestId, {
-            ...userRequest,
-            id: parseInt(requestId),
-          });
-          console.log('res', res);
-          await queryClient.invalidateQueries(['getUserRequests', (studentOnSchoolYear as any)?.id]);
-          toastSuccess(t('Operation successful'));
-          navigate(`/${startYear}/users/${userId}/activities/${activityId}`);
-        } catch (e) {
-          console.log('error', e);
-          toastError(t('Error, try again'));
-        }
+        createRequest(changes, { onSuccess: backToActivity });
       }
     },
     enableReinitialize: true,
   });
 
-  if (formik.isSubmitting) {
+  if (isCreating || isUpdating) {
     return <Spinner SpinnerComponent={RiseLoader} color={'#2196f3'} />;
   }
   return (

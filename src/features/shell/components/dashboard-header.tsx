@@ -1,9 +1,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
 
 import { UserBadge } from '../../auth';
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
 
 const Container = styled.div`
   display: flex;
@@ -32,8 +31,7 @@ const Column = styled.div`
 
 export function DashboardHeader({ text, showSubtext = true }: { text: string; showSubtext?: boolean }) {
   const { t } = useTranslation();
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
+  const { data: schoolYear } = useSelectedSchoolYear();
   return (
     <Container>
       <Column>

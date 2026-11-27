@@ -1,10 +1,8 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { useAsync } from 'react-async-hook';
 import { useTranslation } from 'react-i18next';
 import { MdEdit } from 'react-icons/md';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
@@ -13,12 +11,10 @@ import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
-import { useSchoolYear } from '../../school-year';
 import { UserActivityTable } from '../components/user-activity-table.tsx';
-import { useStudentOnSchoolYear } from '../hooks/get-student-on-school-year.ts';
-import { useProjectUser } from '../hooks/use-project-user.ts';
-import { useStudentOnActivities } from '../hooks/use-student-on-activities.ts';
-import { useUpdateStudentOnSchoolYear } from '../hooks/use-update-student-on-school-year.ts';
+import { useActivityEnrollments } from '../hooks/use-activity-enrollments.ts';
+import { useUnenrollUser } from '../hooks/use-enrollment.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
 export const ProfileContainer = styled.div`
   display: flex;
@@ -125,43 +121,25 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
   // The API stores the enrollment basis as an enum value (zmn, preporuka, udomiteljstvo); show the translated label.
   const protectionTypeLabel = (value: string) =>
     (
-      {
+      ({
         zmn: t('Direct enrollment'),
         preporuka: t('Recommendation'),
         udomiteljstvo: t('Foster parents'),
-      } as Record<string, string>
+      }) as Record<string, string>
     )[value] ?? value;
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { userId, startYear } = useParams();
-  const { data: schoolYear, isLoading: isLoadingSchoolYear } = useSchoolYear(startYear ? parseInt(startYear) : 0);
-  const schoolYearId = (schoolYear && schoolYear.id) ?? 0;
-  const { data: projectUser, isLoading } = useProjectUser(userId);
-  const { data: studentOnSchoolYear } = useStudentOnSchoolYear(schoolYearId, projectUser?.id);
-
-  const { updateStudentOnSchoolYear, isLoading: isLoadingUpdateStudentOnSchoolYear } = useUpdateStudentOnSchoolYear();
-  const { data: studentOnActivities } = useStudentOnActivities((studentOnSchoolYear as any)?.id);
+  const { schoolYear, user: projectUser, enrollment: studentOnSchoolYear, isLoading } = useUserEnrollment();
+  const { mutate: unenroll, isLoading: isUnenrolling } = useUnenrollUser();
+  const { data: studentOnActivities } = useActivityEnrollments(studentOnSchoolYear?.id);
   const [menuState, setMenuState] = useState('schoolyear');
 
-  const handleEnrollment = () => {
-    navigate(`/${schoolYear && schoolYear.startYear}/users/${projectUser?.id}/enroll`);
+  const handleEnrollment = () => navigate(`/${schoolYear?.startYear}/users/${projectUser?.id}/enroll`);
+
+  const handleUnenrollment = () => {
+    if (studentOnSchoolYear?.status === 'active') unenroll(studentOnSchoolYear);
   };
 
-  const handleUnenrollment = async () => {
-    const enrollment = studentOnSchoolYear;
-    if (enrollment && (enrollment as any).status === 'active') {
-      await updateStudentOnSchoolYear((enrollment as any).id.toString(), {
-        ...(enrollment as any),
-        status: 'inactive',
-      });
-    }
-  };
-
-  useAsync(async () => {
-    await queryClient.invalidateQueries(['getStudentOnActivities']);
-  }, []);
-
-  if (isLoading || isLoadingSchoolYear || isLoadingUpdateStudentOnSchoolYear) {
+  if (isLoading || isUnenrolling) {
     return <Spinner SpinnerComponent={PuffLoader} color={'#2196f3'} />;
   }
   return (
@@ -172,7 +150,7 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
             <ProfileHeader>
               {projectUser.childName} {projectUser.childSurname}
             </ProfileHeader>
-            <Status status={(studentOnSchoolYear && (studentOnSchoolYear as any).status) ?? 'inactive'}></Status>
+            <Status status={(studentOnSchoolYear && studentOnSchoolYear.status) ?? 'inactive'}></Status>
           </HeaderContainer>
           <MdEdit
             size={18}
@@ -201,26 +179,25 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
           <ProfileItem>
             <Label>{t('Enrollment basis')}</Label>
             <Value>
-              {studentOnSchoolYear && (studentOnSchoolYear as any).status === 'active'
-                ? ((studentOnSchoolYear as any).sourceSystem.toUpperCase() === 'OBITELJSKICENTAR'
+              {studentOnSchoolYear && studentOnSchoolYear.status === 'active'
+                ? (studentOnSchoolYear.sourceSystem.toUpperCase() === 'OBITELJSKICENTAR'
                     ? t('Family center')
                     : t('Social welfare')) +
                   ', ' +
-                  protectionTypeLabel((studentOnSchoolYear as any).protectionType)
+                  protectionTypeLabel(studentOnSchoolYear.protectionType)
                 : t('Not enrolled')}
             </Value>
           </ProfileItem>
           <ProfileItem>
             <Label>{t('Enrollment date')}</Label>
             <Value>
-              {studentOnSchoolYear && (studentOnSchoolYear as any).status === 'active'
-                ? croatianDateFormat((studentOnSchoolYear as any).dateOfEnrollment)
+              {studentOnSchoolYear && studentOnSchoolYear.status === 'active'
+                ? croatianDateFormat(studentOnSchoolYear.dateOfEnrollment)
                 : t('Not enrolles')}
             </Value>
           </ProfileItem>
           <ButtonContainer>
-            {(studentOnSchoolYear as any)?.length === 0 ||
-            (studentOnSchoolYear && (studentOnSchoolYear as any).status === 'inactive') ? (
+            {studentOnSchoolYear === null || studentOnSchoolYear?.status === 'inactive' ? (
               <Button backgroundColor="#5cb85c" onClick={handleEnrollment}>
                 {t('Enroll on the academic year')}
               </Button>
@@ -282,7 +259,7 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
               <AddNewButton
                 text={t('Add')}
                 onClick={() => navigate(`/${schoolYear?.startYear}/users/${projectUser?.id}/activities/new`)}
-                disabled={(studentOnSchoolYear as any)?.status === 'inactive'}
+                disabled={studentOnSchoolYear?.status === 'inactive'}
               />
             </RightContainer>
           </HeaderContainer>

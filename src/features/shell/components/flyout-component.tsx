@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { Flyout } from 'pivotal-ui/react/flyout';
+import { ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { PanelSubtitle, PanelTitle } from '../../../shared/ui/typography.tsx';
@@ -13,23 +14,16 @@ const Column = styled.div`
 interface FlyoutComponentProps {
   flyoutTitle: string;
   onHide: () => void;
-  RenderComponent: any;
+  RenderComponent: ComponentType;
   flyoutWidth?: string;
-  showFlyout?: boolean;
 }
 
-export function FlyoutComponent({
-  flyoutWidth,
-  flyoutTitle,
-  onHide,
-  RenderComponent,
-  showFlyout = true,
-}: FlyoutComponentProps) {
+export function FlyoutComponent({ flyoutWidth, flyoutTitle, onHide, RenderComponent }: FlyoutComponentProps) {
   const { data: schoolYear } = useSelectedSchoolYear();
   const { t } = useTranslation();
   return (
     <Flyout
-      show={showFlyout}
+      show
       animationDuration={100}
       width={flyoutWidth}
       header={

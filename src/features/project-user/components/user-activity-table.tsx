@@ -1,18 +1,15 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete } from 'react-icons/md';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
-import { api } from '../../../shared/api';
+import { StudentOnActivity } from '../../../shared/api';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
-import { useSelectedSchoolYear } from '../../school-year';
-import { useStudentOnSchoolYear } from '../hooks/get-student-on-school-year.ts';
-import { useProjectUser } from '../hooks/use-project-user.ts';
+import { useRemoveActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
 export const TableContainer = styled.div`
   height: 100%;
@@ -49,28 +46,14 @@ export const HeaderData = styled.th`
   text-wrap: normal;
   word-wrap: break-word;
 `;
-export function UserActivityTable({ activities }: { activities: any }) {
+export function UserActivityTable({ activities }: { activities: StudentOnActivity[] | undefined }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const { userId } = useParams();
-  const { data: schoolYear, isLoading: isLoadingSchoolYear } = useSelectedSchoolYear();
-  const { data: projectUser, isLoading } = useProjectUser(userId);
-  const { data: studentOnSchoolYear } = useStudentOnSchoolYear(schoolYear?.id, projectUser?.id);
+  const { schoolYear, user: projectUser, enrollment: studentOnSchoolYear, isLoading } = useUserEnrollment();
+  const { mutate: removeActivityEnrollment } = useRemoveActivityEnrollment();
 
-  const deleteActivityEnrollment = async (activity) => {
-    try {
-      await api.deleteStudentOnActivity(activity.id);
-      await queryClient.invalidateQueries(['getStudentOnActivities']);
-      toastSuccess(t('Operation successful'));
-    } catch (e) {
-      toastError(t('Error, try again'));
-      console.log(e);
-    }
-  };
-
-  const onRowClick = (activity) => {
-    if (studentOnSchoolYear && (studentOnSchoolYear as any).status !== 'inactive') {
+  const onRowClick = (activity: StudentOnActivity) => {
+    if (studentOnSchoolYear && studentOnSchoolYear.status !== 'inactive') {
       navigate(`/${schoolYear?.startYear}/users/${projectUser?.id}/activities/${activity.id}`);
     }
   };
@@ -79,7 +62,7 @@ export function UserActivityTable({ activities }: { activities: any }) {
     return null;
   }
 
-  if (isLoading || isLoadingSchoolYear) {
+  if (isLoading) {
     return <Spinner SpinnerComponent={ClockLoader} color="#2196f3" />;
   }
 
@@ -123,7 +106,7 @@ export function UserActivityTable({ activities }: { activities: any }) {
                     size={18}
                     color={'#00193f'}
                     onClick={() =>
-                      (studentOnSchoolYear as any)?.status === 'active' ? deleteActivityEnrollment(activity) : undefined
+                      studentOnSchoolYear?.status === 'active' ? removeActivityEnrollment(activity.id) : undefined
                     }
                     style={{ margin: '10px' }}
                   />

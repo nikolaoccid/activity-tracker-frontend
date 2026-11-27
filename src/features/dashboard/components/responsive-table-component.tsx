@@ -2,6 +2,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
+import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
+
 const TableContainer = styled.div`
   width: 100%;
   overflow-x: auto;
@@ -32,7 +34,7 @@ const HeaderData = styled.th`
   text-wrap: normal;
   word-wrap: break-word;
 `;
-const ResponsiveTableComponent = ({ data }) => {
+const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsResponse[] }) => {
   const { t } = useTranslation();
   return (
     <TableContainer>
@@ -44,8 +46,8 @@ const ResponsiveTableComponent = ({ data }) => {
           </tr>
         </thead>
         <tbody>
-          {data.map((item, index) => (
-            <TableRow key={index}>
+          {data.map((item) => (
+            <TableRow key={item.categoryName}>
               <TableCell>{item.categoryName}</TableCell>
               <TableCell>{item.totalAssociatesPerCategory}</TableCell>
               <TableCell>{item.totalFreeActivities}</TableCell>

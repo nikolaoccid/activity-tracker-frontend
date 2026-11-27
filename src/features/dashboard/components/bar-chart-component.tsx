@@ -1,6 +1,11 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'recharts';
 
-export const BarChartComponent = ({ data }) => {
+export interface ActivityCounts {
+  name: string;
+  [series: string]: string | number;
+}
+
+export const BarChartComponent = ({ data }: { data: ActivityCounts[] }) => {
   return (
     <BarChart width={730} height={250} data={data}>
       <CartesianGrid strokeDasharray="3 3" />

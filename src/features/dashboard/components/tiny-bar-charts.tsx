@@ -1,6 +1,12 @@
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts';
 
-export const TinyBarChartsComponent = ({ data, color }) => {
+export const TinyBarChartsComponent = ({
+  data,
+  color,
+}: {
+  data: { name: string; sustav: number }[];
+  color: string;
+}) => {
   return (
     <BarChart width={730} height={250} data={data}>
       <CartesianGrid strokeDasharray="3 3" />

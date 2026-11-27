@@ -1,18 +1,31 @@
 import styled from '@emotion/styled';
 import Hamburger from 'hamburger-react';
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { IconType } from 'react-icons';
 import { FaCalendarAlt, FaExchangeAlt } from 'react-icons/fa';
 import { FaUsers } from 'react-icons/fa6';
 import { HiSquares2X2 } from 'react-icons/hi2';
 import { IoMdHome, IoMdSettings } from 'react-icons/io';
 import { IoLogOut } from 'react-icons/io5';
 import { MdOutlineSportsSoccer } from 'react-icons/md';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
 
-const NavigationContainer = styled.div`
+interface MenuItem {
+  name: string;
+  icon: IconType;
+  /** Matched against the current path to highlight the item. */
+  match: string;
+  href: string;
+}
+interface MenuSection {
+  title?: string;
+  items: MenuItem[];
+}
+
+const NavigationContainer = styled.nav`
   display: flex;
   flex-direction: column;
   padding: 20px 20px 0px;
@@ -46,11 +59,15 @@ const Section = styled.div`
   gap: 10px;
   padding: 20px 20px 5px 20px;
 `;
-const SectionTitle = styled.span`
+const SectionTitle = styled.h2`
+  margin: 0;
+  font-weight: 400;
   font-size: 12px;
   color: #afafaf;
 `;
-const SectionItem = styled.div<{ active: boolean }>`
+const SectionItem = styled(Link)<{ active: boolean }>`
+  color: inherit;
+  text-decoration: none;
   display: flex;
   align-items: center;
   gap: 15px;
@@ -93,73 +110,72 @@ const Logo = styled.span`
   color: #ffffff;
 `;
 
+/** The item whose `match` appears last in the path wins, so `/2026/school-years` selects "Academic years". */
+function activeItem(sections: MenuSection[], pathname: string): string | undefined {
+  const matches = sections.flatMap((section) => section.items).filter((item) => pathname.includes(item.match));
+  return matches[matches.length - 1]?.match;
+}
+
 export function Navigation() {
   const { t } = useTranslation();
   const [isOpen, setOpen] = useState(false);
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
-  const [currentLink, setCurrentLink] = useState('pocetna');
-  const location = useLocation();
-  const navigate = useNavigate();
-  const menuItems = {
-    Other: [
-      {
-        name: t('Change the academic year'),
-        icon: FaExchangeAlt,
-        innerName: 'changeSchoolYear',
-        href: '/school-year',
-      },
-    ],
-    [`${schoolYear?.startYear} / ${schoolYear?.endYear}`]: [
-      { name: t('Dashboard'), icon: IoMdHome, innerName: 'pocetna', href: `/${startYear}/dashboard` },
-      { name: t('Users'), icon: FaUsers, innerName: 'user', href: `/${startYear}/users` },
-      {
-        name: t('Associates'),
-        icon: MdOutlineSportsSoccer,
-        innerName: 'project-associate',
-        href: `/${startYear}/project-associates`,
-      },
-    ],
-    [t('SETTINGS')]: [
-      { name: t('Categories'), icon: HiSquares2X2, innerName: 'categor', href: `/${startYear}/categories` },
-      { name: t('Academic years'), icon: FaCalendarAlt, innerName: 'school-year', href: `/${startYear}/school-years` },
-      { name: t('Settings'), icon: IoMdSettings, innerName: 'settings', href: `/${startYear}/settings` },
-      // { name: 'Sigurnost', icon: MdSecurity, innerName: 'security' },
-    ],
-    NoTitleSection: [{ name: t('Logout'), icon: IoLogOut, innerName: 'logout', href: '/logout' }],
-  };
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { pathname } = useLocation();
+  const startYear = schoolYear?.startYear;
 
-  useEffect(() => {
-    Object.keys(menuItems).map((section) => {
-      menuItems[section].map((item) => {
-        if (location.pathname.includes(item.innerName)) {
-          setCurrentLink(item.innerName);
-        }
-      });
-    });
-  }, [location, menuItems]);
+  const sections: MenuSection[] = [
+    {
+      items: [
+        { name: t('Change the academic year'), icon: FaExchangeAlt, match: 'changeSchoolYear', href: '/school-year' },
+      ],
+    },
+    {
+      title: `${schoolYear?.startYear} / ${schoolYear?.endYear}`,
+      items: [
+        { name: t('Dashboard'), icon: IoMdHome, match: 'dashboard', href: `/${startYear}/dashboard` },
+        { name: t('Users'), icon: FaUsers, match: 'user', href: `/${startYear}/users` },
+        {
+          name: t('Associates'),
+          icon: MdOutlineSportsSoccer,
+          match: 'project-associate',
+          href: `/${startYear}/project-associates`,
+        },
+      ],
+    },
+    {
+      title: t('SETTINGS'),
+      items: [
+        { name: t('Categories'), icon: HiSquares2X2, match: 'categor', href: `/${startYear}/categories` },
+        { name: t('Academic years'), icon: FaCalendarAlt, match: 'school-year', href: `/${startYear}/school-years` },
+        { name: t('Settings'), icon: IoMdSettings, match: 'settings', href: `/${startYear}/settings` },
+      ],
+    },
+    { items: [{ name: t('Logout'), icon: IoLogOut, match: 'logout', href: '/logout' }] },
+  ];
+  const current = activeItem(sections, pathname);
 
   return (
-    <NavigationContainer>
+    <NavigationContainer aria-label={t('Main navigation')}>
       <LogoSection>
         <Logo>{t('Activity Tracker')}</Logo>
         <HamburgerContainer>
-          <Hamburger color="#ffffff" size={25} toggled={isOpen} toggle={setOpen} />
+          <Hamburger color="#ffffff" size={25} toggled={isOpen} toggle={setOpen} label={t('Menu')} />
         </HamburgerContainer>
       </LogoSection>
 
       <SectionContainer isOpen={isOpen}>
-        {Object.keys(menuItems).map((section) => (
-          <Section key={section}>
-            <SectionTitle>{section !== 'NoTitleSection' && section !== 'Other' ? section : ''}</SectionTitle>
-            {menuItems[section].map((item) => (
+        {sections.map((section) => (
+          <Section key={section.title ?? section.items[0].match}>
+            {section.title && <SectionTitle>{section.title}</SectionTitle>}
+            {section.items.map(({ name, icon: Icon, match, href }) => (
               <SectionItem
-                key={item.name}
-                active={currentLink === item.innerName}
-                onClick={() => item.href && navigate(item.href)}
+                key={match}
+                to={href}
+                active={current === match}
+                aria-current={current === match ? 'page' : undefined}
               >
-                {React.createElement(item.icon)}
-                <SectionItemText> {item.name}</SectionItemText>
+                <Icon aria-hidden />
+                <SectionItemText> {name}</SectionItemText>
               </SectionItem>
             ))}
           </Section>

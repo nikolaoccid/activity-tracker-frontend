@@ -6,9 +6,10 @@ import { DashboardHeader } from '../../shell';
 import { ContentContainer, DashboardContainer } from '../../shell';
 import { Navigation } from '../../shell';
 import { AssociatesDashboard } from '../components/associates-dashboard.tsx';
-import { DashboardNavigation, navEnum } from '../components/dashboard-navigation.tsx';
+import { DashboardNavigation } from '../components/dashboard-navigation.tsx';
 import { Overview } from '../components/overview.tsx';
 import { UsersDashboard } from '../components/users-dashboard.tsx';
+import { navEnum } from '../model/dashboard-sections.ts';
 const InnerContainer = styled.div`
   display: flex;
   flex-direction: column;

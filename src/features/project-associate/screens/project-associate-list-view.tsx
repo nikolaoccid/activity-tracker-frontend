@@ -1,69 +1,31 @@
-import styled from '@emotion/styled';
-import { useState } from 'react';
-import { useAsync } from 'react-async-hook';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
-import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
-import { DashboardHeader } from '../../shell';
-import { GlobalSearch } from '../../shell';
-import { ContentContainer, DashboardContainer } from '../../shell';
-import { Navigation } from '../../shell';
-import { Divider, HeaderTitle, RowContainer, UsersHeader } from '../../shell';
+import { ListScreen, useListState } from '../../shell';
 import { ProjectAssociateTable } from '../components/project-associate-table.tsx';
-import { useGetProjectAssociates } from '../hooks/use-get-project-associates.ts';
-const Records = styled.span`
-  font-family: Axiforma;
-  font-size: 15px;
-  font-weight: 400;
-`;
+import { useProjectAssociates } from '../hooks/use-project-associates.ts';
+
 export function ProjectAssociateListView() {
   const { t } = useTranslation();
-  const [currentPage, setCurrentPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState('');
-  const { data: associates, refetch: refetchAssociates } = useGetProjectAssociates(currentPage, searchQuery);
-
-  useAsync(async () => {
-    await refetchAssociates();
-  }, [searchQuery, currentPage]);
-
-  const { data: schoolYear } = useSelectedSchoolYear();
   const navigate = useNavigate();
-
-  const onSearch = (query: string) => {
-    setCurrentPage(1);
-    setSearchQuery(query);
-  };
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { page, setPage, query, search } = useListState();
+  const { data: associates } = useProjectAssociates(page, query);
 
   return (
-    <DashboardContainer>
-      <Navigation />
-      <ContentContainer>
-        <DashboardHeader text={t('Manage associates')} />
-        <UsersHeader>
-          <HeaderTitle>{t('Associates list')}</HeaderTitle>
-          <RowContainer>
-            <GlobalSearch setSearchQuery={onSearch} />
-            <AddNewButton
-              text={t('Add associate')}
-              onClick={() => navigate(`/${schoolYear?.startYear}/project-associates/new`)}
-            />
-          </RowContainer>
-
-          <Records>
-            {(associates as any)?.meta?.totalItems} {t('records found')}
-          </Records>
-        </UsersHeader>
-        <Divider />
-        <ProjectAssociateTable data={associates as any} />
-        <Pagination
-          totalPages={(associates as any)?.meta?.totalPages}
-          currentPage={(associates as any)?.meta?.currentPage}
-          setCurrentPage={setCurrentPage}
-        />
-      </ContentContainer>
-    </DashboardContainer>
+    <ListScreen
+      headerText={t('Manage associates')}
+      title={t('Associates list')}
+      addLabel={t('Add associate')}
+      onAdd={() => navigate(`/${schoolYear?.startYear}/project-associates/new`)}
+      onSearch={search}
+      totalItems={associates?.meta.totalItems}
+      totalPages={associates?.meta.totalPages}
+      currentPage={page}
+      onPageChange={setPage}
+    >
+      <ProjectAssociateTable associates={associates?.items ?? []} />
+    </ListScreen>
   );
 }

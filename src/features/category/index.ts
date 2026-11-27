@@ -1,2 +1,2 @@
-export { useGetDropdownCategories } from './hooks/use-get-dropdown-categories.ts';
+export { useCategoryOptions } from './hooks/use-categories.ts';
 export { CategoriesContainer } from './screens/categories-container.tsx';

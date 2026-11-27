@@ -1,15 +1,13 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete, MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { GridLoader } from 'react-spinners';
 
-import { deleteCategory } from '../../../shared/api/api.ts';
+import { Category } from '../../../shared/api';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
 import { useSelectedSchoolYear } from '../../school-year';
+import { useDeleteCategory } from '../hooks/use-category-mutations.ts';
 
 const TableContainer = styled.div`
   height: 100%;
@@ -40,30 +38,10 @@ const Icon = styled.td`
   white-space: nowrap;
   cursor: pointer;
 `;
-export function CategoriesTable({
-  data,
-}: {
-  data: {
-    items: any[];
-    meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-  };
-}) {
-  const { t } = useTranslation();
-  const queryClient = useQueryClient();
+export function CategoriesTable({ categories }: { categories: Category[] }) {
   const navigate = useNavigate();
   const { data: schoolYear, isLoading } = useSelectedSchoolYear();
-  const onEditClick = (category) => {
-    navigate(`/${schoolYear?.startYear}/categories/${category.id}/edit`);
-  };
-  const onDeleteClick = async (category) => {
-    try {
-      await deleteCategory(category.id);
-      await queryClient.invalidateQueries(['getCategories']);
-      toastSuccess(t('Operation successfull'));
-    } catch (e) {
-      toastError(t('Error, try again'));
-    }
-  };
+  const { mutate: deleteCategory } = useDeleteCategory();
 
   if (isLoading) {
     return <Spinner SpinnerComponent={GridLoader} color={'#2196f3'} />;
@@ -72,19 +50,22 @@ export function CategoriesTable({
     <TableContainer>
       <Table>
         <tbody>
-          {data &&
-            data.items.map((category, i) => (
-              <TableRow key={i}>
-                <Icon>
-                  <GoDotFill size={18} color={'#00193f'} />
-                </Icon>
-                <TableDataLeft>{category.categoryName}</TableDataLeft>
-                <Icon>
-                  <MdEdit size={18} color={'#00193f'} onClick={() => onEditClick(category)} />
-                  <MdDelete size={18} color={'#00193f'} onClick={() => onDeleteClick(category)} />
-                </Icon>
-              </TableRow>
-            ))}
+          {categories.map((category) => (
+            <TableRow key={category.id}>
+              <Icon>
+                <GoDotFill size={18} color={'#00193f'} />
+              </Icon>
+              <TableDataLeft>{category.categoryName}</TableDataLeft>
+              <Icon>
+                <MdEdit
+                  size={18}
+                  color={'#00193f'}
+                  onClick={() => navigate(`/${schoolYear?.startYear}/categories/${category.id}/edit`)}
+                />
+                <MdDelete size={18} color={'#00193f'} onClick={() => deleteCategory(category.id)} />
+              </Icon>
+            </TableRow>
+          ))}
         </tbody>
       </Table>
     </TableContainer>

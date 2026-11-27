@@ -8,9 +8,9 @@ import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
 import { ProjectAssociateActivityTable } from '../components/project-associate-activity-table.tsx';
-import { useGetProjectAssociate } from '../hooks/use-get-project-associate.ts';
+import { useProjectAssociate } from '../hooks/use-project-associates.ts';
 
 const ProfileContainer = styled.div`
   display: flex;
@@ -91,9 +91,11 @@ const RightContainer = styled.div`
 const ProjectAssociateView = ({ onClose }: { onClose?: () => void }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { projectAssociateId, startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0'));
-  const { data: projectAssociate, isLoading } = useGetProjectAssociate(projectAssociateId);
+  const { projectAssociateId } = useParams();
+  const { data: schoolYear } = useSelectedSchoolYear();
+  const { data: projectAssociate, isLoading } = useProjectAssociate(
+    projectAssociateId ? Number(projectAssociateId) : undefined,
+  );
 
   if (isLoading) {
     return <Spinner SpinnerComponent={PropagateLoader} color={'#2196f3'} />;
@@ -156,7 +158,7 @@ const ProjectAssociateView = ({ onClose }: { onClose?: () => void }) => {
                 onClick={() =>
                   navigate(`/${schoolYear?.startYear}/project-associates/${projectAssociate?.id}/activities/new`)
                 }
-                disabled={(projectAssociate as any)?.projectAssociateStatus === 'inactive'}
+                disabled={projectAssociate?.projectAssociateStatus === 'inactive'}
               />
             </RightContainer>
           </HeaderContainer>

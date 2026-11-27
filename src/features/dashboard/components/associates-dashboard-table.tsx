@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
+import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
+
 const TableContainer = styled.div`
   height: 100%;
   padding: 0px 25px 0 25px;
@@ -38,7 +40,7 @@ const Icon = styled.td`
   padding-right: 10px;
   white-space: nowrap;
 `;
-export function AssociatesDashboardTable({ data }: { data: any[] }) {
+export function AssociatesDashboardTable({ data }: { data: ProjectAssociatesStatisticsResponse[] }) {
   const { t } = useTranslation();
   return (
     <TableContainer>

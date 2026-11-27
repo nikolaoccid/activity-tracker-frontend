@@ -64,11 +64,7 @@ function LoginPage() {
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const { login, isLoading, errorApiMessages: errorMessages } = useLogin({ email, password });
-
-  const handleLogin = async () => {
-    await login();
-  };
+  const { login, isLoading, errorMessages } = useLogin({ email, password });
 
   return (
     <>
@@ -87,7 +83,7 @@ function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </InputContainer>
-            <Button onClick={handleLogin} disabled={email === '' || password === '' || isLoading}>
+            <Button onClick={login} disabled={email === '' || password === '' || isLoading}>
               Login
             </Button>
             {errorMessages.map((error, index) => (

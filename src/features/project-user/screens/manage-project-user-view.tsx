@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useState } from 'react';
@@ -9,26 +8,29 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
 import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
 import { useSchoolYear, useSchoolYearFromParams } from '../../school-year';
-import { useGetProjectUser } from '../hooks/use-get-project-user.ts';
+import { useSaveUser } from '../hooks/use-save-user.ts';
+import { useUser } from '../hooks/use-users.ts';
 const validationSchema = Yup.object({
-  oib: Yup.string().required(() => i18n.t('OIB is required')).length(11, () => i18n.t('OIB must have exactly 11 characters')),
+  oib: Yup.string()
+    .required(() => i18n.t('OIB is required'))
+    .length(11, () => i18n.t('OIB must have exactly 11 characters')),
   gender: Yup.string().required(() => i18n.t('Gender must be selected')),
   guardianName: Yup.string().required(() => i18n.t('Guardian name is required')),
   guardianSurname: Yup.string().required(() => i18n.t('Guardian surname is required')),
-  childName: Yup.string().required(() => i18n.t('Child\'s name is required')),
-  childSurname: Yup.string().required(() => i18n.t('Child\'s surname is required')),
+  childName: Yup.string().required(() => i18n.t("Child's name is required")),
+  childSurname: Yup.string().required(() => i18n.t("Child's surname is required")),
   dateOfBirth: Yup.date().required(() => i18n.t('Date of birth is required')),
   address: Yup.string().required(() => i18n.t('Address is required')),
   city: Yup.string().required(() => i18n.t('City is required')),
   school: Yup.string().notRequired(), // Optional field
   mobilePhone: Yup.string().required(() => i18n.t('Mobile phone number is required')),
-  email: Yup.string().email(() => i18n.t('Invalid email address')).notRequired(),
+  email: Yup.string()
+    .email(() => i18n.t('Invalid email address'))
+    .notRequired(),
 });
 const Input = styled.input`
   font-size: 14px;
@@ -55,12 +57,12 @@ const SectionTitle = styled.div`
 //This component creates and updates project user
 export const ManageProjectUserView = () => {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { userId } = useParams();
   const schoolYearFromParams = useSchoolYearFromParams();
-  const { data: projectUser } = useGetProjectUser(userId);
+  const { data: projectUser } = useUser(userId ? Number(userId) : undefined);
   const { data: currentSchoolYear } = useSchoolYear(schoolYearFromParams);
+  const { mutate: saveUser, isLoading: isSaving } = useSaveUser();
   const [showSection, setShowSection] = useState({ child: true, guardian: true });
 
   const formik = useFormik({
@@ -80,36 +82,15 @@ export const ManageProjectUserView = () => {
       email: projectUser?.email ?? '',
     },
     validationSchema: validationSchema,
-    onSubmit: async (formData) => {
-      console.log('formData', formData);
-      if (userId && projectUser && projectUser.oib) {
-        try {
-          await api.updateProjectUser(userId, formData);
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUserById'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUsers'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUsersBySchoolYear'] });
-          navigate(`/${currentSchoolYear?.startYear}/users/${projectUser.id}`);
-          toastSuccess(t("User's data updated"));
-        } catch (e) {
-          toastError(t("User's data not updated, try again"));
-        }
-      } else {
-        try {
-          const user = await api.createProjectUser(formData);
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUserById'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUsers'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectUsersBySchoolYear'] });
-          navigate(`/${currentSchoolYear?.startYear}/users/${user.id}`);
-          toastSuccess(t('User created succesfully'));
-        } catch (e) {
-          toastError(t('User not created succesfully, try again'));
-        }
-      }
-    },
+    onSubmit: (user) =>
+      saveUser(
+        { id: projectUser?.id, user },
+        { onSuccess: ({ id }) => navigate(`/${currentSchoolYear?.startYear}/users/${id}`) },
+      ),
     enableReinitialize: true,
   });
 
-  if (formik.isSubmitting) {
+  if (isSaving) {
     return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
   }
   return (

@@ -1,4 +1,3 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -6,16 +5,17 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
 import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
-import { useGetDropdownCategories } from '../../category';
-import { useGetProjectAssociate } from '../hooks/use-get-project-associate.ts';
+import { useCategoryOptions } from '../../category';
+import { useProjectAssociate } from '../hooks/use-project-associates.ts';
+import { useSaveProjectAssociate } from '../hooks/use-save-project-associate.ts';
 
 const validationSchema = Yup.object().shape({
   clubName: Yup.string().required(() => i18n.t('Club name is required')),
-  email: Yup.string().email('Invalid email').required(() => i18n.t('Email is required')),
+  email: Yup.string()
+    .email('Invalid email')
+    .required(() => i18n.t('Email is required')),
   mobilePhone: Yup.string().required(() => i18n.t('Mobile phone number is required')),
   contactPerson: Yup.string().required(() => i18n.t('Contact person is required')),
   address: Yup.string().required(() => i18n.t('Address is required')),
@@ -25,11 +25,11 @@ const validationSchema = Yup.object().shape({
 //This component creates and updates project associate
 export const ManageProjectAssociate = () => {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { projectAssociateId } = useParams();
-  const { data: projectAssociate } = useGetProjectAssociate(projectAssociateId);
-  const { data: categorisDropdown } = useGetDropdownCategories();
+  const { data: projectAssociate } = useProjectAssociate(projectAssociateId ? Number(projectAssociateId) : undefined);
+  const { mutate: saveAssociate, isLoading: isSaving } = useSaveProjectAssociate();
+  const { data: categories } = useCategoryOptions();
 
   const formik = useFormik({
     initialValues: {
@@ -44,33 +44,11 @@ export const ManageProjectAssociate = () => {
       categoryId: projectAssociate?.categoryId ?? 0,
     },
     validationSchema: validationSchema,
-    onSubmit: async (formAssociate) => {
-      if (projectAssociateId && projectAssociate) {
-        try {
-          await api.updateProjectAssociate(projectAssociate.id, formAssociate);
-          await queryClient.invalidateQueries({ queryKey: ['getProjectAssociateById'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectAssociates'] });
-          toastSuccess(t('Associate successfully updated'));
-          navigate(-1);
-        } catch (e) {
-          toastError(t('Error, try again'));
-        }
-      } else {
-        try {
-          await api.createProjectAssociate(formAssociate);
-          await queryClient.invalidateQueries({ queryKey: ['getProjectAssociateById'] });
-          await queryClient.invalidateQueries({ queryKey: ['getProjectAssociates'] });
-          toastSuccess(t('Associate successfully created'));
-          navigate(-1);
-        } catch (e) {
-          toastError(t('Error, try again'));
-        }
-      }
-    },
+    onSubmit: (associate) => saveAssociate({ id: projectAssociate?.id, associate }, { onSuccess: () => navigate(-1) }),
     enableReinitialize: true,
   });
 
-  if (formik.isSubmitting) {
+  if (isSaving) {
     return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
   }
   return (
@@ -131,12 +109,11 @@ export const ManageProjectAssociate = () => {
               <label htmlFor="categoryId">{t('Category')}</label>
               <Field as="select" id="categoryId" {...formik.getFieldProps('categoryId')}>
                 <option value="">{t('Choose the category')}</option>
-                {categorisDropdown &&
-                  (categorisDropdown as any)?.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.categoryName}
-                    </option>
-                  ))}
+                {categories?.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.categoryName}
+                  </option>
+                ))}
               </Field>
               <ErrorMessage name="categoryId" component="div" />
             </FormField>

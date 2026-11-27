@@ -1,33 +1,25 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { AxiosError } from 'axios';
-import { useState } from 'react';
-import { useAsyncCallback } from 'react-async-hook';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import i18n from 'i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { api } from '../../../shared/api';
+import { isApiError } from '../../../shared/api';
 import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
+import { createSchoolYear, schoolYearKeys } from '../api/school-year.api.ts';
 
 export function useCreateSchoolYear() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const [errorMessages, setErrorMessages] = useState<string[]>(['']);
 
-  const { loading: isLoading, execute: createSchoolYear } = useAsyncCallback(async (startYear: number) => {
-    try {
-      const { startYear: apiStartYear, endYear: apiEndYear } = await api.createSchoolYear(startYear);
-      toastSuccess(`Successfully created academic year ${apiStartYear}/${apiEndYear}`);
-      await queryClient.invalidateQueries(['getAllSchoolYears']);
+  const mutation = useMutation({
+    mutationFn: createSchoolYear,
+    onSuccess: async ({ startYear, endYear }) => {
+      toastSuccess(i18n.t('Successfully created academic year {{startYear}}/{{endYear}}', { startYear, endYear }));
+      await queryClient.invalidateQueries(schoolYearKeys.all);
       navigate('/school-year');
-    } catch (e) {
-      toastError('Could not create academic year');
-      console.error(e);
-      const err = e as AxiosError<any>;
-
-      if (err && err.response && err.response.data && err.response.data.message) {
-        setErrorMessages([err.response.data.message].flat());
-      }
-    }
+    },
+    onError: () => toastError(i18n.t('Could not create academic year')),
   });
 
-  return { isLoading, createSchoolYear, errorMessages };
+  const errorMessages = isApiError(mutation.error) ? mutation.error.messages : [];
+  return { isLoading: mutation.isLoading, createSchoolYear: mutation.mutate, errorMessages };
 }

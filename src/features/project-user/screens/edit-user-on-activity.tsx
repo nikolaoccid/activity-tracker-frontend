@@ -1,36 +1,20 @@
-import { useQueryClient } from '@tanstack/react-query';
 import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
 import { Button, CenterContent, Form, FormError, FormField } from '../../../shared/ui/common-styles.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
-import { useSelectedSchoolYear } from '../../school-year';
-import { useStudentOnSchoolYear } from '../hooks/get-student-on-school-year.ts';
-import { useProjectUser } from '../hooks/use-project-user.ts';
-import { useStudentOnActivities } from '../hooks/use-student-on-activities.ts';
-const validationSchema = Yup.object({
-  // activityName: Yup.string().required('Ime aktivnosti je obavezno'),
-  // activityPrice: Yup.number().required('Cijena je obavezna, ako je besplatno staviti 0'),
-});
+import { useActivityEnrollments, useUpdateActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 export function EditUserOnActivity() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { activityId, userId } = useParams();
-  const { data: schoolYear } = useSelectedSchoolYear();
-  const { data: projectUser } = useProjectUser(userId);
-  const { data: studentOnSchoolYear } = useStudentOnSchoolYear(schoolYear?.id, projectUser?.id);
-  const queryClient = useQueryClient();
-  const { data: studentOnActivities } = useStudentOnActivities((studentOnSchoolYear as any)?.id);
+  const { activityId } = useParams();
+  const { user: projectUser, enrollment: studentOnSchoolYear } = useUserEnrollment();
+  const { mutate: updateEnrollment } = useUpdateActivityEnrollment();
+  const { data: studentOnActivities } = useActivityEnrollments(studentOnSchoolYear?.id);
 
   const activity = studentOnActivities?.filter((activity) => activity.id === parseInt(activityId ?? '0'))[0];
-  const [disableUnenrollmentDate, setDisableUnenrollmentDate] = useState(
-    activity?.activityStatus !== 'inactive' ?? false,
-  );
   const formik = useFormik({
     initialValues: {
       id: activity?.activity?.id ?? 0,
@@ -41,26 +25,22 @@ export function EditUserOnActivity() {
       enrollmentDate: frontendFormattedDate(activity?.enrollmentDate ?? activity?.createdAt),
       unenrollmentDate: frontendFormattedDate(activity?.unenrollmentDate),
     },
-    validationSchema: validationSchema,
-    onSubmit: async (activityFormData) => {
-      try {
-        await api.updateStudentOnActivity((activity?.id ?? '').toString(), {
-          id: activity?.id ?? 0,
-          activityStatus: activityFormData.activityStatus,
-          studentOnSchoolYearId: activity?.studentOnSchoolYearId,
-          actualActivityCost: activityFormData.actualActivityCost,
-          enrollmentDate: activityFormData.enrollmentDate,
-          unenrollmentDate:
-            activityFormData.activityStatus === 'inactive' ? activityFormData.unenrollmentDate : undefined,
-        });
-        await queryClient.invalidateQueries(['getStudentOnActivities']);
-        toastSuccess(t('Operation successful'));
-        navigate(-1);
-      } catch (e) {
-        toastError(t('Error, try again'));
-        console.log(e);
-      }
-    },
+    onSubmit: (values) =>
+      activity &&
+      updateEnrollment(
+        {
+          id: activity.id,
+          changes: {
+            id: activity.id,
+            activityStatus: values.activityStatus,
+            studentOnSchoolYearId: activity.studentOnSchoolYearId,
+            actualActivityCost: values.actualActivityCost,
+            enrollmentDate: values.enrollmentDate,
+            unenrollmentDate: values.activityStatus === 'inactive' ? values.unenrollmentDate : undefined,
+          },
+        },
+        { onSuccess: () => navigate(-1) },
+      ),
     enableReinitialize: true,
   });
   const associateInfo = `${activity?.activity?.activityName}, ${activity?.activity?.projectAssociate?.clubName}, ${
@@ -68,14 +48,7 @@ export function EditUserOnActivity() {
   }`;
   const projectUserInfo = `${projectUser?.childName} ${projectUser?.childSurname}`;
 
-  function shouldDisableUnenrollmentDate(e) {
-    const activityStatus = e?.target?.value;
-    if (activityStatus !== 'inactive') {
-      setDisableUnenrollmentDate(true);
-    } else {
-      setDisableUnenrollmentDate(false);
-    }
-  }
+  const disableUnenrollmentDate = formik.values.activityStatus !== 'inactive';
 
   return (
     <>
@@ -90,7 +63,7 @@ export function EditUserOnActivity() {
             <input type={'text'} value={projectUserInfo} disabled />
           </FormField>
 
-          <FormField onChange={shouldDisableUnenrollmentDate}>
+          <FormField>
             <label htmlFor="activityStatus">Status</label>
             <Field as="select" id="activityStatus" {...formik.getFieldProps('activityStatus')}>
               <option value="active">{t('Active')}</option>

@@ -2,8 +2,10 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { PiGlobeLight } from 'react-icons/pi';
 
-const Container = styled.div<{ hidePicker: string }>`
-  display: ${(props) => (props.hidePicker === 'true' ? 'none' : 'block')};
+import { config } from '../config.ts';
+
+const Container = styled.div<{ hidePicker: boolean }>`
+  display: ${(props) => (props.hidePicker ? 'none' : 'block')};
   position: fixed;
   bottom: 0;
   right: 0;
@@ -44,7 +46,7 @@ export function LanguagePicker() {
   };
 
   return (
-    <Container onClick={toggleLanguage} hidePicker={import.meta.env.VITE_HIDE_LANGUAGE_PICKER}>
+    <Container onClick={toggleLanguage} hidePicker={config.hideLanguagePicker}>
       <Slider>
         <Option isActive={i18n.language === 'en'}>EN</Option>
         <PiGlobeLight />

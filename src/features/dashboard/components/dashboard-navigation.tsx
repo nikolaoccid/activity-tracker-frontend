@@ -1,14 +1,9 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
 
-import { useSchoolYear } from '../../school-year';
+import { useSelectedSchoolYear } from '../../school-year';
+import { navEnum } from '../model/dashboard-sections.ts';
 
-export enum navEnum {
-  overview = 'overview',
-  users = 'users',
-  associates = 'associateStatistics',
-}
 export const HeaderTitle = styled.span<{ active: boolean }>`
   font-family: Axiforma;
   font-weight: bold;
@@ -26,8 +21,7 @@ const Container = styled.div`
 `;
 export function DashboardNavigation({ nav, setNav }: { nav: string; setNav: (nav: string) => void }) {
   const { t } = useTranslation();
-  const { startYear } = useParams();
-  const { data: schoolYear } = useSchoolYear(parseInt(startYear ?? '0') ?? 0);
+  const { data: schoolYear } = useSelectedSchoolYear();
   return (
     <Container>
       <HeaderTitle onClick={() => setNav(navEnum.overview)} active={nav === navEnum.overview}>

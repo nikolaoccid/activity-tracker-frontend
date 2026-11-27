@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { BsCalendar3 } from 'react-icons/bs';
 import { useNavigate } from 'react-router-dom';
 
+import { SchoolYear } from '../../../shared/api';
+
 const ColorScheme = [
   { backgroundColor: '#FFE0FA', color: '#5F004F' },
   { backgroundColor: '#E0E9FF', color: '#00265F' },
@@ -29,7 +31,7 @@ const Container = styled.div<{ colorScheme: number }>`
   font-size: 16px;
 `;
 const Title = styled.span``;
-function darkenColor(color, percent) {
+function darkenColor(color: string, percent: number) {
   const num = parseInt(color.replace('#', ''), 16);
   const amt = Math.round(2.55 * percent);
   const R = (num >> 16) - amt;
@@ -48,7 +50,7 @@ function darkenColor(color, percent) {
   );
 }
 
-export function ChooserWidget({ item, index }: { item: any; index: number }) {
+export function ChooserWidget({ item, index }: { item: SchoolYear; index: number }) {
   const navigate = useNavigate();
   const colorSchemeIndex = index % 4;
   return (

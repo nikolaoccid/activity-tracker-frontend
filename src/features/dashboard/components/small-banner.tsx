@@ -20,7 +20,7 @@ const Counter = styled.div`
   width: 30%;
   font-size: 30px;
 `;
-export const SmallBanner = ({ text, count }) => {
+export const SmallBanner = ({ text, count }: { text: string; count?: number }) => {
   return (
     <Container>
       <Text>{text.toUpperCase()}</Text>

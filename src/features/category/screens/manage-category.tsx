@@ -1,5 +1,4 @@
 import styled from '@emotion/styled';
-import { useQueryClient } from '@tanstack/react-query';
 import { useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -7,11 +6,10 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { api } from '../../../shared/api';
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
-import { useGetCategory } from '../hooks/use-get-category.ts';
+import { useCategory } from '../hooks/use-categories.ts';
+import { useSaveCategory } from '../hooks/use-category-mutations.ts';
 
 const FormField = styled.div`
   display: flex;
@@ -35,47 +33,22 @@ const validationSchema = Yup.object().shape({
   categoryName: Yup.string().required(() => i18n.t('Category name is required')),
 });
 
-//This component creates and updates category
+/** Creates a category, or edits the one in the URL. */
 function ManageCategory() {
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { categoryId } = useParams();
-  const { data: category } = useGetCategory(categoryId);
+  const { data: category } = useCategory(categoryId ? Number(categoryId) : undefined);
+  const { mutate: saveCategory, isLoading: isSaving } = useSaveCategory();
 
   const formik = useFormik({
-    initialValues: {
-      id: category?.id ?? 0,
-      categoryName: category?.categoryName ?? '',
-    },
+    initialValues: { categoryName: category?.categoryName ?? '' },
     validationSchema: validationSchema,
-    onSubmit: async (formCategory) => {
-      if (categoryId && category) {
-        try {
-          await api.updateCategory(category.id.toString(), formCategory);
-          await queryClient.invalidateQueries(['getCategories']);
-          await queryClient.invalidateQueries(['getCategory']);
-          toastSuccess(t('Operation successful'));
-          navigate(-1);
-        } catch (e) {
-          toastError(t('Error, try again'));
-        }
-      } else {
-        try {
-          await api.createCategory(formCategory);
-          await queryClient.invalidateQueries(['getCategories']);
-          await queryClient.invalidateQueries(['getCategory']);
-          toastSuccess(t('Operation successful'));
-          navigate(-1);
-        } catch (e) {
-          toastError(t('Error, try again'));
-        }
-      }
-    },
+    onSubmit: (values) => saveCategory({ id: category?.id, category: values }, { onSuccess: () => navigate(-1) }),
     enableReinitialize: true,
   });
 
-  if (formik.isSubmitting) {
+  if (isSaving) {
     return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
   }
   return (

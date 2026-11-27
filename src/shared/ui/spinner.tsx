@@ -1,7 +1,9 @@
+import { ComponentType } from 'react';
+
 import { CenterContent, PageContainer as Container } from './common-styles.ts';
 
 interface SpinnerProps {
-  SpinnerComponent: any;
+  SpinnerComponent: ComponentType<{ color?: string }>;
   color: string;
 }
 export function Spinner({ SpinnerComponent, color }: SpinnerProps) {
