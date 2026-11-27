@@ -1,21 +1,31 @@
 import './App.css';
 
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 
 import { RouteGuard } from '../features/auth';
+import { ErrorBoundary } from '../shared/ui/error-boundary.tsx';
 import { Providers } from './providers.tsx';
 import { appRoutes, publicPaths } from './routes.tsx';
 
-export function App() {
+function AppRoutes() {
+  const { pathname } = useLocation();
   return (
-    <Providers>
-      <RouteGuard publicRoutes={publicPaths} redirectTo="/logout">
+    <RouteGuard publicRoutes={publicPaths} redirectTo="/logout">
+      <ErrorBoundary resetKey={pathname}>
         <Routes>
           {appRoutes.map(({ path, element }) => (
             <Route key={path} path={path} element={element} />
           ))}
         </Routes>
-      </RouteGuard>
+      </ErrorBoundary>
+    </RouteGuard>
+  );
+}
+
+export function App() {
+  return (
+    <Providers>
+      <AppRoutes />
     </Providers>
   );
 }

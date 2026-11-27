@@ -12,7 +12,8 @@ export function CategoriesPage() {
   const navigate = useNavigate();
   const { data: schoolYear } = useSelectedSchoolYear();
   const { page, setPage, query, search } = useListState();
-  const { data: categories } = useCategories(page, query);
+  const categoriesQuery = useCategories(page, query);
+  const categories = categoriesQuery.data;
 
   return (
     <ListScreen
@@ -26,6 +27,7 @@ export function CategoriesPage() {
       totalPages={categories?.meta.totalPages}
       currentPage={page}
       onPageChange={setPage}
+      query={categoriesQuery}
     >
       <CategoriesTable categories={categories?.items ?? []} />
     </ListScreen>

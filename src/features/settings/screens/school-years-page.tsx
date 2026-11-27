@@ -11,7 +11,8 @@ export function SchoolYearsPage() {
   const navigate = useNavigate();
   const { data: schoolYear } = useSelectedSchoolYear();
   const { page, setPage, query, search } = useListState();
-  const { data: schoolYears } = useSchoolYears(page, query);
+  const schoolYearsQuery = useSchoolYears(page, query);
+  const schoolYears = schoolYearsQuery.data;
 
   return (
     <ListScreen
@@ -25,6 +26,7 @@ export function SchoolYearsPage() {
       totalPages={schoolYears?.meta.totalPages}
       currentPage={page}
       onPageChange={setPage}
+      query={schoolYearsQuery}
     >
       <SchoolYearsTable schoolYears={schoolYears?.items ?? []} />
     </ListScreen>

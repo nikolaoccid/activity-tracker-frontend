@@ -4,23 +4,23 @@
 
 @font-face {
   font-family: 'Axiforma';
-  src: url(../shared/ui/fonts/AxiformaRegular.ttf) format("truetype");
+  src: url(../shared/ui/fonts/AxiformaRegular.ttf) format('truetype');
   font-weight: normal;
 }
 
 @font-face {
   font-family: 'Axiforma';
-  src: url(../shared/ui/fonts/Axiforma-Bold.ttf) format("truetype");
+  src: url(../shared/ui/fonts/Axiforma-Bold.ttf) format('truetype');
   font-weight: bold;
 }
 @font-face {
   font-family: 'Axiforma';
-  src: url(../shared/ui/fonts/Axiforma-SemiBold.ttf) format("truetype");
+  src: url(../shared/ui/fonts/Axiforma-SemiBold.ttf) format('truetype');
   font-weight: 500;
 }
 
 @font-face {
   font-family: 'Axiforma';
-  src: url(../shared/ui/fonts/Axiforma-Medium.ttf) format("truetype");
+  src: url(../shared/ui/fonts/Axiforma-Medium.ttf) format('truetype');
   font-weight: 400;
 }

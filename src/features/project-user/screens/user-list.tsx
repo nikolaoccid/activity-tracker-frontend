@@ -23,6 +23,7 @@ const Select = styled.select`
 `;
 
 interface UserListProps {
+  usersQuery: { error: unknown; refetch: () => unknown };
   users: { items: UserListItem[]; meta: { totalItems: number; totalPages: number } } | undefined;
   onScopeChange: (scope: 'all' | 'enrolled') => void;
   onSearch: (query: string) => void;
@@ -31,7 +32,15 @@ interface UserListProps {
   onPageChange: (page: number) => void;
 }
 
-export function UserList({ users, onScopeChange, onSearch, searchQuery, page, onPageChange }: UserListProps) {
+export function UserList({
+  usersQuery,
+  users,
+  onScopeChange,
+  onSearch,
+  searchQuery,
+  page,
+  onPageChange,
+}: UserListProps) {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
   const navigate = useNavigate();
@@ -62,6 +71,7 @@ export function UserList({ users, onScopeChange, onSearch, searchQuery, page, on
       totalPages={users?.meta.totalPages}
       currentPage={page}
       onPageChange={onPageChange}
+      query={usersQuery}
     >
       <UsersTable users={users?.items ?? []} />
     </ListScreen>

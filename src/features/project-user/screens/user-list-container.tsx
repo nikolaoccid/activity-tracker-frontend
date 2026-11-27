@@ -10,12 +10,13 @@ export function UserListContainer() {
   const { data: schoolYear } = useSelectedSchoolYear();
   const { page, setPage, query, search } = useListState();
   const [scope, setScope] = useState<'all' | 'enrolled'>('all');
-  const { data: users } = useUsers({ page, query, scope, schoolYearId: schoolYear?.id ?? 0 });
+  const usersQuery = useUsers({ page, query, scope, schoolYearId: schoolYear?.id ?? 0 });
 
   return (
     <DashboardContainer>
       <UserList
-        users={users}
+        users={usersQuery.data}
+        usersQuery={usersQuery}
         onScopeChange={setScope}
         onSearch={search}
         searchQuery={query}

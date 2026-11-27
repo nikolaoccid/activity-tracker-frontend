@@ -18,8 +18,6 @@
   -webkit-text-size-adjust: 100%;
 }
 
-
-
 a {
   font-weight: 500;
   color: #646cff;
@@ -60,7 +58,6 @@ button {
   transition: border-color 0.25s;
   font-family: Axiforma, serif;
   font-weight: normal;
-
 }
 button:hover {
   border-color: #0271ce;
@@ -70,7 +67,8 @@ button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
-input, select {
+input,
+select {
   font-family: Axiforma;
   line-height: 1.5;
   font-weight: 400;
@@ -78,7 +76,7 @@ input, select {
   padding: 8px 15px;
   width: 100%;
 }
-label{
+label {
   font-family: Axiforma;
   font-weight: 400;
   line-height: 1.5;

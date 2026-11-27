@@ -11,7 +11,8 @@ export function ProjectAssociateListView() {
   const navigate = useNavigate();
   const { data: schoolYear } = useSelectedSchoolYear();
   const { page, setPage, query, search } = useListState();
-  const { data: associates } = useProjectAssociates(page, query);
+  const associatesQuery = useProjectAssociates(page, query);
+  const associates = associatesQuery.data;
 
   return (
     <ListScreen
@@ -24,6 +25,7 @@ export function ProjectAssociateListView() {
       totalPages={associates?.meta.totalPages}
       currentPage={page}
       onPageChange={setPage}
+      query={associatesQuery}
     >
       <ProjectAssociateTable associates={associates?.items ?? []} />
     </ListScreen>

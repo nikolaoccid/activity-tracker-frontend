@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { IconType } from 'react-icons';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
+import { ErrorState } from '../../../shared/ui/error-state.tsx';
 import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { DashboardHeader } from './dashboard-header.tsx';
 import { GlobalSearch } from './global-search.tsx';
@@ -34,6 +35,8 @@ interface ListScreenProps {
   totalPages?: number;
   currentPage: number;
   onPageChange: (page: number) => void;
+  /** The list's query: when it failed, an error with a retry replaces the table. */
+  query?: { error: unknown; refetch: () => unknown };
   /** The table or list itself. */
   children: ReactNode;
 }
@@ -58,7 +61,11 @@ export function ListScreen(props: ListScreenProps) {
           </Records>
         </UsersHeader>
         <Divider />
-        {props.children}
+        {props.query?.error ? (
+          <ErrorState error={props.query.error} onRetry={() => props.query?.refetch()} />
+        ) : (
+          props.children
+        )}
         <Pagination
           totalPages={props.totalPages ?? 0}
           currentPage={props.currentPage}
