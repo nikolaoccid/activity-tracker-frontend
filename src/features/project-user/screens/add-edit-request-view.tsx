@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -10,7 +10,8 @@ import type {
   CreateUserRequestDtoUserRequestCategoryEnum,
   CreateUserRequestDtoUserRequestStatusEnum,
 } from '../../../shared/api';
-import { Button, CenterContent, FormError, FormField } from '../../../shared/ui/common-styles.ts';
+import { Button, CenterContent } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
@@ -80,64 +81,26 @@ export function AddEditRequestView() {
   return (
     <FormikProvider value={formik}>
       <Form onSubmit={formik.handleSubmit}>
-        <FormField>
-          <label htmlFor="userRequestTitle">{t('Title')}</label>
-          <input type="text" id="userRequestTitle" {...formik.getFieldProps('userRequestTitle')} />
-          {formik.touched.userRequestTitle && formik.errors.userRequestTitle ? (
-            <FormError>{formik.errors.userRequestTitle}</FormError>
-          ) : null}
-        </FormField>
+        <TextField name="userRequestTitle" label={t('Title')} />
 
-        <FormField>
-          <label htmlFor="userRequestDescription">{t('Description')}</label>
-          <input type="text" id="userRequestDescription" {...formik.getFieldProps('userRequestDescription')} />
-          {formik.touched.userRequestDescription && formik.errors.userRequestDescription ? (
-            <FormError>{formik.errors.userRequestDescription}</FormError>
-          ) : null}
-        </FormField>
+        <TextField name="userRequestDescription" label={t('Description')} />
 
-        <FormField>
-          <label htmlFor="userRequestQuantity">{t('Quantity')}</label>
-          <input type="number" id="userRequestQuantity" {...formik.getFieldProps('userRequestQuantity')} />
-          {formik.touched.userRequestQuantity && formik.errors.userRequestQuantity ? (
-            <FormError>{formik.errors.userRequestQuantity}</FormError>
-          ) : null}
-        </FormField>
+        <TextField name="userRequestQuantity" label={t('Quantity')} type="number" />
 
-        <FormField>
-          <label htmlFor="userRequestCostPerUnit">{t('Price per unit')}</label>
-          <input type="number" id="userRequestCostPerUnit" {...formik.getFieldProps('userRequestCostPerUnit')} />
-          {formik.touched.userRequestCostPerUnit && formik.errors.userRequestCostPerUnit ? (
-            <FormError>{formik.errors.userRequestCostPerUnit}</FormError>
-          ) : null}
-        </FormField>
+        <TextField name="userRequestCostPerUnit" label={t('Price per unit')} type="number" />
 
-        <FormField>
-          <label htmlFor="userRequestStoreInfo">{t('Store')}</label>
-          <input type="text" id="userRequestStoreInfo" {...formik.getFieldProps('userRequestStoreInfo')} />
-          {formik.touched.userRequestStoreInfo && formik.errors.userRequestStoreInfo ? (
-            <FormError>{formik.errors.userRequestStoreInfo}</FormError>
-          ) : null}
-        </FormField>
+        <TextField name="userRequestStoreInfo" label={t('Store')} />
 
-        <FormField>
-          <label htmlFor="userRequestStatus">{t('Status')}</label>
-          <Field as="select" id="userRequestStatus" {...formik.getFieldProps('userRequestStatus')}>
-            <option value="approved">{t('Approved')}</option>
-            <option value="pending">{t('Pending')}</option>
-            <option value="rejected">{t('Rejected')}</option>
-          </Field>
-          <ErrorMessage name="userRequestStatus" component="div" />
-        </FormField>
+        <SelectField name="userRequestStatus" label={t('Status')}>
+          <option value="approved">{t('Approved')}</option>
+          <option value="pending">{t('Pending')}</option>
+          <option value="rejected">{t('Rejected')}</option>
+        </SelectField>
 
-        <FormField>
-          <label htmlFor="userRequestCategory">{t('Category')}</label>
-          <Field as="select" id="userRequestCategory" {...formik.getFieldProps('userRequestCategory')}>
-            <option value="sportsequipment">{t('Sports equipment')}</option>
-            <option value="other">{t('Other')}</option>
-          </Field>
-          <ErrorMessage name="userRequestCategory" component="div" />
-        </FormField>
+        <SelectField name="userRequestCategory" label={t('Category')}>
+          <option value="sportsequipment">{t('Sports equipment')}</option>
+          <option value="other">{t('Other')}</option>
+        </SelectField>
 
         <CenterContent>
           <Button type="submit">{t('Confirm')}</Button>

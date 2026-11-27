@@ -1,4 +1,4 @@
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -6,6 +6,7 @@ import { PuffLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
 import { CenterContent, Form, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
@@ -43,40 +44,33 @@ export const EnrollStudentOnSchoolYear = () => {
         <FormikProvider value={formik}>
           <Form onSubmit={formik.handleSubmit}>
             <FormField>
-              <label>{t("Child's full name")}</label>
-              <input type="text" value={`${projectUser?.childName} ${projectUser?.childSurname}`} disabled />
+              <label htmlFor="childName">{t("Child's full name")}</label>
+              <input
+                id="childName"
+                type="text"
+                value={`${projectUser?.childName} ${projectUser?.childSurname}`}
+                disabled
+              />
             </FormField>
 
-            <FormField>
-              <label htmlFor="sourceSystem">{t('User source system')} </label>
-              <Field as="select" id="sourceSystem" {...formik.getFieldProps('sourceSystem')}>
-                <option defaultChecked value="">
-                  {t('Choose source system')}
-                </option>
-                <option value="czss">{t('Social welfare')}</option>
-                <option value="obiteljskicentar">{t('Family center')}</option>
-              </Field>
-              <ErrorMessage name="sourceSystem" component="div" />
-            </FormField>
+            <SelectField name="sourceSystem" label={t('User source system')}>
+              <option defaultChecked value="">
+                {t('Choose source system')}
+              </option>
+              <option value="czss">{t('Social welfare')}</option>
+              <option value="obiteljskicentar">{t('Family center')}</option>
+            </SelectField>
 
-            <FormField>
-              <label htmlFor="protectionType">{t('Enrollment basis')} </label>
-              <Field as="select" id="protectionType" {...formik.getFieldProps('protectionType')}>
-                <option defaultChecked value="">
-                  {t('Choose enrollment basis')}
-                </option>
-                <option value="zmn">{t('ZMN')}</option>
-                <option value="preporuka">{t('Recommendation')}</option>
-                <option value="udomiteljstvo">{t('Foster parents')}</option>
-              </Field>
-              <ErrorMessage name="protectionType" component="div" />
-            </FormField>
+            <SelectField name="protectionType" label={t('Enrollment basis')}>
+              <option defaultChecked value="">
+                {t('Choose enrollment basis')}
+              </option>
+              <option value="zmn">{t('ZMN')}</option>
+              <option value="preporuka">{t('Recommendation')}</option>
+              <option value="udomiteljstvo">{t('Foster parents')}</option>
+            </SelectField>
 
-            <FormField>
-              <label htmlFor="dateOfEnrollment">{t('Enrollment date')} </label>
-              <Field type="date" id="dateOfEnrollment" {...formik.getFieldProps('dateOfEnrollment')} />
-              <ErrorMessage name="dateOfEnrollment" component="div" />
-            </FormField>
+            <TextField name="dateOfEnrollment" label={t('Enrollment date')} type="date" />
 
             <CenterContent>
               <button type="submit">{t('Confirm')}</button>

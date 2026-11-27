@@ -6,13 +6,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
-import { Status } from '../../../shared/ui/status.tsx';
-import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
-import { PanelTitle } from '../../../shared/ui/typography.tsx';
-import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
-import { useActivityEnrollments } from '../hooks/use-activity-enrollments.ts';
-import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
-import { splitRequests, useDeleteUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 import {
   CenterContainer,
   HeaderContainer,
@@ -24,7 +17,14 @@ import {
   Row,
   Section,
   Value,
-} from './user-view.tsx';
+} from '../../../shared/ui/profile.tsx';
+import { Status } from '../../../shared/ui/status.tsx';
+import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { PanelTitle } from '../../../shared/ui/typography.tsx';
+import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
+import { useActivityEnrollments } from '../hooks/use-activity-enrollments.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
+import { splitRequests, useDeleteUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 
 const ActivitySection = styled(Section)`
   height: auto;

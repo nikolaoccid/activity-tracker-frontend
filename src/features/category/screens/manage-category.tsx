@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -7,26 +7,16 @@ import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategory } from '../hooks/use-categories.ts';
 import { useSaveCategory } from '../hooks/use-category-mutations.ts';
 
-const FormField = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 10px;
-`;
 const Form = styled.form`
   display: flex;
   flex-direction: column;
   gap: 45px;
   width: 100%;
-`;
-
-const FormError = styled.div`
-  color: #e74c3c;
-  font-weight: 500;
 `;
 
 const validationSchema = Yup.object().shape({
@@ -54,19 +44,15 @@ function ManageCategory() {
   return (
     <PageContainer>
       <CenterContent>
-        <Form onSubmit={formik.handleSubmit}>
-          <FormField>
-            <label htmlFor="categoryName">{t('Category name')}</label>
-            <input type="text" id="categoryName" {...formik.getFieldProps('categoryName')} />
-            {formik.touched.categoryName && formik.errors.categoryName ? (
-              <FormError>{formik.errors.categoryName}</FormError>
-            ) : null}
-          </FormField>
+        <FormikProvider value={formik}>
+          <Form onSubmit={formik.handleSubmit}>
+            <TextField name="categoryName" label={t('Category name')} />
 
-          <CenterContent>
-            <button type="submit">{t('Confirm')}</button>
-          </CenterContent>
-        </Form>
+            <CenterContent>
+              <button type="submit">{t('Confirm')}</button>
+            </CenterContent>
+          </Form>
+        </FormikProvider>
       </CenterContent>
     </PageContainer>
   );

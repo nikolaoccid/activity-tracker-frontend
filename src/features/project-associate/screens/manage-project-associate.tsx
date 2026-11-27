@@ -1,4 +1,4 @@
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -6,6 +6,7 @@ import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
 import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategoryOptions } from '../../category';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
@@ -55,32 +56,12 @@ export const ManageProjectAssociate = () => {
     <PageContainer>
       <CenterContent>
         <Form onSubmit={formik.handleSubmit}>
-          <FormField>
-            <label htmlFor="clubName">{t('Club name')}</label>
-            <input type="text" id="clubName" {...formik.getFieldProps('clubName')} />
-            {formik.touched.clubName && formik.errors.clubName ? <FormError>{formik.errors.clubName}</FormError> : null}
-          </FormField>
+          <TextField name="clubName" label={t('Club name')} />
 
-          <FormField>
-            <label htmlFor="email">{t('Email')}</label>
-            <input type="email" id="email" {...formik.getFieldProps('email')} />
-            {formik.touched.email && formik.errors.email ? <FormError>{formik.errors.email}</FormError> : null}
-          </FormField>
-          <FormField>
-            <label htmlFor="mobilePhone">{t('Phone number')}</label>
-            <input type="tel" id="mobilePhone" {...formik.getFieldProps('mobilePhone')} />
-            {formik.touched.mobilePhone && formik.errors.mobilePhone ? (
-              <FormError>{formik.errors.mobilePhone}</FormError>
-            ) : null}
-          </FormField>
+          <TextField name="email" label={t('Email')} type="email" />
+          <TextField name="mobilePhone" label={t('Phone number')} type="tel" />
 
-          <FormField>
-            <label htmlFor="contactPerson">{t('Contact person')}</label>
-            <input type="text" id="contactPerson" {...formik.getFieldProps('contactPerson')} />
-            {formik.touched.contactPerson && formik.errors.contactPerson ? (
-              <FormError>{formik.errors.contactPerson}</FormError>
-            ) : null}
-          </FormField>
+          <TextField name="contactPerson" label={t('Contact person')} />
 
           <FormField>
             <label htmlFor="childSurname">{t('Address')}</label>
@@ -88,35 +69,23 @@ export const ManageProjectAssociate = () => {
             {formik.touched.address && formik.errors.address ? <FormError>{formik.errors.address}</FormError> : null}
           </FormField>
 
-          <FormField>
-            <label htmlFor="city">{t('City')}</label>
-            <input type="text" id="city" {...formik.getFieldProps('city')} />
-            {formik.touched.city && formik.errors.city ? <FormError>{formik.errors.city}</FormError> : null}
-          </FormField>
+          <TextField name="city" label={t('City')} />
 
           <FormikProvider value={formik}>
-            <FormField>
-              <label htmlFor="projectAssociateStatus">{t('Status')}</label>
-              <Field as="select" id="projectAssociateStatus" {...formik.getFieldProps('projectAssociateStatus')}>
-                <option value="active">{t('Active')}</option>
-                <option value="pending">{t('Pending')}</option>
-                <option value="inactive">{t('Inactive')}</option>
-              </Field>
-              <ErrorMessage name="projectAssociateStatus" component="div" />
-            </FormField>
+            <SelectField name="projectAssociateStatus" label={t('Status')}>
+              <option value="active">{t('Active')}</option>
+              <option value="pending">{t('Pending')}</option>
+              <option value="inactive">{t('Inactive')}</option>
+            </SelectField>
 
-            <FormField>
-              <label htmlFor="categoryId">{t('Category')}</label>
-              <Field as="select" id="categoryId" {...formik.getFieldProps('categoryId')}>
-                <option value="">{t('Choose the category')}</option>
-                {categories?.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.categoryName}
-                  </option>
-                ))}
-              </Field>
-              <ErrorMessage name="categoryId" component="div" />
-            </FormField>
+            <SelectField name="categoryId" label={t('Category')}>
+              <option value="">{t('Choose the category')}</option>
+              {categories?.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.categoryName}
+                </option>
+              ))}
+            </SelectField>
           </FormikProvider>
 
           <CenterContent>

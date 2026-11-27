@@ -86,7 +86,7 @@ export const Form = styled.form`
 `;
 
 export const FormError = styled.div`
-  color: #e74c3c;
+  color: #c0392b;
   font-weight: 500;
 `;
 

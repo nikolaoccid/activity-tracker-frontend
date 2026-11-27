@@ -1,11 +1,12 @@
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useSchoolYear } from '../../school-year';
 import { useActivity } from '../hooks/use-activity.ts';
@@ -51,30 +52,14 @@ export function ManageActivity() {
       <CenterContent>
         <FormikProvider value={formik}>
           <Form onSubmit={formik.handleSubmit}>
-            <FormField>
-              <label htmlFor="activityName">{t('Activity name')}</label>
-              <input type="text" id="activityName" {...formik.getFieldProps('activityName')} />
-              {formik.touched.activityName && formik.errors.activityName ? (
-                <FormError>{formik.errors.activityName}</FormError>
-              ) : null}
-            </FormField>
-            <FormField>
-              <label htmlFor="activityPrice">{t('Activity price (EUR)')}</label>
-              <input type="number" id="activityPrice" {...formik.getFieldProps('activityPrice')} />
-              {formik.touched.activityPrice && formik.errors.activityPrice ? (
-                <FormError>{formik.errors.activityPrice}</FormError>
-              ) : null}
-            </FormField>
+            <TextField name="activityName" label={t('Activity name')} />
+            <TextField name="activityPrice" label={t('Activity price (EUR)')} type="number" />
 
-            <FormField>
-              <label htmlFor="activityStatus">{t('Status')}</label>
-              <Field as="select" id="activityStatus" {...formik.getFieldProps('activityStatus')}>
-                <option value="active">{t('Active')}</option>
-                <option value="pending">{t('Pending')}</option>
-                <option value="inactive">{t('Inactive')}</option>
-              </Field>
-              <ErrorMessage name="activityStatus" component="div" />
-            </FormField>
+            <SelectField name="activityStatus" label={t('Status')}>
+              <option value="active">{t('Active')}</option>
+              <option value="pending">{t('Pending')}</option>
+              <option value="inactive">{t('Inactive')}</option>
+            </SelectField>
 
             <CenterContent>
               <Button type="submit">{t('Confirm')}</Button>

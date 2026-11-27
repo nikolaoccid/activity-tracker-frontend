@@ -1,8 +1,9 @@
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { Button, CenterContent, Form, FormError, FormField } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { useActivityEnrollments, useUpdateActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
@@ -63,31 +64,15 @@ export function EditUserOnActivity() {
             <input type={'text'} value={projectUserInfo} disabled />
           </FormField>
 
-          <FormField>
-            <label htmlFor="activityStatus">{t('Status')}</label>
-            <Field as="select" id="activityStatus" {...formik.getFieldProps('activityStatus')}>
-              <option value="active">{t('Active')}</option>
-              <option value="pending">{t('Pending')}</option>
-              <option value="inactive">{t('Inactive')}</option>
-            </Field>
-            <ErrorMessage name="activityStatus" component="div" />
-          </FormField>
+          <SelectField name="activityStatus" label={t('Status')}>
+            <option value="active">{t('Active')}</option>
+            <option value="pending">{t('Pending')}</option>
+            <option value="inactive">{t('Inactive')}</option>
+          </SelectField>
 
-          <FormField>
-            <label htmlFor="actualActivityCost">{t('Actual activity price (EUR)')}</label>
-            <input type="number" id="actualActivityCost" {...formik.getFieldProps('actualActivityCost')} />
-            {formik.touched.actualActivityCost && formik.errors.actualActivityCost ? (
-              <FormError>{formik.errors.actualActivityCost}</FormError>
-            ) : null}
-          </FormField>
+          <TextField name="actualActivityCost" label={t('Actual activity price (EUR)')} type="number" />
 
-          <FormField>
-            <label htmlFor="enrollmentDate">{t('Enrollment date')}</label>
-            <input type="date" id="enrollmentDate" {...formik.getFieldProps('enrollmentDate')} />
-            {formik.touched.enrollmentDate && formik.errors.enrollmentDate ? (
-              <FormError>{formik.errors.enrollmentDate}</FormError>
-            ) : null}
-          </FormField>
+          <TextField name="enrollmentDate" label={t('Enrollment date')} type="date" />
 
           <FormField>
             <label htmlFor="unenrollmentDate">{t('Activity withdrawal date')}</label>

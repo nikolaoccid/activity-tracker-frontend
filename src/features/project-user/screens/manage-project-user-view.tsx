@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import { FormikProvider, useFormik } from 'formik';
 import i18n from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 import * as Yup from 'yup';
 
-import { Button, CenterContent, Form, FormError, FormField, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { useSchoolYear, useSchoolYearFromParams } from '../../school-year';
@@ -32,11 +33,6 @@ const validationSchema = Yup.object({
     .email(() => i18n.t('Invalid email address'))
     .notRequired(),
 });
-const Input = styled.input`
-  font-size: 14px;
-  font-weight: normal;
-  font-family: Axiforma;
-`;
 const Option = styled.option`
   font-size: 14px;
   font-weight: normal;
@@ -47,7 +43,13 @@ const Section = styled.div<{ show?: boolean }>`
   flex-direction: column;
   gap: 15px;
 `;
-const SectionTitle = styled.div`
+const SectionTitle = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -98,109 +100,50 @@ export const ManageProjectUserView = () => {
       <CenterContent>
         <FormikProvider value={formik}>
           <Form onSubmit={formik.handleSubmit}>
-            <SectionTitle onClick={() => setShowSection({ ...showSection, guardian: !showSection['guardian'] })}>
+            <SectionTitle
+              type="button"
+              aria-expanded={showSection.guardian}
+              onClick={() => setShowSection({ ...showSection, guardian: !showSection.guardian })}
+            >
               <h2>{t("Guardian's details")}</h2>
               <IoIosArrowDown />
             </SectionTitle>
-            <Section show={showSection['guardian']}>
-              <FormField>
-                <label htmlFor="guardianName">{t('Guardian name')}</label>
-                <Input type="text" id="guardianName" {...formik.getFieldProps('guardianName')} />
-                {formik.touched.guardianName && formik.errors.guardianName ? (
-                  <FormError>{formik.errors.guardianName}</FormError>
-                ) : null}
-              </FormField>
+            <Section show={showSection.guardian}>
+              <TextField name="guardianName" label={t('Guardian name')} />
 
-              <FormField>
-                <label htmlFor="guardianSurname">{t('Guardian surname')}</label>
-                <Input type="text" id="guardianSurname" {...formik.getFieldProps('guardianSurname')} />
-                {formik.touched.guardianSurname && formik.errors.guardianSurname ? (
-                  <FormError>{formik.errors.guardianSurname}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="guardianSurname" label={t('Guardian surname')} />
 
-              <FormField>
-                <label htmlFor="mobilePhone">{t('Phone number')}</label>
-                <Input type="text" id="mobilePhone" {...formik.getFieldProps('mobilePhone')} />
-                {formik.touched.mobilePhone && formik.errors.mobilePhone ? (
-                  <FormError>{formik.errors.mobilePhone}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="mobilePhone" label={t('Phone number')} />
 
-              <FormField>
-                <label htmlFor="email">{t('Email')}</label>
-                <Input type="email" id="email" {...formik.getFieldProps('email')} />
-                {formik.touched.email && formik.errors.email ? <FormError>{formik.errors.email}</FormError> : null}
-              </FormField>
+              <TextField name="email" label={t('Email')} type="email" />
             </Section>
-            <SectionTitle onClick={() => setShowSection({ ...showSection, child: !showSection['child'] })}>
+            <SectionTitle
+              type="button"
+              aria-expanded={showSection.child}
+              onClick={() => setShowSection({ ...showSection, child: !showSection.child })}
+            >
               <h2>{t("Child's details")}</h2>
               <IoIosArrowDown />
             </SectionTitle>
-            <Section show={showSection['child']}>
-              <FormField>
-                <label htmlFor="oib">{t("Child's personal identification number (PIN)")}</label>
-                <Input
-                  type="text"
-                  id="oib"
-                  {...formik.getFieldProps('oib')}
-                  onFocus={() => setShowSection({ ...showSection, guardian: false })}
-                />
-                {formik.touched.oib && formik.errors.oib ? <FormError>{formik.errors.oib}</FormError> : null}
-              </FormField>
+            <Section show={showSection.child}>
+              <TextField name="oib" label={t("Child's personal identification number (PIN)")} />
 
-              <FormField>
-                <label htmlFor="childName">{t("Child's name")}</label>
-                <Input type="text" id="childName" {...formik.getFieldProps('childName')} />
-                {formik.touched.childName && formik.errors.childName ? (
-                  <FormError>{formik.errors.childName}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="childName" label={t("Child's name")} />
 
-              <FormField>
-                <label htmlFor="childSurname">{t("Child's surname")}</label>
-                <Input type="text" id="childSurname" {...formik.getFieldProps('childSurname')} />
-                {formik.touched.childSurname && formik.errors.childSurname ? (
-                  <FormError>{formik.errors.childSurname}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="childSurname" label={t("Child's surname")} />
 
-              <FormField>
-                <label htmlFor="gender">{t('Gender')}</label>
-                <Field as="select" id="gender" {...formik.getFieldProps('gender')}>
-                  <Option value="male">{t('Male')}</Option>
-                  <Option value="female">{t('Female')}</Option>
-                </Field>
-                <ErrorMessage name="gender" component="div" />
-              </FormField>
+              <SelectField name="gender" label={t('Gender')}>
+                <Option value="male">{t('Male')}</Option>
+                <Option value="female">{t('Female')}</Option>
+              </SelectField>
 
-              <FormField>
-                <label htmlFor="dateOfBirth">{t('Date of birth')}</label>
-                <Input type="date" id="dateOfBirth" {...formik.getFieldProps('dateOfBirth')} />
-                {formik.touched.dateOfBirth && formik.errors.dateOfBirth ? (
-                  <FormError>{formik.errors.dateOfBirth}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="dateOfBirth" label={t('Date of birth')} type="date" />
 
-              <FormField>
-                <label htmlFor="address">{t('Address')}</label>
-                <Input type="text" id="address" {...formik.getFieldProps('address')} />
-                {formik.touched.address && formik.errors.address ? (
-                  <FormError>{formik.errors.address}</FormError>
-                ) : null}
-              </FormField>
+              <TextField name="address" label={t('Address')} />
 
-              <FormField>
-                <label htmlFor="city">{t('City')}</label>
-                <Input type="text" id="city" {...formik.getFieldProps('city')} />
-                {formik.touched.city && formik.errors.city ? <FormError>{formik.errors.city}</FormError> : null}
-              </FormField>
+              <TextField name="city" label={t('City')} />
 
-              <FormField>
-                <label htmlFor="school">{t('School')}</label>
-                <Input type="text" id="school" {...formik.getFieldProps('school')} />
-                {formik.touched.school && formik.errors.school ? <FormError>{formik.errors.school}</FormError> : null}
-              </FormField>
+              <TextField name="school" label={t('School')} />
             </Section>
 
             <CenterContent>
