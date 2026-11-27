@@ -17,7 +17,7 @@ export function UsersTable({ users }: { users: UserListItem[] }) {
 
   return (
     <TableContainer>
-      <Table fullWidth>
+      <Table fullWidth stackOnMobile>
         <tbody>
           {users.map((user) => (
             <TableRow clickable key={user.id}>
@@ -29,10 +29,13 @@ export function UsersTable({ users }: { users: UserListItem[] }) {
                   {user.childName} {user.childSurname}
                 </RowLink>
               </TableData>
-              <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+              <TableData label={t('Guardian')} onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
                 {user.guardianName} {user.guardianSurname}
               </TableData>
-              <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
+              <TableData
+                label={t('Date of birth')}
+                onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}
+              >
                 {croatianDateFormat(user.dateOfBirth)}
               </TableData>
               <Icon>

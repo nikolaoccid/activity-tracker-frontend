@@ -55,13 +55,22 @@ const problem = (where, what) => problems.push(`${where}: ${what}`);
 async function newSession(browser, viewport, label) {
   const context = await browser.newContext({ viewport, isMobile: label === 'mobile' });
   const page = await context.newPage();
-  page.on('console', (msg) => msg.type() === 'error' && !/status of 401/.test(msg.text()) && problem(label, `console error: ${msg.text()}`));
+  page.on(
+    'console',
+    (msg) =>
+      msg.type() === 'error' && !/status of 401/.test(msg.text()) && problem(label, `console error: ${msg.text()}`),
+  );
   page.on('pageerror', (error) => problem(label, `uncaught: ${error.message}`));
-  page.on('requestfailed', (req) => req.failure()?.errorText !== 'net::ERR_ABORTED' && problem(label, `request failed: ${req.method()} ${req.url()}`));
+  page.on(
+    'requestfailed',
+    (req) =>
+      req.failure()?.errorText !== 'net::ERR_ABORTED' && problem(label, `request failed: ${req.method()} ${req.url()}`),
+  );
   page.on('response', (res) => {
     const url = new URL(res.url());
     const expectedAnonymousProbe = res.status() === 401 && url.pathname.endsWith('/users/me');
-    if (res.status() >= 400 && !expectedAnonymousProbe) problem(label, `HTTP ${res.status()} ${res.request().method()} ${url.pathname}`);
+    if (res.status() >= 400 && !expectedAnonymousProbe)
+      problem(label, `HTTP ${res.status()} ${res.request().method()} ${url.pathname}`);
   });
   return { context, page };
 }
@@ -83,7 +92,10 @@ async function shot(page, label, name, { axe = true } = {}) {
   await page.evaluate(axeSource);
   const result = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   for (const v of result.violations) {
-    const where = v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} [${(n.any[0]?.message ?? n.failureSummary ?? '').slice(0, 140)}]`).join(' | ');
+    const where = v.nodes
+      .slice(0, 3)
+      .map((n) => `${n.target.join(' ')} [${(n.any[0]?.message ?? n.failureSummary ?? '').slice(0, 140)}]`)
+      .join(' | ');
     const line = `${v.id} (${v.impact}) on ${v.nodes.length} node(s): ${v.help} ${where}`;
     if (v.impact === 'critical' || v.impact === 'serious') problem(`${label}/${name}`, `a11y ${line}`);
     else notes.push(`${label}/${name}: a11y ${line}`);
@@ -96,10 +108,16 @@ async function walk(page, label) {
   await page.goto(`${base}/login`);
   await shot(page, label, '02-login');
   await login(page);
-  await page.getByRole('link', { name: /\d{4} \/ \d{4}/ }).first().click();
+  await page
+    .getByRole('link', { name: /\d{4} \/ \d{4}/ })
+    .first()
+    .click();
   await page.waitForURL('**/dashboard');
   const year = new URL(page.url()).pathname.split('/')[1];
-  await page.getByText(/Total project associates|Estimated project value/).first().waitFor();
+  await page
+    .getByText(/Total project associates|Estimated project value/)
+    .first()
+    .waitFor();
   await shot(page, label, '03-dashboard');
   for (const tab of ['Users statistics', 'Associates statistics']) {
     await page.getByText(tab, { exact: true }).first().click();
@@ -165,7 +183,13 @@ async function attendanceFlow(page, year) {
   const rowsBefore = await dialog.getByRole('row').count();
   notes.push(`attendance: ${userName}, ${rowsBefore} activity rows offered`);
   await page.screenshot({ path: `${out}desktop-12-enroll-on-activity.png` });
-  if (rowsBefore > 0 && !(await page.getByText('No available activities').isVisible().catch(() => false))) {
+  if (
+    rowsBefore > 0 &&
+    !(await page
+      .getByText('No available activities')
+      .isVisible()
+      .catch(() => false))
+  ) {
     await dialog.getByRole('row').first().click();
     await page.getByText('Successfully enrolled on the activity').waitFor();
     await shotProfile(page);

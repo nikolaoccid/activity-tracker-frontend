@@ -29,7 +29,7 @@ export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean
       display: block;
       thead { display: none; }
       tbody { display: block; }
-      td[data-label]::before { content: attr(data-label) ': '; color: #8a8a8a; }
+      td[data-label]::before { content: attr(data-label) ': '; color: #6b6b6b; }
       td[data-label]:empty { display: none; }
       tr {
         display: grid;

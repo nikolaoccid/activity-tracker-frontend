@@ -89,10 +89,6 @@ label {
 
 /* Phones and other touch screens: 16px inputs (iOS zooms into smaller ones) and 44px tap targets. */
 @media (pointer: coarse), (max-width: 900px) {
-  /* room under the last row for the fixed language switch */
-  #root {
-    padding-bottom: calc(60px + env(safe-area-inset-bottom));
-  }
   input,
   select,
   textarea {

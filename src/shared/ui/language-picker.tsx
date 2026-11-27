@@ -15,6 +15,11 @@ const Container = styled.button`
   justify-content: center;
   width: 124px;
   height: 44px;
+  /* In the page flow on phones, so it never covers a row. */
+  @media (max-width: 900px) {
+    position: static;
+    margin: 12px auto max(12px, env(safe-area-inset-bottom));
+  }
   @media (pointer: fine) and (min-width: 901px) {
     width: 115px;
     height: 38px;
@@ -42,7 +47,7 @@ export function LanguagePicker() {
   const toggleLanguage = () => i18n.changeLanguage(i18n.language === 'en' ? 'hr' : 'en');
 
   return (
-    <Container type="button" onClick={toggleLanguage} aria-label={t('Change language')}>
+    <Container type="button" onClick={toggleLanguage} title={t('Change language')}>
       <Option isActive={i18n.language === 'en'}>EN</Option>
       <PiGlobeLight aria-hidden />
       <Option isActive={i18n.language === 'hr'}>HR</Option>

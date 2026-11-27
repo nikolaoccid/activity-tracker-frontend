@@ -5,8 +5,11 @@ import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
 import { HeaderData, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 
 const ZebraRow = styled(TableRow)`
-  &:nth-of-type(even) {
-    background-color: #f39e21;
+  color: #252424;
+  @media (min-width: 901px) {
+    &:nth-of-type(even) {
+      background-color: #f39e21;
+    }
   }
 `;
 

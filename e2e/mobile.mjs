@@ -26,7 +26,13 @@ if (!process.env.E2E_SKIP_BUILD) {
   execFileSync('npx', ['vite', 'build', '--outDir', dist, '--emptyOutDir'], {
     cwd: root,
     stdio: 'ignore',
-    env: { ...process.env, VITE_API_URL: '/api', VITE_DEMO_MODE: 'true', VITE_DEMO_EMAIL: email, VITE_DEMO_PASSWORD: password },
+    env: {
+      ...process.env,
+      VITE_API_URL: '/api',
+      VITE_DEMO_MODE: 'true',
+      VITE_DEMO_EMAIL: email,
+      VITE_DEMO_PASSWORD: password,
+    },
   });
 }
 const port = 4192;
@@ -41,12 +47,12 @@ const touch = (width, height, extra = {}) => ({
   ...extra,
 });
 const VIEWPORTS = {
-  'w320': touch(320, 640),
-  'w360': touch(360, 740),
-  'w390': touch(390, 844),
-  'w430': touch(430, 932),
-  'w768': touch(768, 1024),
-  'iphone13': { ...devices['iPhone 13'] },
+  w320: touch(320, 640),
+  w360: touch(360, 740),
+  w390: touch(390, 844),
+  w430: touch(430, 932),
+  w768: touch(768, 1024),
+  iphone13: { ...devices['iPhone 13'] },
 };
 const only = process.env.E2E_VIEWPORTS?.split(',');
 
@@ -57,7 +63,10 @@ const report = (where, what) => problems.push(`${where}: ${what}`);
 function audit() {
   const found = [];
   const vw = document.documentElement.clientWidth;
-  const label = (el) => `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''}[${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24)}]`;
+  const label = (el) =>
+    `${el.tagName.toLowerCase()}${
+      el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''
+    }[${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24)}]`;
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
@@ -74,11 +83,12 @@ function audit() {
     for (let p = el; p; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return true;
     return false;
   };
-  if (document.documentElement.scrollWidth > vw + 1) found.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${vw})`);
+  if (document.documentElement.scrollWidth > vw + 1)
+    found.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${vw})`);
   const seen = new Set();
   const add = (kind, el, extra = '') => {
     const key = kind + label(el);
-    if (!seen.has(key)) (seen.add(key), found.push(`${kind}: ${label(el)} ${extra}`.trim()));
+    if (!seen.has(key)) seen.add(key), found.push(`${kind}: ${label(el)} ${extra}`.trim());
   };
   // With a sheet open only the sheet counts: the page behind it is covered and not reachable.
   const scope = document.querySelector('[role=dialog]') ?? document.body;
@@ -86,20 +96,39 @@ function audit() {
     if (!visible(el) || el.closest('svg') || el.closest('[aria-hidden="true"]')) continue;
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
-    if ((r.right > vw + 1 || r.left < -1) && !scrollableAncestor(el) && !fixedAncestor(el)) add('outside viewport', el, `${Math.round(r.left)}..${Math.round(r.right)}`);
+    if ((r.right > vw + 1 || r.left < -1) && !scrollableAncestor(el) && !fixedAncestor(el))
+      add('outside viewport', el, `${Math.round(r.left)}..${Math.round(r.right)}`);
+    const clipBox = el.closest('[data-sheet-body]')?.getBoundingClientRect();
+    if (clipBox && !scrollableAncestor(el) && (r.right > clipBox.right + 1 || r.left < clipBox.left - 1))
+      add('clipped by the sheet', el, `${Math.round(r.left)}..${Math.round(r.right)}`);
     const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
     if (hasText) {
       if (parseFloat(s.fontSize) < 12) add('tiny text', el, s.fontSize);
-      if (el.scrollWidth > el.clientWidth + 1 && s.overflowX !== 'visible' && s.overflowX !== 'auto' && s.overflowX !== 'scroll') add('clipped text', el);
+      if (
+        el.scrollWidth > el.clientWidth + 1 &&
+        s.overflowX !== 'visible' &&
+        s.overflowX !== 'auto' &&
+        s.overflowX !== 'scroll'
+      )
+        add('clipped text', el);
     }
-    if (el.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea') && parseFloat(s.fontSize) < 16) add('input font < 16px', el, s.fontSize);
-    if (el.matches('button, a[href], input:not([type=hidden]), select, textarea, [role=button]') && !el.closest('[hidden]')) {
+    if (
+      el.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea') &&
+      parseFloat(s.fontSize) < 16
+    )
+      add('input font < 16px', el, s.fontSize);
+    if (
+      el.matches('button, a[href], input:not([type=hidden]), select, textarea, [role=button]') &&
+      !el.closest('[hidden]')
+    ) {
       const inline = el.matches('a') && getComputedStyle(el).display === 'inline';
-      if (!inline && (r.height < 43.5 || r.width < 43.5)) add('small tap target', el, `${Math.round(r.width)}x${Math.round(r.height)}`);
+      if (!inline && (r.height < 43.5 || r.width < 43.5))
+        add('small tap target', el, `${Math.round(r.width)}x${Math.round(r.height)}`);
     }
   }
   const body = document.querySelector('[data-sheet-body]');
-  if (body && body.scrollWidth > body.clientWidth + 1) found.push(`sheet body scrolls sideways (${body.scrollWidth} > ${body.clientWidth})`);
+  if (body && body.scrollWidth > body.clientWidth + 1)
+    found.push(`sheet body scrolls sideways (${body.scrollWidth} > ${body.clientWidth})`);
   return found;
 }
 
@@ -125,7 +154,10 @@ try {
     const context = await browser.newContext(options);
     const page = await context.newPage();
     page.on('pageerror', (e) => report(vpName, `uncaught: ${e.message}`));
-    page.on('response', (r) => r.status() >= 400 && !r.url().endsWith('/users/me') && report(vpName, `HTTP ${r.status()} ${r.url()}`));
+    page.on(
+      'response',
+      (r) => r.status() >= 400 && !r.url().endsWith('/users/me') && report(vpName, `HTTP ${r.status()} ${r.url()}`),
+    );
     const visit = async (name, path, prepare) => {
       await page.goto(`${base}${path}`);
       await prepare?.().catch((e) => report(`${vpName}/${name}`, `screen not ready: ${String(e).split('\n')[0]}`));
@@ -154,7 +186,9 @@ try {
     await page.getByRole('button', { name: "Guardian's details" }).click();
     await check(page, 'user-profile-guardian', dir);
     await visit('user-enroll', `${y}/users/59/enroll`, ready('Enrollment basis'));
-    await visit('user-activity-new', `${y}/users/59/activities/new`, () => page.getByRole('dialog').getByRole('row').first().waitFor());
+    await visit('user-activity-new', `${y}/users/59/activities/new`, () =>
+      page.getByRole('dialog').getByRole('row').first().waitFor(),
+    );
     await visit('user-profile-activities', `${y}/users/59`, ready('Activities'));
     const activityRow = page.getByRole('dialog').locator('tbody tr td').nth(1);
     await activityRow.click();

@@ -11,7 +11,9 @@ const Navigation = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
   font-family: Axiforma;
   font-size: 12px;
   font-weight: normal;
