@@ -54,7 +54,46 @@ const VIEWPORTS = {
   w768: touch(768, 1024),
   iphone13: { ...devices['iPhone 13'] },
 };
-const only = process.env.E2E_VIEWPORTS?.split(',');
+/** Tablets and foldables: [name, width, height]. Folded phones and flex modes are included on purpose. */
+const TABLETS = [
+  ['ipad-gen7', 810, 1080],
+  ['ipad-mini', 768, 1024],
+  ['ipad-air', 820, 1180],
+  ['ipad-pro11-portrait', 834, 1194],
+  ['ipad-pro11-landscape', 1194, 834],
+  ['ipad-landscape-1024', 1024, 768],
+  ['ipad-pro12-landscape', 1366, 1024],
+  ['w1112', 1112, 834],
+];
+const FOLDABLES = [
+  ['fold-folded', 344, 882],
+  ['fold-open-portrait', 884, 1104],
+  ['fold-open-landscape', 1104, 884],
+  ['flip-folded', 412, 914],
+  ['flip-flex', 412, 450],
+  ['duo-single', 540, 720],
+  ['duo-span', 1114, 720],
+  ['pixel-fold-open', 840, 900],
+  ['pixel-fold-folded', 412, 892],
+  ['square-800', 800, 800],
+  ['square-900', 900, 900],
+  ['narrow-280', 280, 653],
+];
+for (const [name, w, h] of [...TABLETS, ...FOLDABLES]) VIEWPORTS[name] = touch(w, h);
+const SETS = { tablets: TABLETS.map(([n]) => n), foldables: FOLDABLES.map(([n]) => n) };
+const only = process.env.E2E_VIEWPORTS?.split(',').flatMap((n) => SETS[n] ?? [n]);
+/** Default run: phones plus one tablet and one foldable; `E2E_VIEWPORTS=tablets,foldables` runs the full matrices. */
+const DEFAULTS = [
+  'w320',
+  'w360',
+  'w390',
+  'w430',
+  'w768',
+  'iphone13',
+  'ipad-pro11-landscape',
+  'fold-open-portrait',
+  'flip-flex',
+];
 
 const problems = [];
 const report = (where, what) => problems.push(`${where}: ${what}`);
@@ -126,6 +165,54 @@ function audit() {
         add('small tap target', el, `${Math.round(r.width)}x${Math.round(r.height)}`);
     }
   }
+  // Sibling boxes must not intersect (out-of-flow and inline boxes are skipped).
+  for (const parent of scope.querySelectorAll('*')) {
+    if (parent.closest('svg') || !visible(parent)) continue;
+    const kids = [...parent.children].filter((k) => {
+      const ks = getComputedStyle(k);
+      return (
+        visible(k) &&
+        !['absolute', 'fixed'].includes(ks.position) &&
+        !ks.display.startsWith('inline') &&
+        !ks.display.startsWith('table')
+      );
+    });
+    for (let i = 0; i < kids.length; i++)
+      for (let j = i + 1; j < kids.length; j++) {
+        const a = kids[i].getBoundingClientRect();
+        const b = kids[j].getBoundingClientRect();
+        if (
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
+        )
+          add('overlapping boxes', kids[i], `with ${label(kids[j])}`);
+      }
+  }
+  // A table is either stacked or fits its container.
+  for (const table of scope.querySelectorAll('table')) {
+    const box = table.parentElement;
+    if (
+      visible(table) &&
+      getComputedStyle(table).display === 'table' &&
+      table.scrollWidth > box.clientWidth + 1 &&
+      !box.hasAttribute('tabindex')
+    )
+      add('table neither stacked nor fitting', table, `${table.scrollWidth} > ${box.clientWidth}`);
+  }
+  // Sticky bars pinned to the top may take at most a quarter of the viewport height.
+  const vh = document.documentElement.clientHeight;
+  let stuck = 0;
+  for (const el of document.querySelectorAll('nav, header, main > *')) {
+    const es = getComputedStyle(el);
+    if (
+      es.position === 'sticky' &&
+      parseFloat(es.top) <= 60 &&
+      el.getBoundingClientRect().width > vw * 0.9 &&
+      visible(el)
+    )
+      stuck += el.getBoundingClientRect().height;
+  }
+  if (stuck > vh * 0.25) found.push(`sticky stack ${Math.round(stuck)}px is more than 25% of ${vh}px`);
   const body = document.querySelector('[data-sheet-body]');
   if (body && body.scrollWidth > body.clientWidth + 1)
     found.push(`sheet body scrolls sideways (${body.scrollWidth} > ${body.clientWidth})`);
@@ -173,12 +260,34 @@ async function checkControls(page, where, selector) {
   }
 }
 
+/** On short screens (flex mode, landscape phones) the bars scroll away instead of eating the view. */
+async function checkShortScreenBars(page, where, nav) {
+  await page.evaluate(() => window.scrollTo(0, 100000));
+  await page.waitForTimeout(120);
+  const bar = await nav.boundingBox();
+  if (
+    bar &&
+    bar.y > -1 &&
+    (await page.evaluate(() => document.documentElement.scrollHeight)) > page.viewportSize().height * 1.5
+  )
+    report(where, 'navigation bar still stuck on a short screen');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const menu = nav.getByRole('button', { name: 'Menu' });
+  await menu.click();
+  const panel = await page.locator('#main-menu').boundingBox();
+  const top = await nav.boundingBox();
+  if (!panel || Math.abs(panel.y - (top.y + top.height)) > 2)
+    report(where, `menu panel not under the bar: ${panel?.y}`);
+  await page.keyboard.press('Escape');
+}
+
 /** The dark bar and the page header must stay put at the top while the page scrolls. */
 async function checkStickyBars(page, where) {
   const nav = page.locator('nav[aria-label]').first();
   if (!(await nav.count())) return;
-  const { width } = page.viewportSize();
+  const { width, height } = page.viewportSize();
   if (width > 600) return; // the sidebar layout starts above 600px
+  if (height <= 500) return checkShortScreenBars(page, where, nav);
   const boxes = async () => ({
     nav: await nav.boundingBox(),
     header: await page.locator('main > header, header').first().boundingBox(),
@@ -219,7 +328,7 @@ async function checkStickyBars(page, where) {
 async function check(page, name, dir) {
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
+  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: false });
   for (const issue of await page.evaluate(audit)) report(`${dir.split('/').pop()}/${name}`, issue);
   await checkControls(
     page,
@@ -241,10 +350,69 @@ async function check(page, name, dir) {
   }
 }
 
+/** Foldables change size while the page is open: an open sheet, a half-filled form and an open menu must survive. */
+async function checkLiveResize(browser) {
+  const sizes = [
+    [344, 882],
+    [884, 1104],
+    [1104, 884],
+    [412, 450],
+    [840, 900],
+    [412, 892],
+    [800, 800],
+  ];
+  const context = await browser.newContext(touch(344, 882));
+  const page = await context.newPage();
+  page.on('pageerror', (e) => report('live-resize', `uncaught: ${e.message}`));
+  await page.goto(`${base}/login`);
+  await page.getByRole('button', { name: 'DEMO' }).click();
+  await page.waitForURL('**/school-year');
+  await page.goto(`${base}/2025/users/59/edit`);
+  await page.getByText('Guardian').first().waitFor({ timeout: 8000 });
+  const field = page.getByRole('dialog').locator('input[type=text], input:not([type])').first();
+  await field.fill('Typed before folding');
+  for (const [w, h] of sizes) {
+    const where = `live-resize/${w}x${h}`;
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(250);
+    if ((await field.inputValue()) !== 'Typed before folding') report(where, 'half-filled form lost its value');
+    if (!(await page.getByRole('dialog').count())) report(where, 'open sheet disappeared');
+    if ((await page.evaluate(() => document.body.style.overflow)) !== 'hidden') report(where, 'scroll lock lost');
+    const body = page.locator('[data-sheet-body]');
+    const canScroll = await body.evaluate((el) => el.scrollHeight > el.clientHeight);
+    const header = await page.getByRole('dialog').getByRole('button', { name: /close/i }).first().boundingBox();
+    if (!header || header.y < -1 || header.y + header.height > h + 1) report(where, 'sheet close button not reachable');
+    if (canScroll) {
+      await body.evaluate((el) => (el.scrollTop = el.scrollHeight));
+      if (!(await body.evaluate((el) => el.scrollTop > 0))) report(where, 'sheet body does not scroll');
+    }
+    for (const issue of await page.evaluate(audit)) report(where, issue);
+  }
+  // Escape closes the edit sheet and lands on the profile sheet, which keeps the page locked.
+  await page.keyboard.press('Escape');
+  await page
+    .waitForURL((url) => !url.pathname.endsWith('/edit'), { timeout: 5000 })
+    .catch(() => report('live-resize', 'Escape did not close the edit sheet'));
+  // open menu on a phone, then unfold to a tablet and fold again
+  await page.goto(`${base}/2025/categories`);
+  await page.setViewportSize({ width: 344, height: 882 });
+  await page.getByRole('table').waitFor();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  for (const [w, h] of [
+    [884, 1104],
+    [344, 882],
+  ]) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(250);
+    for (const issue of await page.evaluate(audit)) report(`live-resize/menu ${w}x${h}`, issue);
+  }
+  await context.close();
+}
+
 const browser = await chromium.launch();
 try {
   for (const [vpName, options] of Object.entries(VIEWPORTS)) {
-    if (only && !only.includes(vpName)) continue;
+    if (only ? !only.includes(vpName) : !DEFAULTS.includes(vpName)) continue;
     const dir = `${out}${vpName}`;
     mkdirSync(dir, { recursive: true });
     const context = await browser.newContext(options);
@@ -307,6 +475,7 @@ try {
     await visit('statistics-legacy', `${y}/statistics`, ready('Users statistics'));
     await context.close();
   }
+  await checkLiveResize(browser);
 } finally {
   await browser.close();
   server.close();
