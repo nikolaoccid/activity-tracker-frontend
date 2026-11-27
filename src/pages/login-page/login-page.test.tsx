@@ -10,7 +10,9 @@ vi.mock('../../api', () => ({ api: { login: vi.fn() } }));
 vi.mock('../../api/api/api.ts', () => ({ persistToken: (t: string) => localStorage.setItem('token', t) }));
 
 describe('LoginPage', () => {
-  beforeEach(() => vi.resetAllMocks());
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
 
   it('keeps the button disabled until both fields are filled', async () => {
     renderWithProviders(<LoginPage />);

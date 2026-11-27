@@ -20,7 +20,9 @@ function App() {
 }
 
 describe('RouteGuard', () => {
-  beforeEach(() => vi.resetAllMocks());
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
 
   it('redirects an anonymous visitor from a private route to the redirect target', async () => {
     vi.mocked(api.getAuthenticatedUser).mockRejectedValue(new Error('401'));
