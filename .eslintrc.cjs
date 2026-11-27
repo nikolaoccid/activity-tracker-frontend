@@ -2,19 +2,49 @@ module.exports = {
   root: true,
   env: { browser: true, es2020: true },
   extends: ['eslint:recommended', 'plugin:@typescript-eslint/recommended', 'plugin:react-hooks/recommended'],
-  ignorePatterns: ['dist', '.eslintrc.cjs'],
+  ignorePatterns: ['dist', '.eslintrc.cjs', 'src/shared/api/codegen'],
   parser: '@typescript-eslint/parser',
-  plugins: ['react-refresh', 'simple-import-sort'],
+  plugins: ['react-refresh', 'simple-import-sort', 'boundaries'],
+  settings: {
+    'import/resolver': { node: { extensions: ['.js', '.ts', '.tsx'] } },
+    'boundaries/elements': [
+      { type: 'app', pattern: 'src/app', mode: 'folder' },
+      { type: 'feature', pattern: 'src/features/*', mode: 'folder', capture: ['feature'] },
+      { type: 'shared', pattern: 'src/shared', mode: 'folder' },
+      { type: 'test-support', pattern: 'src/test', mode: 'folder' },
+    ],
+    'boundaries/ignore': ['**/*.test.ts', '**/*.test.tsx', 'src/architecture.test.ts'],
+  },
   rules: {
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-    '@typescript-eslint/explicit-function-return-type': 'off',
-    '@typescript-eslint/interface-name-prefix': 'off',
-    '@typescript-eslint/no-explicit-any': 'off',
-    'react/prop-types': 'off',
-    '@typescript-eslint/camelcase': 'off',
+    '@typescript-eslint/no-explicit-any': 'warn',
+    '@typescript-eslint/ban-ts-comment': 'error',
+    'no-console': 'warn',
     'simple-import-sort/imports': 'error',
     'simple-import-sort/exports': 'error',
-    'react/display-name': 'off',
-    '@typescript-eslint/no-unused-vars': 'warn'
+    '@typescript-eslint/no-unused-vars': 'warn',
+    // app -> features -> shared; features see each other only through index.ts (also covered by architecture.test.ts)
+    'boundaries/element-types': [
+      'error',
+      {
+        default: 'disallow',
+        rules: [
+          { from: 'app', allow: ['app', 'feature', 'shared'] },
+          { from: 'feature', allow: ['feature', 'shared'] },
+          { from: 'shared', allow: ['shared'] },
+          { from: 'test-support', allow: ['shared'] },
+        ],
+      },
+    ],
+    'boundaries/entry-point': [
+      'error',
+      {
+        default: 'disallow',
+        rules: [
+          { target: ['feature'], allow: 'index.ts' },
+          { target: ['app', 'shared'], allow: '**' },
+        ],
+      },
+    ],
   },
 };
