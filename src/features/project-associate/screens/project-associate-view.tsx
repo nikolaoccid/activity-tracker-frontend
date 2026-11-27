@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { PropagateLoader } from 'react-spinners';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
@@ -113,9 +114,9 @@ const ProjectAssociateView = ({ onClose }: { onClose?: () => void }) => {
             <ProfileHeader>{projectAssociate.clubName}</ProfileHeader>
             <Status status={projectAssociate.projectAssociateStatus}></Status>
           </HeaderContainer>
-          <MdEdit
-            size={18}
-            color={'#00193f'}
+          <IconButton
+            icon={MdEdit}
+            label={t('Edit')}
             onClick={() => {
               navigate(`/${schoolYear ? schoolYear.startYear : 0}/project-associates/${projectAssociate?.id}/edit`);
               onClose?.();

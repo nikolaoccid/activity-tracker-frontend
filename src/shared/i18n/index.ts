@@ -11,3 +11,9 @@ i18n.use(initReactI18next).init({
   },
   lng: config.defaultLocale,
 });
+
+// Keep <html lang> in step with the UI language for screen readers and hyphenation.
+i18n.on('languageChanged', (language) => {
+  document.documentElement.lang = language;
+});
+document.documentElement.lang = i18n.language;

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { HalfScreenHero } from '../../../shared/ui/half-screen-hero.tsx';
 import { DemoLogin } from '../components/demo-login.tsx';
 import { useLogin } from '../hooks/use-login.ts';
-const PageContainer = styled.div`
+const PageContainer = styled.main`
   display: flex;
   flex-direction: row;
   align-items: center;

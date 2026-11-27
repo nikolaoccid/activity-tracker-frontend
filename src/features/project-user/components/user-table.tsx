@@ -1,14 +1,17 @@
+import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 
-import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
+import { Icon, RowLink, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { UserListItem } from '../api/project-user.api.ts';
 import { enrollmentStatus, statusColor } from '../model/user-status.ts';
 
 export function UsersTable({ users }: { users: UserListItem[] }) {
+  const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
   const navigate = useNavigate();
 
@@ -22,7 +25,9 @@ export function UsersTable({ users }: { users: UserListItem[] }) {
                 <GoDotFill size={18} color={statusColor(enrollmentStatus(user, schoolYear?.id))} />
               </Icon>
               <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
-                {user.childName} {user.childSurname}
+                <RowLink to={`/${schoolYear?.startYear}/users/${user.id}`} onClick={(e) => e.stopPropagation()}>
+                  {user.childName} {user.childSurname}
+                </RowLink>
               </TableData>
               <TableData onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}`)}>
                 {user.guardianName} {user.guardianSurname}
@@ -31,9 +36,9 @@ export function UsersTable({ users }: { users: UserListItem[] }) {
                 {croatianDateFormat(user.dateOfBirth)}
               </TableData>
               <Icon>
-                <MdEdit
-                  size={18}
-                  color={'#00193f'}
+                <IconButton
+                  icon={MdEdit}
+                  label={t('Edit')}
                   onClick={() => navigate(`/${schoolYear?.startYear}/users/${user.id}/edit`)}
                 />
               </Icon>

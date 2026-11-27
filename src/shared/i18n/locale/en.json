@@ -227,6 +227,10 @@
     "Users by activities": "Users by activities",
     "Pending activities": "Pending activities",
     "Invalid email": "Invalid email",
-    "Required": "Required"
+    "Required": "Required",
+    "Edit": "Edit",
+    "Delete": "Delete",
+    "Scroll down": "Scroll down",
+    "Admin portal": "Admin portal"
   }
 }

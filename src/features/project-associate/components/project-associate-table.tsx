@@ -1,14 +1,17 @@
+import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { GridLoader } from 'react-spinners';
 
 import { ProjectAssociate } from '../../../shared/api';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { Icon, Table, TableContainer, TableData, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
+import { Icon, RowLink, Table, TableContainer, TableData, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 
 export function ProjectAssociateTable({ associates }: { associates: ProjectAssociate[] }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: schoolYear, isLoading } = useSelectedSchoolYear();
   const onEditClick = (club: ProjectAssociate) =>
@@ -27,7 +30,14 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
               <Icon onClick={() => onRowClick(club)}>
                 <GoDotFill size={18} color={'#00193f'} />
               </Icon>
-              <TableDataLeft onClick={() => onRowClick(club)}>{club.clubName}</TableDataLeft>
+              <TableDataLeft onClick={() => onRowClick(club)}>
+                <RowLink
+                  to={`/${schoolYear?.startYear}/project-associates/${club.id}`}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {club.clubName}
+                </RowLink>
+              </TableDataLeft>
               <TableData centered onClick={() => onRowClick(club)}>
                 {club.contactPerson}
               </TableData>
@@ -38,7 +48,7 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
                 {club.mobilePhone}
               </TableData>
               <Icon>
-                <MdEdit size={18} color={'#00193f'} onClick={() => onEditClick(club)} />
+                <IconButton icon={MdEdit} label={t('Edit')} onClick={() => onEditClick(club)} />
               </Icon>
             </TableRow>
           ))}

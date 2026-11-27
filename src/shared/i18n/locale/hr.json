@@ -227,6 +227,10 @@
     "Users by activities": "Korisnici po aktivnostima",
     "Pending activities": "Aktivnosti na čekanju",
     "Invalid email": "Neispravan email",
-    "Required": "Obavezno polje"
+    "Required": "Obavezno polje",
+    "Edit": "Uredi",
+    "Delete": "Obriši",
+    "Scroll down": "Pomakni prema dolje",
+    "Admin portal": "Administratorski portal"
   }
 }

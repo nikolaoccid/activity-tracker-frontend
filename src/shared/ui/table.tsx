@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { Link } from 'react-router-dom';
 
 /** Scroll wrapper around a table; `padded` adds the top spacing used under a section header. */
 export const TableContainer = styled.div<{ padded?: boolean }>`
@@ -45,4 +46,11 @@ export const HeaderData = styled.th`
   font-weight: bold;
   text-wrap: normal;
   word-wrap: break-word;
+`;
+
+/** Link inside a row's main cell: keyboard users reach the row's detail page through it. */
+export const RowLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
 `;

@@ -58,8 +58,12 @@ const CenterContent = styled.div`
   align-items: center;
   justify-content: center;
 `;
-const ArrowContainer = styled.div`
+const ArrowButton = styled.button`
   position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   top: 90%;
   right: 50%;
 `;
@@ -79,7 +83,7 @@ function LandingPage() {
   };
 
   return (
-    <>
+    <main>
       <LandingPageContainer>
         <Overlay>
           <Center>
@@ -88,11 +92,11 @@ function LandingPage() {
             </Heading>
             <SubHeading>{t("Efficiently track and manage your users' activities")}</SubHeading>
             <CenterContent>
-              <CTALink to={user ? '/school-year' : '/login'}>{user ? 'Admin portal' : t('Try for free')}</CTALink>
+              <CTALink to={user ? '/school-year' : '/login'}>{user ? t('Admin portal') : t('Try for free')}</CTALink>
             </CenterContent>
-            <ArrowContainer onClick={handleArrowClick}>
-              <IoIosArrowDropdownCircle color="white" size={50} />
-            </ArrowContainer>
+            <ArrowButton type="button" onClick={handleArrowClick} aria-label={t('Scroll down')}>
+              <IoIosArrowDropdownCircle color="white" size={50} aria-hidden />
+            </ArrowButton>
           </Center>
         </Overlay>
       </LandingPageContainer>
@@ -105,7 +109,7 @@ function LandingPage() {
           forwardRef={index == 0 ? firstSectionRef : undefined}
         />
       ))}
-    </>
+    </main>
   );
 }
 

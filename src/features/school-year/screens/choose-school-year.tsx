@@ -24,7 +24,7 @@ export function ChooseSchoolYear() {
     return <Navigate to="/school-year/new" />;
   }
   return (
-    <PageContainer>
+    <PageContainer as="main">
       <HalfScreenHero />
 
       <ComponentContent

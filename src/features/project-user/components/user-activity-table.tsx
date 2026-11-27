@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
 import { StudentOnActivity } from '../../../shared/api';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
@@ -69,9 +70,9 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
                 </TableData>
                 <TableData centered>{croatianDateFormat(activity?.unenrollmentDate, true)}</TableData>
                 <Icon>
-                  <MdDelete
-                    size={18}
-                    color={'#00193f'}
+                  <IconButton
+                    icon={MdDelete}
+                    label={t('Delete')}
                     onClick={() =>
                       studentOnSchoolYear?.status === 'active' ? removeActivityEnrollment(activity.id) : undefined
                     }

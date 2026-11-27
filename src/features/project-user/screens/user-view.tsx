@@ -7,6 +7,7 @@ import { PuffLoader } from 'react-spinners';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { Button } from '../../../shared/ui/common-styles.ts';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
@@ -152,9 +153,9 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
             </ProfileHeader>
             <Status status={(studentOnSchoolYear && studentOnSchoolYear.status) ?? 'inactive'}></Status>
           </HeaderContainer>
-          <MdEdit
-            size={18}
-            color={'#00193f'}
+          <IconButton
+            icon={MdEdit}
+            label={t('Edit')}
             onClick={() => {
               navigate(`/${schoolYear ? schoolYear.startYear : 0}/users/${projectUser?.id}/edit`);
               onClose?.();

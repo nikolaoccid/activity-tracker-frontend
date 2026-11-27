@@ -14,7 +14,7 @@ export const DashboardContainer = styled.div`
   }
 `;
 
-export const ContentContainer = styled.div`
+export const ContentContainer = styled.main`
   display: flex;
   flex-direction: column;
   width: 100%;

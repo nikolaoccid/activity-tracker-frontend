@@ -5,6 +5,7 @@ import { MdDelete, MdEdit } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
@@ -55,9 +56,9 @@ export function ActivityView() {
             </h2>
             <Status status={(studentOnActivity && studentOnActivity.activityStatus) ?? 'inactive'}></Status>
           </HeaderContainer>
-          <MdEdit
-            size={18}
-            color={'#00193f'}
+          <IconButton
+            icon={MdEdit}
+            label={t('Edit')}
             onClick={() => {
               navigate(
                 `/${
@@ -164,9 +165,9 @@ export function ActivityView() {
                         {request.userRequestCostPerUnit}
                       </TableData>
                       <Icon>
-                        <MdDelete
-                          size={18}
-                          color={'#00193f'}
+                        <IconButton
+                          icon={MdDelete}
+                          label={t('Delete')}
                           onClick={() => deleteRequest(request.id)}
                           style={{ margin: '10px' }}
                         />

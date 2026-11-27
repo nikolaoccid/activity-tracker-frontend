@@ -9,7 +9,7 @@ import { HiSquares2X2 } from 'react-icons/hi2';
 import { IoMdHome, IoMdSettings } from 'react-icons/io';
 import { IoLogOut } from 'react-icons/io5';
 import { MdOutlineSportsSoccer } from 'react-icons/md';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 
 import { useSelectedSchoolYear } from '../../school-year';
 
@@ -121,7 +121,8 @@ export function Navigation() {
   const [isOpen, setOpen] = useState(false);
   const { data: schoolYear } = useSelectedSchoolYear();
   const { pathname } = useLocation();
-  const startYear = schoolYear?.startYear;
+  // Links use the URL's year so they work before the school year has loaded.
+  const { startYear } = useParams();
 
   const sections: MenuSection[] = [
     {

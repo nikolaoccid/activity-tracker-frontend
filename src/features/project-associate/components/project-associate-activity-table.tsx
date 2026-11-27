@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
 import { Activity } from '../../../shared/api';
+import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { useDeleteActivity } from '../../activity';
@@ -45,9 +46,9 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Acti
                 {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
               </TableData>
               <Icon>
-                <MdDelete
-                  size={18}
-                  color={'#00193f'}
+                <IconButton
+                  icon={MdDelete}
+                  label={t('Delete')}
                   onClick={() => deleteActivity(activity.id)}
                   style={{ margin: '10px' }}
                 />

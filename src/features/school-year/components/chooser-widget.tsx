@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { BsCalendar3 } from 'react-icons/bs';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { SchoolYear } from '../../../shared/api';
 
@@ -10,7 +10,8 @@ const ColorScheme = [
   { backgroundColor: '#FFF8E0', color: '#5F4400' },
   { backgroundColor: '#EAFFE0', color: '#005F31' },
 ];
-const Container = styled.div<{ colorScheme: number }>`
+const Container = styled(Link)<{ colorScheme: number }>`
+  text-decoration: none;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -51,10 +52,9 @@ function darkenColor(color: string, percent: number) {
 }
 
 export function ChooserWidget({ item, index }: { item: SchoolYear; index: number }) {
-  const navigate = useNavigate();
   const colorSchemeIndex = index % 4;
   return (
-    <Container colorScheme={colorSchemeIndex} onClick={() => navigate(`/${item.startYear}/dashboard`)}>
+    <Container colorScheme={colorSchemeIndex} to={`/${item.startYear}/dashboard`}>
       <BsCalendar3 size={28} color={ColorScheme[colorSchemeIndex].color} />
       <Title>
         {item.startYear} / {item.endYear}
