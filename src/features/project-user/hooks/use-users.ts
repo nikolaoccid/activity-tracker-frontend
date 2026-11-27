@@ -6,7 +6,7 @@ import { getUser, getUsers, projectUserKeys, type UserListFilter } from '../api/
 export function useUsers(filter: UserListFilter) {
   return useQuery({
     queryKey: projectUserKeys.list(filter),
-    queryFn: () => getUsers(filter),
+    queryFn: ({ signal }) => getUsers(filter, signal),
     enabled: filter.schoolYearId > 0,
     keepPreviousData: true,
   });

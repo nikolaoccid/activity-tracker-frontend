@@ -6,8 +6,8 @@ import { IconType } from 'react-icons';
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { ErrorState } from '../../../shared/ui/error-state.tsx';
 import { Pagination } from '../../../shared/ui/pagination.tsx';
+import { SearchField } from '../../../shared/ui/search-field.tsx';
 import { DashboardHeader } from './dashboard-header.tsx';
-import { GlobalSearch } from './global-search.tsx';
 import { ContentContainer, DashboardContainer } from './layout.tsx';
 import { Navigation } from './navigation.tsx';
 import { Divider, HeaderTitle, RowContainer, UsersHeader } from './page-header.tsx';
@@ -53,7 +53,7 @@ export function ListScreen(props: ListScreenProps) {
           <HeaderTitle>{props.title}</HeaderTitle>
           <RowContainer>
             {props.toolbar}
-            <GlobalSearch setSearchQuery={props.onSearch} clearSearch={props.clearSearch} />
+            <SearchField onSearch={props.onSearch} clearSearch={props.clearSearch} />
             <AddNewButton text={props.addLabel} onClick={props.onAdd} Icon={props.addIcon} />
           </RowContainer>
           <Records>

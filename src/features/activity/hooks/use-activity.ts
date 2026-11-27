@@ -12,5 +12,9 @@ export function useActivity(activityId: number | undefined) {
 
 /** Activities matching `filter`; fetches only while `enabled`. */
 export function useActivities(filter: ActivityFilter, enabled = true) {
-  return useQuery({ queryKey: activityKeys.search(filter), queryFn: () => findActivities(filter), enabled });
+  return useQuery({
+    queryKey: activityKeys.search(filter),
+    queryFn: ({ signal }) => findActivities(filter, signal),
+    enabled,
+  });
 }

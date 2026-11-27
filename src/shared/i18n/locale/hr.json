@@ -235,6 +235,7 @@
     "Close": "Zatvori",
     "Change language": "Promijeni jezik",
     "Enter a whole number": "Unesite cijeli broj",
-    "The value cannot be negative": "Vrijednost ne može biti negativna"
+    "The value cannot be negative": "Vrijednost ne može biti negativna",
+    "Clear search": "Očisti pretragu"
   }
 }

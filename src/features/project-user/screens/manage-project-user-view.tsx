@@ -6,6 +6,7 @@ import { IoIosArrowDown } from 'react-icons/io';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
 
+import { buttonReset } from '../../../shared/ui/button-reset.ts';
 import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
@@ -26,17 +27,15 @@ const Section = styled.div<{ show?: boolean }>`
   gap: 15px;
 `;
 const SectionTitle = styled.button`
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
+  ${buttonReset}
+  min-height: 44px;
+  color: #253640;
+  -webkit-text-fill-color: #253640;
   text-align: left;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
 `;
 //This component creates and updates project user
 export const ManageProjectUserView = () => {

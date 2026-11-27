@@ -5,7 +5,7 @@ import { categoryKeys, getCategories, getCategory, getCategoryOptions } from '..
 export function useCategories(page: number, query: string) {
   return useQuery({
     queryKey: categoryKeys.list(page, query),
-    queryFn: () => getCategories(page, query),
+    queryFn: ({ signal }) => getCategories(page, query, signal),
     keepPreviousData: true,
   });
 }

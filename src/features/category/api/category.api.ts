@@ -8,8 +8,8 @@ export const categoryKeys = {
   detail: (id: number) => [...categoryKeys.all, 'detail', id] as const,
 };
 
-export const getCategories = (page: number, query: string) =>
-  request(client.category.categoryControllerFindAll(query, page));
+export const getCategories = (page: number, query: string, signal?: AbortSignal) =>
+  request(client.category.categoryControllerFindAll(query, page, undefined, { signal }));
 
 /** Categories for select boxes (the backend caps the list at its page limit). */
 export const getCategoryOptions = () => request(client.category.categoryControllerGetAllCategories(100));

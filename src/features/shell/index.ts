@@ -1,5 +1,4 @@
 export { DashboardHeader } from './components/dashboard-header.tsx';
-export { GlobalSearch } from './components/global-search.tsx';
 export { ContentContainer, DashboardContainer } from './components/layout.tsx';
 export { ListScreen } from './components/list-screen.tsx';
 export { Navigation } from './components/navigation.tsx';

@@ -2,17 +2,17 @@ import styled from '@emotion/styled';
 import { CSSProperties } from 'react';
 import { IconType } from 'react-icons';
 
+import { buttonReset } from './button-reset.ts';
 import { touchMinWidth, touchTarget } from './touch.ts';
 
 const Button = styled.button`
   display: inline-flex;
   align-items: center;
+  ${buttonReset}
   padding: 2px;
-  background: none;
-  border: none;
   border-radius: 4px;
-  color: inherit;
-  cursor: pointer;
+  color: #00193f;
+  -webkit-text-fill-color: #00193f;
   justify-content: center;
   ${touchMinWidth}
   ${touchTarget}

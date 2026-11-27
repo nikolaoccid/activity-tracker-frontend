@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProjectUserResponse, StudentOnSchoolYearResponse } from '../../../shared/api';
+import { buttonReset } from '../../../shared/ui/button-reset.ts';
 import { Button } from '../../../shared/ui/common-styles.ts';
 import { Label, ProfileItem, Section, Value } from '../../../shared/ui/profile.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
@@ -20,15 +21,19 @@ const Navigation = styled.div`
   padding: 5px 0;
 `;
 const NavigationItem = styled.button<{ current: boolean }>`
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: ${(props) => (props.current ? 'underline' : 'none')};
-  &:hover {
-    text-decoration: underline;
-    cursor: pointer;
+  ${buttonReset}
+  min-height: 44px;
+  padding: 0 4px;
+  color: #252424;
+  -webkit-text-fill-color: #252424;
+  background: transparent;
+  font-weight: ${(props) => (props.current ? 'bold' : 'normal')};
+  border-bottom: 3px solid ${(props) => (props.current ? '#1565c0' : 'transparent')};
+  @media (hover: hover) {
+    &:hover {
+      border-bottom-color: #9bb8e0;
+      color: #252424;
+    }
   }
 `;
 

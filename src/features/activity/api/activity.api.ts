@@ -23,9 +23,14 @@ export interface ActivityFilter {
 
 export const getActivity = (id: number) => request(client.activity.activityControllerFindOne(id));
 
-export const findActivities = ({ query, status, schoolYearId, studentOnSchoolYearId }: ActivityFilter) =>
+export const findActivities = (
+  { query, status, schoolYearId, studentOnSchoolYearId }: ActivityFilter,
+  signal?: AbortSignal,
+) =>
   request(
-    client.activity.activityControllerFindAll(100, undefined, query, schoolYearId, studentOnSchoolYearId, status),
+    client.activity.activityControllerFindAll(100, undefined, query, schoolYearId, studentOnSchoolYearId, status, {
+      signal,
+    }),
   );
 
 export const createActivity = (activity: CreateActivityDto) =>

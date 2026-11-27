@@ -20,8 +20,11 @@ const PageButton = styled.button<{ active: boolean }>`
   border-radius: 5px;
   background-color: #e0e9ff;
 
-  &:hover {
-    background-color: #041643;
+  @media (hover: hover) {
+    &:hover {
+      background-color: #041643;
+      color: #fff;
+    }
   }
   ${({ active }) =>
     active &&

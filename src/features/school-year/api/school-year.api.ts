@@ -7,8 +7,9 @@ export const schoolYearKeys = {
   detail: (startYear: number) => [...schoolYearKeys.all, 'detail', startYear] as const,
 };
 
-export const getSchoolYears = (page: number, query: string) =>
-  request(client.schoolYear.schoolYearControllerFindAll(query, page));
+/** `signal` lets the query layer cancel a request that a newer one made obsolete. */
+export const getSchoolYears = (page: number, query: string, signal?: AbortSignal) =>
+  request(client.schoolYear.schoolYearControllerFindAll(query, page, undefined, { signal }));
 
 export const getSchoolYear = (startYear: number) =>
   request(client.schoolYear.schoolYearControllerFindOneByStartYear(startYear));

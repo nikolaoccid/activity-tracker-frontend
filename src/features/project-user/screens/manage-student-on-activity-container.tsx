@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
-import { GlobalSearch } from '../../shell';
+import { SearchField } from '../../../shared/ui/search-field.tsx';
 import { ManageStudentOnActivity } from './manage-student-on-activity.tsx';
 
 export function ManageStudentOnActivityContainer() {
@@ -10,7 +10,7 @@ export function ManageStudentOnActivityContainer() {
   return (
     <PageContainer>
       <CenterContent>
-        <GlobalSearch setSearchQuery={setQuery} />
+        <SearchField onSearch={(query) => setQuery(query || undefined)} />
         <ManageStudentOnActivity query={query} />
       </CenterContent>
     </PageContainer>

@@ -27,7 +27,7 @@ export interface UserListFilter {
   schoolYearId: number;
 }
 
-export function getUsers({ page, query, scope, schoolYearId }: UserListFilter) {
+export function getUsers({ page, query, scope, schoolYearId }: UserListFilter, signal?: AbortSignal) {
   if (scope === 'enrolled') {
     return request<{ items: UserListItem[]; meta: PageMeta }>(
       client.studentOnSchoolYear.studentOnSchoolYearControllerFindUsersBySchoolYear(
@@ -37,11 +37,12 @@ export function getUsers({ page, query, scope, schoolYearId }: UserListFilter) {
         undefined,
         'active',
         'dateOfEnrollment',
+        { signal },
       ),
     );
   }
   return request<{ items: UserListItem[]; meta: PageMeta }>(
-    client.projectUser.projectUserControllerFindAll(query, page, undefined, schoolYearId),
+    client.projectUser.projectUserControllerFindAll(query, page, undefined, schoolYearId, { signal }),
   );
 }
 

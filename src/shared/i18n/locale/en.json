@@ -235,6 +235,7 @@
     "Close": "Close",
     "Change language": "Change language",
     "Enter a whole number": "Enter a whole number",
-    "The value cannot be negative": "The value cannot be negative"
+    "The value cannot be negative": "The value cannot be negative",
+    "Clear search": "Clear search"
   }
 }

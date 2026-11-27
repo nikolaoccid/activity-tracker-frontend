@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 
 import hero from '/hero.jpeg';
 
+import { buttonReset } from '../../../shared/ui/button-reset.ts';
 import { useAuthenticatedUser } from '../../auth';
 import { LandingSection } from '../components/landing-section.tsx';
 import { landingSections } from '../model/landing-page-sections.ts';
@@ -60,10 +61,9 @@ const CenterContent = styled.div`
 `;
 const ArrowButton = styled.button`
   position: absolute;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
+  ${buttonReset}
+  color: #fff;
+  -webkit-text-fill-color: #fff;
   top: 90%;
   right: 50%;
 `;

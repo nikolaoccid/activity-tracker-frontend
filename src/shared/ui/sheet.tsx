@@ -4,6 +4,8 @@ import { ReactNode, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MdClose } from 'react-icons/md';
 
+import { buttonReset } from './button-reset.ts';
+
 const slideIn = keyframes`
   from { transform: translateX(40px); opacity: 0; }
   to { transform: none; opacity: 1; }
@@ -54,11 +56,9 @@ const CloseButton = styled.button`
   justify-content: center;
   width: 44px;
   height: 44px;
-  padding: 0;
-  background: none;
+  ${buttonReset}
   color: #252424;
-  border: none;
-  cursor: pointer;
+  -webkit-text-fill-color: #252424;
   &:hover {
     background: #f1f1f1;
     color: #252424;

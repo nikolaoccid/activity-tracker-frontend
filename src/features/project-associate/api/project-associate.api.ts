@@ -13,8 +13,8 @@ export const projectAssociateKeys = {
   detail: (id: number) => [...projectAssociateKeys.all, 'detail', id] as const,
 };
 
-export const getProjectAssociates = (page: number, query: string) =>
-  request(client.projectAssociate.projectAssociateControllerFindAll(query, page));
+export const getProjectAssociates = (page: number, query: string, signal?: AbortSignal) =>
+  request(client.projectAssociate.projectAssociateControllerFindAll(query, page, undefined, { signal }));
 
 export const getProjectAssociate = (id: number) =>
   request(client.projectAssociate.projectAssociateControllerFindOne(id));

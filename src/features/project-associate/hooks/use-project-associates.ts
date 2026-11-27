@@ -5,7 +5,7 @@ import { getProjectAssociate, getProjectAssociates, projectAssociateKeys } from 
 export function useProjectAssociates(page: number, query: string) {
   return useQuery({
     queryKey: projectAssociateKeys.list(page, query),
-    queryFn: () => getProjectAssociates(page, query),
+    queryFn: ({ signal }) => getProjectAssociates(page, query, signal),
     keepPreviousData: true,
   });
 }

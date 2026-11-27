@@ -23,8 +23,11 @@ a {
   color: #646cff;
   text-decoration: inherit;
 }
-a:hover {
-  color: #f39e21;
+/* hover only where a pointer exists: touch screens keep :hover after a tap */
+@media (hover: hover) {
+  a:hover {
+    color: #f39e21;
+  }
 }
 
 body {
@@ -58,10 +61,6 @@ button {
   transition: border-color 0.25s;
   font-family: Axiforma, serif;
   font-weight: normal;
-}
-button:hover {
-  border-color: #0271ce;
-  color: white;
 }
 button:focus-visible {
   outline: 2px solid #1352f1;

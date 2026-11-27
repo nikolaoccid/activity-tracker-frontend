@@ -3,13 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import backBttnImg from '/back-button.png';
+
+import { buttonReset } from './button-reset.ts';
 const Content = styled.button`
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
+  ${buttonReset}
+  color: #253640;
+  -webkit-text-fill-color: #253640;
+  min-height: 44px;
   display: flex;
   flex: 1;
   flex-direction: row;
