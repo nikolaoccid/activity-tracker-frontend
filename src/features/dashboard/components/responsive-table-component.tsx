@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
+import { HeaderData } from '../../../shared/ui/table.tsx';
 
 const TableContainer = styled.div`
   width: 100%;
@@ -28,11 +29,6 @@ const TableCell = styled.td`
   padding: 8px;
   text-align: left;
   font-size: 20px;
-`;
-const HeaderData = styled.th`
-  font-weight: bold;
-  text-wrap: normal;
-  word-wrap: break-word;
 `;
 const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsResponse[] }) => {
   const { t } = useTranslation();

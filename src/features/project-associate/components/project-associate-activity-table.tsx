@@ -1,4 +1,3 @@
-import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete } from 'react-icons/md';
@@ -7,37 +6,9 @@ import { ClockLoader } from 'react-spinners';
 
 import { Activity } from '../../../shared/api';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { useDeleteActivity } from '../../activity';
 
-const TableContainer = styled.div`
-  height: 100%;
-  width: 100%;
-  padding: 10px 25px 0 25px;
-  overflow-x: auto;
-`;
-const TableRow = styled.tr`
-  &:hover {
-    background-color: #faf9f9;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-`;
-const TableData = styled.td`
-  padding-top: 10px;
-`;
-const Table = styled.table`
-  font-family: Axiforma;
-  font-size: 14px;
-  color: #696969;
-  font-weight: normal;
-`;
-const Icon = styled.td`
-  width: 2%;
-  padding-top: 10px;
-  padding-right: 10px;
-  white-space: nowrap;
-  gap: 12px;
-`;
 export function ProjectAssociateActivityTable({ activities }: { activities: Activity[] | undefined }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -51,11 +22,11 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Acti
   }
 
   return (
-    <TableContainer>
+    <TableContainer padded>
       <Table>
         <tbody>
           {activities.map((activity) => (
-            <TableRow key={activity.id}>
+            <TableRow clickable key={activity.id}>
               <Icon onClick={() => onRowClick(activity)}>
                 <GoDotFill
                   size={18}
