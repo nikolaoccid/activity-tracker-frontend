@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
-import { colors, fontSize } from './theme.ts';
+import { colors, fontSize, media } from './theme.ts';
 
 const HeaderSubtext = styled.span`
   font-style: normal;
@@ -11,6 +11,10 @@ const HeaderSubtext = styled.span`
 const HeaderContainer = styled.div`
   display: flex;
   flex-direction: column;
+  ${media.tablet} {
+    align-items: center;
+    text-align: center;
+  }
 `;
 
 export const HeaderText = styled.span`

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PiGlobeLight } from 'react-icons/pi';
 
 import { config } from '../config.ts';
-import { colors, fontSize, media, space } from './theme.ts';
+import { colors, fontSize, media } from './theme.ts';
 
 /** Fixed bottom-right switch; keeps clear of the iOS home indicator. */
 const Container = styled.button`
@@ -16,11 +16,6 @@ const Container = styled.button`
   justify-content: center;
   width: 124px;
   height: 44px;
-  /* In the page flow on phones, so it never covers a row. */
-  ${media.tablet} {
-    position: static;
-    margin: ${space.md} auto max(${space.md}, env(safe-area-inset-bottom));
-  }
   ${media.desktop} {
     width: 115px;
     height: 38px;

@@ -82,10 +82,12 @@ export const colors = {
 } as const;
 
 /** Layout breakpoints (px). Phones stack and use cards; tablets lose the wide table layouts; `wide` is the toolbar wrap. */
-export const breakpoints = { phone: 600, tablet: 900, wide: 1100 } as const;
+export const breakpoints = { phone: 600, compactNav: 720, tablet: 900, wide: 1100 } as const;
 
 export const media = {
   phone: `@media (max-width: ${breakpoints.phone}px)`,
+  /** Where the dark top bar replaces the sidebar: a sidebar there would take half of a big-font phone or a folded tablet. */
+  compactNav: `@media (max-width: ${breakpoints.compactNav}px)`,
   tablet: `@media (max-width: ${breakpoints.tablet}px)`,
   wide: `@media (max-width: ${breakpoints.wide}px)`,
   /** Real desktops: a fine pointer and more room than a tablet. */

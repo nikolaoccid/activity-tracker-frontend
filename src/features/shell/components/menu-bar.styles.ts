@@ -23,6 +23,7 @@ export const NavigationContainer = styled.nav`
 
   ${TABLET_SIDEBAR} {
     flex-shrink: 0;
+    width: clamp(220px, 24vw, 300px);
     position: sticky;
     top: 0;
     align-self: flex-start;
@@ -32,13 +33,13 @@ export const NavigationContainer = styled.nav`
     overflow-y: auto;
   }
 
-  ${media.phone} {
+  ${media.compactNav} {
     position: sticky;
     top: 0;
     z-index: 50;
     align-self: stretch;
     height: auto;
-    padding: env(safe-area-inset-top) ${space.sm} 0;
+    padding: env(safe-area-inset-top) ${space.lg} 0;
     border-radius: 0 0 15px 15px;
   }
 
@@ -49,7 +50,7 @@ export const NavigationContainer = styled.nav`
   }
 `;
 export const SectionContainer = styled.div<{ isOpen: boolean }>`
-  ${media.phone} {
+  ${media.compactNav} {
     display: ${(props) => (props.isOpen ? 'flex' : 'none')};
     flex-direction: column;
     position: absolute;
@@ -74,7 +75,7 @@ export const MenuButton = styled.button`
   height: 44px;
   color: ${colors.white};
   -webkit-text-fill-color: ${colors.white};
-  ${media.phone} {
+  ${media.compactNav} {
     display: flex;
   }
 `;
@@ -83,7 +84,7 @@ export const LogoSection = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-bottom: 20px;
-  ${media.phone} {
+  ${media.compactNav} {
     /* menu button | centered logo | spacer of the same width keeps the logo in the middle */
     display: grid;
     grid-template-columns: 44px 1fr 44px;
@@ -101,7 +102,7 @@ export const Logo = styled(Link)`
   font-size: 1.5em;
   transform: rotate(-4deg);
   color: ${colors.white};
-  ${media.phone} {
+  ${media.compactNav} {
     justify-self: center;
     display: inline-flex;
     align-items: center;

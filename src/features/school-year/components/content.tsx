@@ -10,15 +10,14 @@ const Content = styled.div`
   flex-wrap: wrap;
   flex-direction: column;
   gap: 15px;
-  width: 60%;
-  padding-left: 14px;
-  ${media.tablet} {
-    width: 70%;
-  }
-  ${media.phone} {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0 ${space.md};
+  flex: 1 1 50%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: ${space.lg};
+  ${media.compactNav} {
+    flex: none;
+    padding: ${space.lg} ${space.md} 80px;
   }
 `;
 const InnerContent = styled.div`

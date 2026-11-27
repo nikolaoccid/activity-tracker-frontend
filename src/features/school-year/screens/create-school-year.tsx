@@ -19,12 +19,15 @@ const ErrorMessage = styled.p`
 const Content = styled(CenterContent)<{ hideHero: boolean }>`
   display: ${(props) => (props.hideHero ? 'flex' : '')};
   align-items: ${(props) => (props.hideHero ? 'start' : 'center')};
-  width: ${(props) => (props.hideHero ? '100%' : '50%')};
+  flex: ${(props) => (props.hideHero ? 'none' : '1 1 50%')};
+  width: ${(props) => (props.hideHero ? '100%' : 'auto')};
+  min-width: 0;
+  box-sizing: border-box;
   padding: ${(props) => (props.hideHero ? '1em' : '4em')};
-  ${media.phone} {
-    box-sizing: border-box;
+  ${media.compactNav} {
+    flex: none;
     width: 100%;
-    padding: ${space.lg};
+    padding: ${space.lg} ${space.lg} 80px;
   }
 `;
 export const CreateSchoolYear = ({ hideHero = false }) => {

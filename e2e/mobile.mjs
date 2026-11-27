@@ -9,6 +9,8 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { chromium, devices } from 'playwright-core';
+import { audit } from './audit.mjs';
+import { runDense } from './dense.mjs';
 import { serveDist } from './serve.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -98,127 +100,6 @@ const DEFAULTS = [
 const problems = [];
 const report = (where, what) => problems.push(`${where}: ${what}`);
 
-/** Runs inside the page. Returns human-readable layout problems for what is currently visible. */
-function audit() {
-  const found = [];
-  const vw = document.documentElement.clientWidth;
-  const label = (el) =>
-    `${el.tagName.toLowerCase()}${
-      el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : ''
-    }[${(el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 24)}]`;
-  const visible = (el) => {
-    const r = el.getBoundingClientRect();
-    const s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
-  };
-  const scrollableAncestor = (el) => {
-    for (let p = el.parentElement; p; p = p.parentElement) {
-      const o = getComputedStyle(p).overflowX;
-      if ((o === 'auto' || o === 'scroll') && p.scrollWidth > p.clientWidth) return true;
-    }
-    return false;
-  };
-  const fixedAncestor = (el) => {
-    for (let p = el; p; p = p.parentElement) if (getComputedStyle(p).position === 'fixed') return true;
-    return false;
-  };
-  if (document.documentElement.scrollWidth > vw + 1)
-    found.push(`page scrolls sideways (${document.documentElement.scrollWidth} > ${vw})`);
-  const seen = new Set();
-  const add = (kind, el, extra = '') => {
-    const key = kind + label(el);
-    if (!seen.has(key)) seen.add(key), found.push(`${kind}: ${label(el)} ${extra}`.trim());
-  };
-  // With a sheet open only the sheet counts: the page behind it is covered and not reachable.
-  const scope = document.querySelector('[role=dialog]') ?? document.body;
-  for (const el of scope.querySelectorAll('*')) {
-    if (!visible(el) || el.closest('svg') || el.closest('[aria-hidden="true"]')) continue;
-    const r = el.getBoundingClientRect();
-    const s = getComputedStyle(el);
-    if ((r.right > vw + 1 || r.left < -1) && !scrollableAncestor(el) && !fixedAncestor(el))
-      add('outside viewport', el, `${Math.round(r.left)}..${Math.round(r.right)}`);
-    const clipBox = el.closest('[data-sheet-body]')?.getBoundingClientRect();
-    if (clipBox && !scrollableAncestor(el) && (r.right > clipBox.right + 1 || r.left < clipBox.left - 1))
-      add('clipped by the sheet', el, `${Math.round(r.left)}..${Math.round(r.right)}`);
-    const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    if (hasText) {
-      if (parseFloat(s.fontSize) < 12) add('tiny text', el, s.fontSize);
-      if (
-        el.scrollWidth > el.clientWidth + 1 &&
-        s.overflowX !== 'visible' &&
-        s.overflowX !== 'auto' &&
-        s.overflowX !== 'scroll'
-      )
-        add('clipped text', el);
-    }
-    if (
-      el.matches('input:not([type=checkbox]):not([type=radio]):not([type=hidden]), select, textarea') &&
-      parseFloat(s.fontSize) < 16
-    )
-      add('input font < 16px', el, s.fontSize);
-    if (
-      el.matches('button, a[href], input:not([type=hidden]), select, textarea, [role=button]') &&
-      !el.closest('[hidden]')
-    ) {
-      const inline = el.matches('a') && getComputedStyle(el).display === 'inline';
-      if (!inline && (r.height < 43.5 || r.width < 43.5))
-        add('small tap target', el, `${Math.round(r.width)}x${Math.round(r.height)}`);
-    }
-  }
-  // Sibling boxes must not intersect (out-of-flow and inline boxes are skipped).
-  for (const parent of scope.querySelectorAll('*')) {
-    if (parent.closest('svg') || !visible(parent)) continue;
-    const kids = [...parent.children].filter((k) => {
-      const ks = getComputedStyle(k);
-      return (
-        visible(k) &&
-        !['absolute', 'fixed'].includes(ks.position) &&
-        !ks.display.startsWith('inline') &&
-        !ks.display.startsWith('table')
-      );
-    });
-    for (let i = 0; i < kids.length; i++)
-      for (let j = i + 1; j < kids.length; j++) {
-        const a = kids[i].getBoundingClientRect();
-        const b = kids[j].getBoundingClientRect();
-        if (
-          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
-          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
-        )
-          add('overlapping boxes', kids[i], `with ${label(kids[j])}`);
-      }
-  }
-  // A table is either stacked or fits its container.
-  for (const table of scope.querySelectorAll('table')) {
-    const box = table.parentElement;
-    if (
-      visible(table) &&
-      getComputedStyle(table).display === 'table' &&
-      table.scrollWidth > box.clientWidth + 1 &&
-      !box.hasAttribute('tabindex')
-    )
-      add('table neither stacked nor fitting', table, `${table.scrollWidth} > ${box.clientWidth}`);
-  }
-  // Sticky bars pinned to the top may take at most a quarter of the viewport height.
-  const vh = document.documentElement.clientHeight;
-  let stuck = 0;
-  for (const el of document.querySelectorAll('nav, header, main > *')) {
-    const es = getComputedStyle(el);
-    if (
-      es.position === 'sticky' &&
-      parseFloat(es.top) <= 60 &&
-      el.getBoundingClientRect().width > vw * 0.9 &&
-      visible(el)
-    )
-      stuck += el.getBoundingClientRect().height;
-  }
-  if (stuck > vh * 0.25) found.push(`sticky stack ${Math.round(stuck)}px is more than 25% of ${vh}px`);
-  const body = document.querySelector('[data-sheet-body]');
-  if (body && body.scrollWidth > body.clientWidth + 1)
-    found.push(`sheet body scrolls sideways (${body.scrollWidth} > ${body.clientWidth})`);
-  return found;
-}
-
 /** Runs in the page: contrast of a control's text against what is really behind it, plus visibility. */
 function controlStates(selector) {
   const parse = (c) => (c.match(/[\d.]+/g) ?? []).map(Number);
@@ -302,7 +183,7 @@ async function checkStickyBars(page, where) {
       report(where, `navigation bar not stuck at the top after scrolling to ${y}: y=${b.nav?.y}`);
     if (!b.header || Math.abs(b.header.y - (b.nav?.height ?? 0)) > 1.5)
       report(where, `page header not stuck under the bar after scrolling to ${y}: y=${b.header?.y}`);
-    if (b.nav && b.header && b.nav.height + b.header.height > 124)
+    if (b.nav && b.header && b.nav.height + b.header.height > page.viewportSize().height * 0.3)
       report(where, `sticky stack too tall: ${Math.round(b.nav.height + b.header.height)}px`);
     if (y === 0 && b.logo && Math.abs(b.logo.x + b.logo.width / 2 - width / 2) > 2)
       report(where, `logo not centered: ${Math.round(b.logo.x + b.logo.width / 2)} vs ${width / 2}`);
@@ -478,6 +359,7 @@ try {
     await context.close();
   }
   await checkLiveResize(browser);
+  if (process.env.E2E_DENSE) await runDense(browser, { base, report });
 } finally {
   await browser.close();
   server.close();

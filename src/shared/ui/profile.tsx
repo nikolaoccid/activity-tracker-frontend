@@ -25,9 +25,11 @@ export const Row = styled.div`
 export const HeaderContainer = styled.div`
   flex: 1;
   display: flex;
+  flex-wrap: wrap; /* the status badge drops under a long name instead of squeezing it */
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
+  min-width: 0;
 `;
 
 const ProfileItem = styled.div`

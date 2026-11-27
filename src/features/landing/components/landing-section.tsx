@@ -59,11 +59,13 @@ const HeaderTitle = styled.p`
   font-family: Axiforma;
   font-weight: bold;
   font-size: 1.5em;
+  overflow-wrap: anywhere;
 `;
 const Subtext = styled.span`
   font-family: Axiforma;
   font-style: normal;
   font-size: 1.1em;
+  overflow-wrap: anywhere;
   color: ${colors.textMuted};
 `;
 const SubtextContainer = styled.div`

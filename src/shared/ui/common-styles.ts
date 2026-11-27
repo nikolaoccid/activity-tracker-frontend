@@ -12,10 +12,15 @@ export const PageContainer = styled.div`
   padding: 1em;
 `;
 
+/** Hero beside the content; the hero stretches to the full height, stacked under 720px. */
 export const FlexRowContainer = styled.div`
   display: flex;
   flex-direction: row;
-  ${media.phone} {
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  ${media.compactNav} {
     flex-direction: column;
   }
 `;

@@ -16,6 +16,7 @@
     "e2e": "node e2e/smoke.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run build && npm run size && npm run dupes && npm run dead",
     "e2e:mobile": "node e2e/mobile.mjs",
+    "e2e:dense": "E2E_DENSE=1 E2E_VIEWPORTS=none node e2e/mobile.mjs",
     "dupes": "jscpd",
     "dead": "knip"
   },

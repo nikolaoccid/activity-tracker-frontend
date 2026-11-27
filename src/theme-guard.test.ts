@@ -33,7 +33,11 @@ describe('design tokens', () => {
         [...media[0].matchAll(/(?:max|min)-width: (\d+)px/g)].map((m) => Number(m[1])),
       ),
     );
-    const allowed = new Set<number>([...Object.values(breakpoints), breakpoints.tablet + 1]);
+    const allowed = new Set<number>([
+      ...Object.values(breakpoints),
+      breakpoints.tablet + 1,
+      breakpoints.compactNav + 1,
+    ]);
     expect(widths.filter((w) => !allowed.has(w))).toEqual([]);
   });
 

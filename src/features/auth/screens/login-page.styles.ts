@@ -4,32 +4,28 @@ import { colors, media, space } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { touchTarget } from '../../../shared/ui/touch.ts';
 
+/** Hero on the left, form on the right; stacked under 720px. The hero stretches to the full height. */
 export const PageContainer = styled.main`
   display: flex;
   flex-direction: row;
-  align-items: center;
-  justify-content: start;
-  ${media.phone} {
+  align-items: stretch;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  ${media.compactNav} {
     flex-direction: column;
-    align-items: stretch;
   }
 `;
 export const FormContainer = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
-  width: 50%;
-  height: 92vh;
+  flex: 1 1 50%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 1rem;
   gap: 30px;
-  ${media.tablet} {
-    width: 100%;
-  }
-  ${media.phone} {
-    height: auto;
-    box-sizing: border-box;
-  }
 `;
 export const Input = styled.input`
   width: 90%;
@@ -55,10 +51,8 @@ export const Content = styled.div`
   gap: 20px;
   justify-content: center;
   align-items: center;
-  height: 100vh;
   width: 80%;
-  ${media.phone} {
-    height: auto;
+  ${media.compactNav} {
     width: 100%;
     padding: ${space.sm} 0 80px;
   }

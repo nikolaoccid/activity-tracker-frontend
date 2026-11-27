@@ -9,6 +9,7 @@ import { colors, radius } from '../../../shared/ui/theme.ts';
 export const LandingPageContainer = styled.div`
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   position: relative;
   background-position: 50% 50%;
   background-image: url(${hero});
@@ -16,11 +17,13 @@ export const LandingPageContainer = styled.div`
 `;
 export const Heading = styled.h1`
   color: ${colors.white};
-  font-size: 2rem;
+  font-size: clamp(20px, 6vw, 2rem);
+  overflow-wrap: anywhere;
   text-align: center;
 `;
 export const SubHeading = styled.h2`
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 4.5vw, 1.5rem);
+  overflow-wrap: anywhere;
   color: ${colors.white};
   text-align: center;
 `;

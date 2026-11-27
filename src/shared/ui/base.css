@@ -117,3 +117,19 @@ small {
   font-display: swap;
   src: url(./fonts/SourceSansPro-normal-700.woff) format('woff');
 }
+
+/* Narrow screens: headings shrink and break instead of taking three lines or pushing the page sideways. */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(18px, 6vw, 32px);
+  }
+  h2 {
+    font-size: clamp(16px, 5.5vw, 24px);
+    line-height: 1.3;
+  }
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}

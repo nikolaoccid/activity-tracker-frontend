@@ -8,18 +8,14 @@ const HeroContainer = styled.div`
   background-repeat: no-repeat;
   background-size: cover;
   width: 100%;
-  height: 100%;
 `;
 const HeroWrapper = styled.div<{ shouldHide: boolean }>`
   display: ${(props) => (props.shouldHide ? 'none' : 'flex')};
-  height: 100%;
-
-  width: 50%;
-  height: 100vh;
-  height: 100dvh;
+  flex: 1 1 50%;
+  min-width: 0;
   background-color: ${colors.navy900};
-  ${media.phone} {
-    width: 100%;
+  ${media.compactNav} {
+    flex: none;
     height: 160px;
   }
 `;
@@ -41,6 +37,7 @@ const CenterLogo = styled.div`
   justify-content: center;
   align-items: center;
   height: 100%;
+  min-height: 160px;
   padding: 20px;
 `;
 export function HalfScreenHero({ shouldHide = false }) {

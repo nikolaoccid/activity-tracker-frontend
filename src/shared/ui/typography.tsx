@@ -6,7 +6,9 @@ import { colors, fontSize } from './theme.ts';
 export const PanelTitle = styled.span`
   font-family: Axiforma;
   font-weight: bold;
-  font-size: ${fontSize.xl};
+  font-size: clamp(${fontSize.md}, 5vw, ${fontSize.xl});
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 `;
 
 /** Secondary line under a panel title. */
