@@ -370,6 +370,8 @@ async function checkLiveResize(browser) {
   await page.goto(`${base}/2025/users/59/edit`);
   await page.getByText('Guardian').first().waitFor({ timeout: 8000 });
   const field = page.getByRole('dialog').locator('input[type=text], input:not([type])').first();
+  // the form is filled once the user has loaded; typing earlier would be overwritten by that load, not by the resize
+  await page.waitForFunction(() => (document.querySelector('[role=dialog] input')?.value ?? '').length > 0);
   await field.fill('Typed before folding');
   for (const [w, h] of sizes) {
     const where = `live-resize/${w}x${h}`;
