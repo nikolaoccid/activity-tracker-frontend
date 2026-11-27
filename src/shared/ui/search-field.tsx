@@ -15,6 +15,7 @@ const Wrapper = styled.div`
   max-width: 310px;
   margin-right: 10px;
   @media (max-width: 900px) {
+    width: 100%;
     max-width: none;
     margin-right: 0;
   }
@@ -22,6 +23,9 @@ const Wrapper = styled.div`
 
 const Input = styled.input`
   width: 100%;
+  &[type='search'] {
+    box-sizing: border-box; /* the reset stylesheet makes search inputs content-box */
+  }
   padding-left: 36px;
   padding-right: 48px;
   border-radius: 15px;

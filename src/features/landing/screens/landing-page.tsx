@@ -31,7 +31,7 @@ const SubHeading = styled.h2`
   text-align: center;
 `;
 const CTALink = styled(Link)`
-  background-color: #2196f3;
+  background-color: #1565c0;
   font-weight: 800;
   text-transform: uppercase;
   border-radius: 5px;

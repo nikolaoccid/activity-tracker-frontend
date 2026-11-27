@@ -38,6 +38,7 @@ export const Button = styled.button<{ backgroundColor?: string }>`
   color: white;
   &:disabled {
     background-color: lightgray;
+    color: #4a4a4a;
   }
   ${touchTarget}
 `;
@@ -52,6 +53,7 @@ export const SecondaryButton = styled.button`
   color: white;
   &:disabled {
     background-color: lightgray;
+    color: #4a4a4a;
   }
   ${touchTarget}
 `;

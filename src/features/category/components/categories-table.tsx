@@ -22,7 +22,7 @@ export function CategoriesTable({ categories }: { categories: CategoryResponse[]
   }
   return (
     <TableContainer>
-      <Table>
+      <Table stackOnMobile>
         <tbody>
           {categories.map((category) => (
             <TableRow key={category.id}>

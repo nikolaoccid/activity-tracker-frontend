@@ -29,19 +29,26 @@ export const HeaderContainer = styled.div`
 
 export const ProfileItem = styled.div`
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
   margin: 5px 0;
 `;
 
 export const Label = styled.span`
   font-weight: bold;
-  margin-right: 10px;
   font-size: 14px;
 `;
 
+/** An empty value shows an en dash, so a label is never left dangling. */
 export const Value = styled.span`
   font-weight: normal;
   font-size: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  &:empty::before {
+    content: '\2013';
+  }
 `;
 
 export const HeaderWithShadow = styled.div`

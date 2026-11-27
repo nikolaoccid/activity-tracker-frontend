@@ -13,7 +13,7 @@ export function SchoolYearsTable({ schoolYears }: { schoolYears: SchoolYearRespo
 
   return (
     <TableContainer>
-      <Table>
+      <Table stackOnMobile>
         <tbody>
           {schoolYears.map((schoolYear) => (
             <TableRow key={schoolYear.id}>

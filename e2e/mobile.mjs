@@ -132,11 +132,107 @@ function audit() {
   return found;
 }
 
+/** Runs in the page: contrast of a control's text against what is really behind it, plus visibility. */
+function controlStates(selector) {
+  const parse = (c) => (c.match(/[\d.]+/g) ?? []).map(Number);
+  const lum = ([r, g, b]) => {
+    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const backdrop = (el) => {
+    for (let p = el; p; p = p.parentElement) {
+      const [r, g, b, a = 1] = parse(getComputedStyle(p).backgroundColor);
+      if (a > 0.5) return [r, g, b];
+    }
+    return [255, 255, 255];
+  };
+  return [...document.querySelectorAll(selector)]
+    .filter((el) => el.getClientRects().length > 0 && (el.innerText || '').trim())
+    .map((el) => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const fill = s.webkitTextFillColor && s.webkitTextFillColor !== 'currentcolor' ? s.webkitTextFillColor : s.color;
+      const [a, b] = [lum(parse(fill).slice(0, 3)), lum(backdrop(el))];
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      return {
+        name: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30),
+        ratio: Math.round(ratio * 10) / 10,
+        visible:
+          r.width > 8 && r.height > 8 && s.visibility === 'visible' && Number(s.opacity) > 0.9 && s.display !== 'none',
+        box: [Math.round(r.left), Math.round(r.right), Math.round(r.height)],
+      };
+    });
+}
+
+async function checkControls(page, where, selector) {
+  for (const state of await page.evaluate(controlStates, selector)) {
+    if (!state.visible) report(where, `control not visible: ${state.name} ${state.box}`);
+    else if (state.ratio < 4.5) report(where, `control text contrast ${state.ratio}: ${state.name}`);
+    if (state.box[0] < -1 || state.box[1] > page.viewportSize().width + 1)
+      report(where, `control outside viewport: ${state.name} ${state.box}`);
+  }
+}
+
+/** The dark bar and the page header must stay put at the top while the page scrolls. */
+async function checkStickyBars(page, where) {
+  const nav = page.locator('nav[aria-label]').first();
+  if (!(await nav.count())) return;
+  const { width } = page.viewportSize();
+  if (width > 600) return; // the sidebar layout starts above 600px
+  const boxes = async () => ({
+    nav: await nav.boundingBox(),
+    header: await page.locator('main > header, header').first().boundingBox(),
+    logo: await nav.getByRole('link').first().boundingBox(),
+    menu: await nav.getByRole('button', { name: 'Menu' }).boundingBox(),
+  });
+  for (const y of [0, 700, 100000]) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await page.waitForTimeout(120);
+    const b = await boxes();
+    if (!b.nav || Math.abs(b.nav.y) > 1)
+      report(where, `navigation bar not stuck at the top after scrolling to ${y}: y=${b.nav?.y}`);
+    if (!b.header || Math.abs(b.header.y - (b.nav?.height ?? 0)) > 1.5)
+      report(where, `page header not stuck under the bar after scrolling to ${y}: y=${b.header?.y}`);
+    if (b.nav && b.header && b.nav.height + b.header.height > 124)
+      report(where, `sticky stack too tall: ${Math.round(b.nav.height + b.header.height)}px`);
+    if (y === 0 && b.logo && Math.abs(b.logo.x + b.logo.width / 2 - width / 2) > 2)
+      report(where, `logo not centered: ${Math.round(b.logo.x + b.logo.width / 2)} vs ${width / 2}`);
+    if (y === 0 && b.menu && (b.menu.x > 16 || b.menu.width < 43.5 || b.menu.height < 43.5))
+      report(where, `menu button not at the left edge or too small: ${JSON.stringify(b.menu)}`);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const menu = nav.getByRole('button', { name: 'Menu' });
+  await menu.click();
+  if ((await menu.getAttribute('aria-expanded')) !== 'true') report(where, 'menu button does not report expanded');
+  const panel = await page.locator('#main-menu').boundingBox();
+  const bar = await nav.boundingBox();
+  if (!panel || Math.abs(panel.y - (bar.y + bar.height)) > 2)
+    report(where, `menu panel not under the bar: ${panel?.y}`);
+  await page.keyboard.press('Escape');
+  if ((await menu.getAttribute('aria-expanded')) !== 'false') report(where, 'Escape does not close the menu');
+  await menu.click();
+  // a tap outside the bar (dispatched on the body so it cannot hit a link underneath)
+  await page.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+  if ((await menu.getAttribute('aria-expanded')) !== 'false') report(where, 'tap outside does not close the menu');
+}
+
 async function check(page, name, dir) {
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
   for (const issue of await page.evaluate(audit)) report(`${dir.split('/').pop()}/${name}`, issue);
+  await checkControls(
+    page,
+    `${dir.split('/').pop()}/${name}`,
+    '[role=dialog] button, [role=dialog] a, main button, main a, nav a, nav button',
+  );
+  if (
+    !(await page.locator('[data-sheet-body]').count()) &&
+    !name.startsWith('dashboard-') &&
+    !['landing', 'login', 'choose-school-year', 'create-school-year', 'statistics-legacy'].includes(name)
+  ) {
+    await checkStickyBars(page, `${dir.split('/').pop()}/${name}`);
+  }
   const sheetBody = page.locator('[data-sheet-body]');
   if (await sheetBody.count()) {
     await sheetBody.evaluate((el) => (el.scrollTop = el.scrollHeight));
@@ -182,6 +278,7 @@ try {
     await visit('user-edit', `${y}/users/59/edit`, ready('Guardian'));
     await visit('user-profile', `${y}/users/59`, ready('Activities'));
     await page.getByRole('button', { name: "Child's details" }).click();
+    await page.getByRole('button', { name: "Child's details" }).hover();
     await check(page, 'user-profile-child', dir);
     await page.getByRole('button', { name: "Guardian's details" }).click();
     await check(page, 'user-profile-guardian', dir);

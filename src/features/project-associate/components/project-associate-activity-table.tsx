@@ -24,7 +24,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
 
   return (
     <TableContainer padded>
-      <Table>
+      <Table stackOnMobile>
         <tbody>
           {activities.map((activity) => (
             <TableRow clickable key={activity.id}>
@@ -41,7 +41,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
                 />
               </Icon>
               <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
-              <TableData onClick={() => onRowClick(activity)}>
+              <TableData label={t('Price')} onClick={() => onRowClick(activity)}>
                 {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
               </TableData>
               <Icon>

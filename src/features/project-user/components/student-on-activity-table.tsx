@@ -13,7 +13,7 @@ export function StudentOnActivityTable({
   const { t } = useTranslation();
   return (
     <TableContainer padded>
-      <Table fullWidth>
+      <Table fullWidth stackOnMobile>
         <tbody>
           {activities && activities.length !== 0 ? (
             activities.map((item) => (
@@ -22,8 +22,8 @@ export function StudentOnActivityTable({
                   <GoDotFill size={18} color={'#00193f'} />
                 </Icon>
                 <TableData>{item.projectAssociate.clubName}</TableData>
-                <TableData>{item.activityName}</TableData>
-                <TableData>{item.activityPrice ? item.activityPrice + '€' : t('Free')}</TableData>
+                <TableData label={t('Activity')}>{item.activityName}</TableData>
+                <TableData label={t('Price')}>{item.activityPrice ? item.activityPrice + '€' : t('Free')}</TableData>
               </TableRow>
             ))
           ) : (

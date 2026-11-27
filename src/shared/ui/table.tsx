@@ -16,7 +16,12 @@ export const TableContainer = styled.div<{ padded?: boolean }>`
   }
 `;
 
-export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean }>`
+/**
+ * `stackOnMobile`: under 900px each row becomes a card of labelled values (give data cells a `label`).
+ * `scrollOnMobile`: opt-out with a reason, for a table that must stay a grid; keep it scrollable and focusable.
+ * One of the two is required, see `table-guard.test.ts`.
+ */
+export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean; scrollOnMobile?: string }>`
   font-family: Axiforma;
   font-size: 14px;
   color: #696969;

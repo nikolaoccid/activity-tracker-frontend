@@ -9,6 +9,10 @@ const BadgeContainer = styled.div`
   flex-direction: row;
   font-family: Axiforma;
   gap: 10px;
+  @media (max-width: 600px) {
+    gap: 6px;
+    align-items: center;
+  }
 `;
 const UserDetails = styled.div`
   display: flex;
@@ -19,15 +23,28 @@ const UserText = styled.span`
   font-weight: 500;
   font-size: 14px;
   color: #252424;
+  @media (max-width: 600px) {
+    font-size: 12px;
+    line-height: 16px;
+  }
 `;
 const UserSubtext = styled.span`
   font-style: normal;
   font-size: 12px;
   color: #606060;
+  @media (max-width: 600px) {
+    font-size: 12px;
+    line-height: 14px;
+  }
 `;
 const ProfileImage = styled.div`
+  flex: none;
   width: 42px;
   height: 42px;
+  @media (max-width: 600px) {
+    width: 34px;
+    height: 34px;
+  }
   background-color: #f1c40f;
   border-radius: 50%;
   display: flex;

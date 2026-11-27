@@ -5,6 +5,9 @@ import '../../../shared/ui/base.css';
 
 import styled from '@emotion/styled';
 
+/** Height of the dark top bar on phones; the page header sticks right below it. */
+export const MOBILE_BAR_HEIGHT = 52;
+
 /** Page frame: navigation on the left, content on the right (stacked on small screens). */
 export const DashboardContainer = styled.div`
   display: flex;
@@ -15,7 +18,6 @@ export const DashboardContainer = styled.div`
 
   @media (max-width: 600px) {
     flex-direction: column;
-    gap: 5px;
   }
 `;
 
@@ -26,6 +28,5 @@ export const ContentContainer = styled.main`
   height: 100%;
 
   @media (max-width: 600px) {
-    padding-bottom: 64px; /* keeps the last rows clear of the fixed language switch */
   }
 `;

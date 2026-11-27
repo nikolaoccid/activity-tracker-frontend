@@ -15,6 +15,7 @@ const PaginationContainer = styled.div`
 const PageButton = styled.button<{ active: boolean }>`
   border: 1px solid #e0e9ff;
   padding: 5px 10px;
+  color: #041643;
   ${touchMinWidth}
   ${touchTarget}
   border-radius: 5px;

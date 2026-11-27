@@ -130,7 +130,7 @@ export function ActivityView() {
         {activityRequests.filter((request) => request.studentOnActivityId === parseInt(activityId ?? '0')).length >
           0 && (
           <TableContainer padded>
-            <Table>
+            <Table stackOnMobile>
               <thead>
                 <TableRow>
                   <td />
@@ -152,16 +152,16 @@ export function ActivityView() {
                       <TableData centered onClick={() => editRequest(request.id)}>
                         {request.userRequestTitle}
                       </TableData>
-                      <TableData centered onClick={() => editRequest(request.id)}>
+                      <TableData centered label={t('Store Info')} onClick={() => editRequest(request.id)}>
                         {request.userRequestStoreInfo}
                       </TableData>
-                      <TableData centered onClick={() => editRequest(request.id)}>
+                      <TableData centered label={t('Description')} onClick={() => editRequest(request.id)}>
                         {request.userRequestDescription}
                       </TableData>
-                      <TableData centered onClick={() => editRequest(request.id)}>
+                      <TableData centered label={t('Quantity')} onClick={() => editRequest(request.id)}>
                         {request.userRequestQuantity}
                       </TableData>
-                      <TableData centered onClick={() => editRequest(request.id)}>
+                      <TableData centered label={t('Cost Per Unit')} onClick={() => editRequest(request.id)}>
                         {request.userRequestCostPerUnit}
                       </TableData>
                       <Icon>

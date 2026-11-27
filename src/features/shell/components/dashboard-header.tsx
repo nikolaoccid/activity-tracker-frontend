@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { UserBadge } from '../../auth';
 import { useSelectedSchoolYear } from '../../school-year';
+import { MOBILE_BAR_HEIGHT } from './layout.tsx';
 
 const Container = styled.header`
   display: flex;
@@ -16,7 +17,14 @@ const Container = styled.header`
   border-top-right-radius: 15px;
   font-family: Axiforma;
   @media (max-width: 600px) {
-    padding: 10px 16px;
+    /* sticks below the navigation bar; opaque so rows scroll under it */
+    position: sticky;
+    top: calc(${MOBILE_BAR_HEIGHT}px + env(safe-area-inset-top));
+    z-index: 40;
+    background: #fff;
+    min-height: 0;
+    padding: 6px 12px;
+    border-radius: 0;
   }
 `;
 const HeaderText = styled.h1`
@@ -24,13 +32,18 @@ const HeaderText = styled.h1`
   font-weight: bold;
   font-size: 24px;
   @media (max-width: 600px) {
-    font-size: 20px;
+    font-size: 18px;
+    line-height: 22px;
   }
 `;
 const HeaderSubtext = styled.span`
   font-style: normal;
   font-size: 12px;
   color: #606060;
+  @media (max-width: 600px) {
+    font-size: 12px;
+    line-height: 14px;
+  }
 `;
 const Column = styled.div`
   display: flex;

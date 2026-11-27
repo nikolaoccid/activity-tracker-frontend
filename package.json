@@ -23,7 +23,6 @@
     "@tanstack/react-query": "^4.32.6",
     "axios": "^1.4.0",
     "formik": "^2.4.3",
-    "hamburger-react": "^2.5.0",
     "i18next": "^23.10.1",
     "normalize.css": "^3.0.3",
     "react": "^18.2.0",
