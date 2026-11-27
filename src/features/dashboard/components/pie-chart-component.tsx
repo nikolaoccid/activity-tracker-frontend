@@ -1,7 +1,8 @@
+import styled from '@emotion/styled';
 import React, { CSSProperties } from 'react';
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
-import { colors } from '../../../shared/ui/theme.ts';
+import { colors, media } from '../../../shared/ui/theme.ts';
 
 interface Data {
   name: string;
@@ -11,6 +12,15 @@ interface Data {
 interface Props {
   data: Data[];
 }
+
+/** Keeps a readable chart width, except on phones where the box may be as narrow as the screen. */
+const ChartBox = styled.div`
+  flex: 1;
+  min-width: 280px;
+  ${media.phone} {
+    min-width: 0;
+  }
+`;
 
 const visuallyHidden: CSSProperties = {
   position: 'absolute',
@@ -54,7 +64,7 @@ export const PieChartComponent: React.FC<Props> = ({ data }) => {
         ))}
       </ul>
       {/* inert also removes the chart's focusable surface from the tab order */}
-      <div aria-hidden {...{ inert: '' }} style={{ flex: 1, minWidth: 280 }}>
+      <ChartBox aria-hidden {...{ inert: '' }}>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie dataKey="value" data={data} cx="50%" cy="50%" outerRadius={65} label>
@@ -66,7 +76,7 @@ export const PieChartComponent: React.FC<Props> = ({ data }) => {
             <Legend />
           </PieChart>
         </ResponsiveContainer>
-      </div>
+      </ChartBox>
     </>
   );
 };

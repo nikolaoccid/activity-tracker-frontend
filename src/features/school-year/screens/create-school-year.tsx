@@ -7,7 +7,7 @@ import { Button, CenterContent, FlexRowContainer, Select } from '../../../shared
 import { HalfScreenHero } from '../../../shared/ui/half-screen-hero.tsx';
 import { HeaderTextWithSubtext } from '../../../shared/ui/header-text-with-subtext.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { colors } from '../../../shared/ui/theme.ts';
+import { colors, media, space } from '../../../shared/ui/theme.ts';
 import { useCreateSchoolYear } from '../hooks/use-create-school-year.ts';
 import { useSchoolYears } from '../hooks/use-school-years.ts';
 import { generateSchoolYears } from '../model/generate-school-years.ts';
@@ -21,6 +21,11 @@ const Content = styled(CenterContent)<{ hideHero: boolean }>`
   align-items: ${(props) => (props.hideHero ? 'start' : 'center')};
   width: ${(props) => (props.hideHero ? '100%' : '50%')};
   padding: ${(props) => (props.hideHero ? '1em' : '4em')};
+  ${media.phone} {
+    box-sizing: border-box;
+    width: 100%;
+    padding: ${space.lg};
+  }
 `;
 export const CreateSchoolYear = ({ hideHero = false }) => {
   const { t } = useTranslation();

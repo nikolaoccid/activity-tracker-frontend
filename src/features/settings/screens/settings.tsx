@@ -16,7 +16,7 @@ const SingleSetting = styled.div`
   flex-direction: column;
   gap: 2vh;
   padding: 1.5vw 0 1.5vw 1.7vw;
-  width: 17vw;
+  width: max(17vw, min(240px, 100%));
 `;
 const SettingsSelect = styled(Select)`
   padding: 1vw 1vw;
