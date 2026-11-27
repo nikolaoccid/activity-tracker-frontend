@@ -1,9 +1,12 @@
 import './App.css';
 
+import { Suspense } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { ClimbingBoxLoader } from 'react-spinners';
 
 import { RouteGuard } from '../features/auth';
 import { ErrorBoundary } from '../shared/ui/error-boundary.tsx';
+import { Spinner } from '../shared/ui/spinner.tsx';
 import { Providers } from './providers.tsx';
 import { appRoutes, publicPaths } from './routes.tsx';
 
@@ -12,11 +15,13 @@ function AppRoutes() {
   return (
     <RouteGuard publicRoutes={publicPaths} redirectTo="/logout">
       <ErrorBoundary resetKey={pathname}>
-        <Routes>
-          {appRoutes.map(({ path, element }) => (
-            <Route key={path} path={path} element={element} />
-          ))}
-        </Routes>
+        <Suspense fallback={<Spinner SpinnerComponent={ClimbingBoxLoader} color="#2196f3" />}>
+          <Routes>
+            {appRoutes.map(({ path, element }) => (
+              <Route key={path} path={path} element={element} />
+            ))}
+          </Routes>
+        </Suspense>
       </ErrorBoundary>
     </RouteGuard>
   );

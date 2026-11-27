@@ -1,13 +1,19 @@
 import { ReactElement } from 'react';
 
-import { LoginPage, Logout } from '../features/auth';
-import { CategoriesContainer } from '../features/category';
-import { Dashboard, Statistics } from '../features/dashboard';
-import { LandingPage } from '../features/landing';
-import { ProjectAssociateListViewWrapper } from '../features/project-associate';
-import { UserListContainer } from '../features/project-user';
-import { ChooseSchoolYear, CreateSchoolYear } from '../features/school-year';
-import { SchoolYearsContainer, Settings } from '../features/settings';
+import {
+  CategoriesContainer,
+  ChooseSchoolYear,
+  CreateSchoolYear,
+  Dashboard,
+  LandingPage,
+  LoginPage,
+  Logout,
+  ProjectAssociateListViewWrapper,
+  SchoolYearsContainer,
+  Settings,
+  Statistics,
+  UserListContainer,
+} from './screens.ts';
 
 export interface AppRoute {
   path: string;

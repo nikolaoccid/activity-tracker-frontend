@@ -1,6 +1,5 @@
 import styled from '@emotion/styled';
-import { ChangeEvent, useState } from 'react';
-import { useAsync } from 'react-async-hook';
+import { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Select } from '../../../shared/ui/common-styles.ts';
@@ -28,14 +27,7 @@ const SettingsSelect = styled(Select)`
 
 export function Settings() {
   const { t, i18n } = useTranslation();
-  const [settings, setSettings] = useState({ language: i18n.language });
-  const onLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    setSettings({ ...settings, language: event.target.value });
-  };
-
-  useAsync(async () => {
-    await i18n.changeLanguage(settings.language);
-  }, [settings.language]);
+  const onLanguageChange = (event: ChangeEvent<HTMLSelectElement>) => i18n.changeLanguage(event.target.value);
 
   return (
     <DashboardContainer>
@@ -43,8 +35,10 @@ export function Settings() {
       <ContentContainer>
         <DashboardHeader text={t('Settings')} showSubtext={false} />
         <SingleSetting>
-          <HeaderText>{t('Choose language')}</HeaderText>
-          <SettingsSelect onChange={onLanguageChange} value={i18n.language}>
+          <HeaderText as="label" htmlFor="language">
+            {t('Choose language')}
+          </HeaderText>
+          <SettingsSelect id="language" onChange={onLanguageChange} value={i18n.language}>
             <option value="en">{t('English')}</option>
             <option value="hr"> {t('Croatian')}</option>
           </SettingsSelect>
