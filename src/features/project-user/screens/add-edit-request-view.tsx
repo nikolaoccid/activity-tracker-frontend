@@ -1,28 +1,20 @@
 import styled from '@emotion/styled';
 import { FormikProvider, useFormik } from 'formik';
-import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
-import * as Yup from 'yup';
 
 import type {
   CreateUserRequestDtoUserRequestCategoryEnum,
   CreateUserRequestDtoUserRequestStatusEnum,
 } from '../../../shared/api';
 import { Button, CenterContent } from '../../../shared/ui/common-styles.ts';
+import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
-const validationSchema = Yup.object({
-  userRequestTitle: Yup.string().required(() => i18n.t('Required')),
-  userRequestQuantity: Yup.number().required(() => i18n.t('Required')),
-  userRequestCostPerUnit: Yup.number().required(() => i18n.t('Required')),
-  userRequestStoreInfo: Yup.string().required(() => i18n.t('Required')),
-  userRequestStatus: Yup.string().required(() => i18n.t('Required')),
-  userRequestCategory: Yup.string().required(() => i18n.t('Required')),
-});
+import { requestSchema } from '../model/request-schema.ts';
 export const Form = styled.form`
   display: flex;
   flex-direction: column;
@@ -50,8 +42,8 @@ export function AddEditRequestView() {
       userRequestCostPerUnit: (requestId && userRequest?.userRequestCostPerUnit) ?? 0,
       userRequestStoreInfo: (requestId && userRequest?.userRequestStoreInfo) ?? '',
     },
-    validationSchema: validationSchema,
-    onSubmit: (values) => {
+    validationSchema: requestSchema,
+    onSubmit: (values, helpers) => {
       if (!studentOnSchoolYear) return;
       const changes = {
         studentOnActivityId: Number(activityId ?? 0),
@@ -64,13 +56,14 @@ export function AddEditRequestView() {
         userRequestCostPerUnit: values.userRequestCostPerUnit as number,
         userRequestStoreInfo: values.userRequestStoreInfo,
       };
+      const handlers = {
+        onSuccess: backToActivity,
+        onError: (error: unknown) => applyServerErrors(helpers, Object.keys(values), error),
+      };
       if (requestId) {
-        updateRequest(
-          { id: Number(requestId), changes: { ...changes, id: Number(requestId) } },
-          { onSuccess: backToActivity },
-        );
+        updateRequest({ id: Number(requestId), changes: { ...changes, id: Number(requestId) } }, handlers);
       } else {
-        createRequest(changes, { onSuccess: backToActivity });
+        createRequest(changes, handlers);
       }
     },
     enableReinitialize: true,

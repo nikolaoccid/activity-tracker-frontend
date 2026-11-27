@@ -1,27 +1,16 @@
 import { FormikProvider, useFormik } from 'formik';
-import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
-import * as Yup from 'yup';
 
 import { Button, CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategoryOptions } from '../../category';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
 import { useSaveProjectAssociate } from '../hooks/use-save-project-associate.ts';
-
-const validationSchema = Yup.object().shape({
-  clubName: Yup.string().required(() => i18n.t('Club name is required')),
-  email: Yup.string()
-    .email(() => i18n.t('Invalid email'))
-    .required(() => i18n.t('Email is required')),
-  mobilePhone: Yup.string().required(() => i18n.t('Mobile phone number is required')),
-  contactPerson: Yup.string().required(() => i18n.t('Contact person is required')),
-  address: Yup.string().required(() => i18n.t('Address is required')),
-  city: Yup.string().required(() => i18n.t('City is required')),
-});
+import { associateSchema } from '../model/associate-schema.ts';
 
 //This component creates and updates project associate
 export const ManageProjectAssociate = () => {
@@ -43,8 +32,15 @@ export const ManageProjectAssociate = () => {
       projectAssociateStatus: projectAssociate?.projectAssociateStatus ?? 'active',
       categoryId: projectAssociate?.categoryId ?? 0,
     },
-    validationSchema: validationSchema,
-    onSubmit: (associate) => saveAssociate({ id: projectAssociate?.id, associate }, { onSuccess: () => navigate(-1) }),
+    validationSchema: associateSchema,
+    onSubmit: (associate, helpers) =>
+      saveAssociate(
+        { id: projectAssociate?.id, associate },
+        {
+          onSuccess: () => navigate(-1),
+          onError: (error) => applyServerErrors(helpers, Object.keys(associate), error),
+        },
+      ),
     enableReinitialize: true,
   });
 

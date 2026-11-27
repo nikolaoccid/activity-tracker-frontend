@@ -1,16 +1,16 @@
 import styled from '@emotion/styled';
 import { FormikProvider, useFormik } from 'formik';
-import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircleLoader } from 'react-spinners';
-import * as Yup from 'yup';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useCategory } from '../hooks/use-categories.ts';
 import { useSaveCategory } from '../hooks/use-category-mutations.ts';
+import { categorySchema } from '../model/category-schema.ts';
 
 const Form = styled.form`
   display: flex;
@@ -18,10 +18,6 @@ const Form = styled.form`
   gap: 45px;
   width: 100%;
 `;
-
-const validationSchema = Yup.object().shape({
-  categoryName: Yup.string().required(() => i18n.t('Category name is required')),
-});
 
 /** Creates a category, or edits the one in the URL. */
 function ManageCategory() {
@@ -33,8 +29,15 @@ function ManageCategory() {
 
   const formik = useFormik({
     initialValues: { categoryName: category?.categoryName ?? '' },
-    validationSchema: validationSchema,
-    onSubmit: (values) => saveCategory({ id: category?.id, category: values }, { onSuccess: () => navigate(-1) }),
+    validationSchema: categorySchema,
+    onSubmit: (values, helpers) =>
+      saveCategory(
+        { id: category?.id, category: values },
+        {
+          onSuccess: () => navigate(-1),
+          onError: (error) => applyServerErrors(helpers, Object.keys(values), error),
+        },
+      ),
     enableReinitialize: true,
   });
 

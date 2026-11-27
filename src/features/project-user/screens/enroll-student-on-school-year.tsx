@@ -1,22 +1,17 @@
 import { FormikProvider, useFormik } from 'formik';
-import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
-import * as Yup from 'yup';
 
 import { CenterContent, Form, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
+import { enrollmentSchema } from '../model/enrollment-schema.ts';
 
-const validationSchema = Yup.object({
-  sourceSystem: Yup.string().required(() => i18n.t('Source system must be selected')),
-  protectionType: Yup.string().required(() => i18n.t('Enrollment basis must be selected')),
-  dateOfEnrollment: Yup.date().required(() => i18n.t('Enrollment date is required')),
-});
 export const EnrollStudentOnSchoolYear = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -29,9 +24,15 @@ export const EnrollStudentOnSchoolYear = () => {
       dateOfEnrollment: frontendFormattedDate(studentOnSchoolYear?.dateOfEnrollment),
     },
     enableReinitialize: true,
-    validationSchema: validationSchema,
-    onSubmit: (form) =>
-      enrollUser({ existing: studentOnSchoolYear, form: form as EnrollmentForm }, { onSuccess: () => navigate(-1) }),
+    validationSchema: enrollmentSchema,
+    onSubmit: (form, helpers) =>
+      enrollUser(
+        { existing: studentOnSchoolYear, form: form as EnrollmentForm },
+        {
+          onSuccess: () => navigate(-1),
+          onError: (error) => applyServerErrors(helpers, Object.keys(form), error),
+        },
+      ),
   });
 
   if (isLoading || isEnrolling) {

@@ -15,7 +15,24 @@ module.exports = {
     ],
     'boundaries/ignore': ['**/*.test.ts', '**/*.test.tsx', 'src/architecture.test.ts'],
   },
+  overrides: [
+    {
+      // One way to build a form control: the shared fields (label, error wiring, touch sizing). No raw controls in features.
+      files: ['src/features/**/*.tsx'],
+      excludedFiles: ['**/*.test.tsx'],
+      rules: {
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector: "JSXOpeningElement[name.name=/^(input|select|textarea)$/]",
+            message: 'Use TextField / SelectField / ReadOnlyField from shared/ui/form-fields.',
+          },
+        ],
+      },
+    },
+  ],
   rules: {
+    'no-restricted-imports': ['error', { patterns: ['pivotal-ui*', '**/codegen/*'] }],
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     '@typescript-eslint/no-explicit-any': 'error',
     '@typescript-eslint/ban-ts-comment': 'error',
