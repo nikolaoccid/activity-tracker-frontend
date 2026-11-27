@@ -21,3 +21,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run size
+      - run: npm run dupes
+      - run: npm run dead

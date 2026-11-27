@@ -1,0 +1,10 @@
+{
+  "path": ["src"],
+  "minLines": 5,
+  "minTokens": 50,
+  "threshold": 1,
+  "ignore": ["**/codegen/**", "**/locale/**", "**/*.test.*"],
+  "reporters": ["console"],
+  "gitignore": true,
+  "silent": true
+}
