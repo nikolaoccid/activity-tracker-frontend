@@ -84,7 +84,7 @@ export const Section = styled.div<{ current?: boolean }>`
   justify-content: flex-start;
   width: 100%;
   padding: 20px;
-  height: 30vh;
+  min-height: 30vh;
 `;
 
 /** One "Label  value" line of a profile; an empty value shows a dash. */

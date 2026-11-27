@@ -24,7 +24,7 @@ export function FlyoutComponent({ flyoutWidth, flyoutTitle, onHide, RenderCompon
   return (
     <Sheet
       titleId="flyout-title"
-      width={flyoutWidth && `max(${flyoutWidth}, 420px)`}
+      width={flyoutWidth && `max(${flyoutWidth}, 560px)`}
       onClose={onHide}
       header={
         <Column>
