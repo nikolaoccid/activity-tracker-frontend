@@ -3,6 +3,7 @@ import { BounceLoader } from 'react-spinners';
 
 import { BackButton } from '../../../shared/ui/back-button.tsx';
 import { CenterContent, PageContainer, ProfileSubmenu } from '../../../shared/ui/common-styles.ts';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { Column, DashboardNavLink } from './nav-link.tsx';
 
@@ -13,7 +14,7 @@ export function Submenu() {
     return (
       <PageContainer>
         <CenterContent>
-          <BounceLoader color="#2196f3" />
+          <BounceLoader color={colors.blue500} />
         </CenterContent>
       </PageContainer>
     );

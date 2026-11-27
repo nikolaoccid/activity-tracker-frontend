@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StudentOnSchoolYearResponse } from '../../../shared/api';
 import { Button } from '../../../shared/ui/common-styles.ts';
 import { DetailRow, Section } from '../../../shared/ui/profile.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
 import { enrollmentBasisLabel } from '../model/enrollment-labels.ts';
 
@@ -34,11 +35,11 @@ export function UserEnrollmentPanel({ visible, enrollment, onEnroll, onUnenroll 
       </DetailRow>
       <ButtonContainer>
         {enrollment === null || enrollment?.status === 'inactive' ? (
-          <Button backgroundColor="#2e7d32" onClick={onEnroll}>
+          <Button backgroundColor={colors.success} onClick={onEnroll}>
             {t('Enroll on the academic year')}
           </Button>
         ) : (
-          <Button backgroundColor="#c62828" onClick={onUnenroll}>
+          <Button backgroundColor={colors.danger} onClick={onUnenroll}>
             {t('Withdraw enrollment on the academic year')}
           </Button>
         )}

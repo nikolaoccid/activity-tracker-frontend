@@ -2,6 +2,7 @@ import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 
 import { buttonReset } from './button-reset.ts';
+import { colors, media, space } from './theme.ts';
 
 const slideIn = keyframes`
   from { transform: translateX(40px); opacity: 0; }
@@ -26,11 +27,11 @@ export const Panel = styled.div<{ width?: string }>`
   max-width: 100vw;
   height: 100vh;
   height: 100dvh;
-  background: #fff;
+  background: ${colors.white};
   box-shadow: -2px 0 12px rgba(0, 0, 0, 0.25);
   animation: ${slideIn} 120ms ease-out;
   outline: none;
-  @media (max-width: 600px) {
+  ${media.phone} {
     width: 100vw;
   }
 `;
@@ -38,9 +39,9 @@ export const Panel = styled.div<{ width?: string }>`
 export const Header = styled.div`
   position: relative;
   flex: none;
-  padding: 16px 56px;
-  padding-top: max(16px, env(safe-area-inset-top));
-  border-bottom: 3px solid #eaedef;
+  padding: ${space.lg} 56px;
+  padding-top: max(${space.lg}, env(safe-area-inset-top));
+  border-bottom: 3px solid ${colors.border};
   text-align: center;
 `;
 
@@ -54,11 +55,11 @@ export const CloseButton = styled.button`
   width: 44px;
   height: 44px;
   ${buttonReset}
-  color: #252424;
-  -webkit-text-fill-color: #252424;
+  color: ${colors.textStrong};
+  -webkit-text-fill-color: ${colors.textStrong};
   &:hover {
-    background: #f1f1f1;
-    color: #252424;
+    background: ${colors.surfaceActive};
+    color: ${colors.textStrong};
   }
 `;
 
@@ -71,8 +72,8 @@ export const Body = styled.div`
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  padding: 16px;
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  padding: ${space.lg};
+  padding-bottom: max(${space.lg}, env(safe-area-inset-bottom));
   & * {
     box-sizing: border-box;
   }

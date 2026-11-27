@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Select } from '../../../shared/ui/common-styles.ts';
 import { HeaderText } from '../../../shared/ui/header-text-with-subtext.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { DashboardHeader } from '../../shell';
 import { ContentContainer, DashboardContainer } from '../../shell';
@@ -19,11 +20,11 @@ const SingleSetting = styled.div`
 `;
 const SettingsSelect = styled(Select)`
   padding: 1vw 1vw;
-  background-color: #d6d7da;
-  //background-color: #d6d7da;
+  background-color: ${colors.borderStrong};
+  //background-color: ${colors.borderStrong};
   border-radius: 1vw;
   border-width: 0;
-  color: #424242;
+  color: ${colors.textDarker};
   ${touchInput}
 `;
 

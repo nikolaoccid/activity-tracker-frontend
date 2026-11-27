@@ -2,6 +2,7 @@ import { GoDotFill } from 'react-icons/go';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { CategoryColumn } from '../model/category-columns.ts';
 import { CategoryColumnCells, CategoryColumnHeaders } from './category-column-cells.tsx';
 
@@ -29,7 +30,7 @@ export function CategoryStatsTable({ data, columns, limit }: CategoryStatsTableP
           {rows.map((category) => (
             <TableRow key={category.categoryName}>
               <Icon>
-                <GoDotFill size={18} color={'#00193f'} />
+                <GoDotFill size={18} color={colors.navy800} />
               </Icon>
               <TableData>{category.categoryName}</TableData>
               <CategoryColumnCells category={category} columns={columns} centered />

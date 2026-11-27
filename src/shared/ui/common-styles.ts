@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 
+import { colors, fontSize, media, radius } from './theme.ts';
 import { touchInput, touchTarget } from './touch.ts';
 
 export const PageContainer = styled.div`
@@ -14,7 +15,7 @@ export const PageContainer = styled.div`
 export const FlexRowContainer = styled.div`
   display: flex;
   flex-direction: row;
-  @media (max-width: 670px) {
+  ${media.phone} {
     flex-direction: column;
   }
 `;
@@ -28,16 +29,16 @@ export const Select = styled.select`
 `;
 
 export const Button = styled.button<{ backgroundColor?: string }>`
-  background-color: ${(props) => props.backgroundColor ?? '#1352f1'};
+  background-color: ${(props) => props.backgroundColor ?? colors.blue600};
   font-weight: normal;
   font-family: Axiforma, sans-serif;
-  font-size: 12px;
-  border-radius: 5px;
+  font-size: ${fontSize.xs};
+  border-radius: ${radius.md};
   padding: 5px 15px;
-  color: white;
+  color: ${colors.white};
   &:disabled {
-    background-color: lightgray;
-    color: #4a4a4a;
+    background-color: ${colors.gray200};
+    color: ${colors.textDisabled};
   }
   ${touchTarget}
 `;
@@ -65,7 +66,7 @@ export const Form = styled.form<{ wide?: boolean }>`
 `;
 
 export const FormError = styled.div`
-  color: #c0392b;
+  color: ${colors.error};
   font-weight: 500;
 `;
 

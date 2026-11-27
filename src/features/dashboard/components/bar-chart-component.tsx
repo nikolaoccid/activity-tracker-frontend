@@ -1,5 +1,6 @@
 import { Bar, Legend } from 'recharts';
 
+import { colors } from '../../../shared/ui/theme.ts';
 import { BarChartFrame } from './bar-chart-frame.tsx';
 
 interface ActivityCounts {
@@ -17,7 +18,7 @@ interface BarChartProps {
 export const BarChartComponent = ({ data, totalLabel, activeLabel }: BarChartProps) => (
   <BarChartFrame data={data}>
     <Legend />
-    <Bar dataKey="total" name={totalLabel} fill="#8884d8" />
-    <Bar dataKey="active" name={activeLabel} fill="#82ca9d" />
+    <Bar dataKey="total" name={totalLabel} fill={colors.chartPurple} />
+    <Bar dataKey="active" name={activeLabel} fill={colors.chartGreen} />
   </BarChartFrame>
 );

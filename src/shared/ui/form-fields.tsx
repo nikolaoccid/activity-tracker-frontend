@@ -4,17 +4,18 @@ import { HTMLInputTypeAttribute, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { FormError, FormField } from './common-styles.ts';
+import { fontSize } from './theme.ts';
 import { touchInput } from './touch.ts';
 
 export const Input = styled.input`
-  font-size: 14px;
+  font-size: ${fontSize.sm};
   font-weight: normal;
   font-family: Axiforma;
   ${touchInput}
 `;
 
 const Select = styled.select`
-  font-size: 14px;
+  font-size: ${fontSize.sm};
   font-weight: normal;
   font-family: Axiforma;
   ${touchInput}

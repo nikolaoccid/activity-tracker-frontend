@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { IoIosArrowDropdownCircle } from 'react-icons/io';
 
+import { colors } from '../../../shared/ui/theme.ts';
 import { useAuthenticatedUser } from '../../auth';
 import { LandingSection } from '../components/landing-section.tsx';
 import { landingSections } from '../model/landing-page-sections.ts';
@@ -42,7 +43,7 @@ export function LandingPage() {
               <CTALink to={user ? '/school-year' : '/login'}>{user ? t('Admin portal') : t('Try for free')}</CTALink>
             </CenterContent>
             <ArrowButton type="button" onClick={handleArrowClick} aria-label={t('Scroll down')}>
-              <IoIosArrowDropdownCircle color="white" size={50} aria-hidden />
+              <IoIosArrowDropdownCircle color={colors.white} size={50} aria-hidden />
             </ArrowButton>
           </Center>
         </Overlay>

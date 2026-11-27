@@ -2,27 +2,28 @@ import styled from '@emotion/styled';
 import { IconType } from 'react-icons';
 import { IoPersonAdd } from 'react-icons/io5';
 
+import { colors, fontSize, radius, space } from './theme.ts';
 import { touchTarget } from './touch.ts';
 
 const Button = styled.button<{ maxWidth: string }>`
   font-family: Axiforma;
   font-weight: 400;
-  font-size: 14px;
-  background-color: #1352f1;
-  color: #ffffff;
-  border-radius: 5px;
+  font-size: ${fontSize.sm};
+  background-color: ${colors.blue600};
+  color: ${colors.white};
+  border-radius: ${radius.md};
 
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: ${space.md};
   padding: 10px 15px;
   max-width: ${(props) => props.maxWidth};
 
   &:disabled {
-    background-color: #d3d3d3;
-    color: #ffffff;
+    background-color: ${colors.gray200};
+    color: ${colors.white};
   }
   ${touchTarget}
 `;

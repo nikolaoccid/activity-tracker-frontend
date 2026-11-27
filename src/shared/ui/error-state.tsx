@@ -3,12 +3,13 @@ import { useTranslation } from 'react-i18next';
 
 import { ApiErrorKind, isApiError } from '../api';
 import { Button } from './common-styles.ts';
+import { space } from './theme.ts';
 
 const Container = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: ${space.md};
   padding: 2rem 1rem;
   text-align: center;
   font-family: Axiforma, sans-serif;

@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { ClimbingBoxLoader } from 'react-spinners';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useAuthenticatedUser } from '../hooks/use-authenticated-user.ts';
 interface RouteGuardProps {
   children: ReactNode;
@@ -16,7 +17,7 @@ export function RouteGuard({ children, publicRoutes, redirectTo }: RouteGuardPro
     return (
       <PageContainer>
         <CenterContent>
-          <ClimbingBoxLoader color="#2196f3" />
+          <ClimbingBoxLoader color={colors.blue500} />
         </CenterContent>
       </PageContainer>
     );

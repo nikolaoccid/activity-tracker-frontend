@@ -8,6 +8,7 @@ import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { StatusSelect } from '../../../shared/ui/form-fields.tsx';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useCategoryOptions } from '../../category';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
 import { useSaveProjectAssociate } from '../hooks/use-save-project-associate.ts';
@@ -46,7 +47,7 @@ export function ManageProjectAssociate() {
   });
 
   if (isSaving) {
-    return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={CircleLoader} color={colors.blue500} />;
   }
   return (
     <FormScreen formik={formik}>

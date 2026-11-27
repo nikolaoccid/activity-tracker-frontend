@@ -5,6 +5,7 @@ import { CircleLoader } from 'react-spinners';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSchoolYear, useSchoolYearFromParams } from '../../school-year';
 import { UserFormFields } from '../components/user-form-fields.tsx';
 import { useSaveUser } from '../hooks/use-save-user.ts';
@@ -34,7 +35,7 @@ export function ManageProjectUserView() {
     enableReinitialize: true,
   });
 
-  if (isSaving) return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
+  if (isSaving) return <Spinner SpinnerComponent={CircleLoader} color={colors.blue500} />;
   return (
     <FormScreen formik={formik}>
       <UserFormFields />

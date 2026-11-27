@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
 import { SchoolYearPage } from '../../../shared/api';
+import { media, space } from '../../../shared/ui/theme.ts';
 import { ChooserWidget } from './chooser-widget.tsx';
 
 const Content = styled.div`
@@ -11,13 +12,13 @@ const Content = styled.div`
   gap: 15px;
   width: 60%;
   padding-left: 14px;
-  @media (max-width: 800px) {
+  ${media.tablet} {
     width: 70%;
   }
-  @media (max-width: 670px) {
+  ${media.phone} {
     box-sizing: border-box;
     width: 100%;
-    padding: 0 12px;
+    padding: 0 ${space.md};
   }
 `;
 const InnerContent = styled.div`
@@ -29,11 +30,11 @@ const InnerContent = styled.div`
   width: 100%;
   padding: 20px;
 
-  @media (max-width: 670px) {
+  ${media.phone} {
     gap: 10px;
   }
 
-  @media (max-width: 480px) {
+  ${media.phone} {
     flex-direction: column;
     align-items: center;
   }

@@ -3,14 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 import { ProjectAssociatesStatisticsResponse } from '../../../shared/api';
 import { HeaderData, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors, media } from '../../../shared/ui/theme.ts';
 import { legacyColumns } from '../model/category-columns.ts';
 import { CategoryColumnCells, CategoryColumnHeaders } from './category-column-cells.tsx';
 
 const ZebraRow = styled(TableRow)`
-  color: #252424;
-  @media (min-width: 901px) {
+  color: ${colors.textStrong};
+  ${media.aboveTablet} {
     &:nth-of-type(even) {
-      background-color: #f39e21;
+      background-color: ${colors.orange};
     }
   }
 `;

@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 import { CollapsibleSection } from '../../../shared/ui/collapsible-section.tsx';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { fontSize } from '../../../shared/ui/theme.ts';
 
 const Option = styled.option`
-  font-size: 14px;
+  font-size: ${fontSize.sm};
   font-weight: normal;
   font-family: Axiforma;
 `;

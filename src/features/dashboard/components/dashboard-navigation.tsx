@@ -1,13 +1,14 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
+import { fontSize, space } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { navEnum } from '../model/dashboard-sections.ts';
 
 const HeaderTitle = styled.span<{ active: boolean }>`
   font-family: Axiforma;
   font-weight: bold;
-  font-size: 14px;
+  font-size: ${fontSize.sm};
   text-decoration: ${(props) => (props.active ? 'underline' : 'none')};
 
   &:hover {
@@ -18,7 +19,7 @@ const Container = styled.div`
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 8px 24px;
+  gap: ${space.sm} ${space.xl};
 `;
 export function DashboardNavigation({ nav, setNav }: { nav: string; setNav: (nav: string) => void }) {
   const { t } = useTranslation();

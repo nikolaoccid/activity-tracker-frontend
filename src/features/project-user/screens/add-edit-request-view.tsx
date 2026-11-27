@@ -11,6 +11,7 @@ import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 import { requestSchema } from '../model/request-schema.ts';
@@ -63,7 +64,7 @@ export function AddEditRequestView() {
   });
 
   if (isCreating || isUpdating) {
-    return <Spinner SpinnerComponent={RiseLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={RiseLoader} color={colors.blue500} />;
   }
   return (
     <FormScreen formik={formik} bare>

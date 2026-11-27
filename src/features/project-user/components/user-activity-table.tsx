@@ -7,6 +7,7 @@ import { StudentOnActivityDetailResponse } from '../../../shared/api';
 import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
 import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { useRemoveActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
@@ -29,7 +30,7 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
   }
 
   if (isLoading) {
-    return <Spinner SpinnerComponent={ClockLoader} color="#2196f3" />;
+    return <Spinner SpinnerComponent={ClockLoader} color={colors.blue500} />;
   }
 
   return (

@@ -2,6 +2,8 @@ import styled from '@emotion/styled';
 import { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 
+import { colors, fontSize, media, radius, space } from './theme.ts';
+
 /** Scroll wrapper around a table; `padded` adds the top spacing used under a section header. */
 export const TableContainer = styled.div<{ padded?: boolean }>`
   box-sizing: border-box;
@@ -10,9 +12,9 @@ export const TableContainer = styled.div<{ padded?: boolean }>`
   height: 100%;
   padding: ${({ padded }) => (padded ? '10px 25px 0 25px' : '0 25px')};
   overflow-x: auto;
-  @media (max-width: 600px) {
-    padding-left: 16px;
-    padding-right: 16px;
+  ${media.phone} {
+    padding-left: ${space.lg};
+    padding-right: ${space.lg};
   }
 `;
 
@@ -23,25 +25,25 @@ export const TableContainer = styled.div<{ padded?: boolean }>`
  */
 export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean; scrollOnMobile?: string }>`
   font-family: Axiforma;
-  font-size: 14px;
-  color: #696969;
+  font-size: ${fontSize.sm};
+  color: ${colors.textMutedAlt};
   font-weight: normal;
   ${({ fullWidth }) => fullWidth && 'width: 100%;'}
   ${({ stackOnMobile }) =>
     stackOnMobile &&
     `
-    @media (max-width: 900px) {
+    ${media.tablet} {
       display: block;
       thead { display: none; }
       tbody { display: block; }
-      td[data-label]::before { content: attr(data-label) ': '; color: #6b6b6b; }
+      td[data-label]::before { content: attr(data-label) ': '; color: ${colors.textFaint}; }
       td[data-label]:empty { display: none; }
       tr {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         column-gap: 10px;
         padding: 10px 0;
-        border-bottom: 1px solid #ececec;
+        border-bottom: 1px solid ${colors.borderLight};
       }
       td { display: block; grid-column: 2 / span 3; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
       td[data-icon]:first-of-type { grid-column: 1; grid-row: 1; }
@@ -53,8 +55,8 @@ export const Table = styled.table<{ fullWidth?: boolean; stackOnMobile?: boolean
 
 export const TableRow = styled.tr<{ clickable?: boolean }>`
   &:hover {
-    background-color: #faf9f9;
-    border-radius: 10px;
+    background-color: ${colors.surfaceHover};
+    border-radius: ${radius.lg};
     cursor: ${({ clickable }) => (clickable ? 'pointer' : 'default')};
   }
 `;

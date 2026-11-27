@@ -3,12 +3,13 @@ import { ReactNode, useState } from 'react';
 import { IoIosArrowDown } from 'react-icons/io';
 
 import { buttonReset } from './button-reset.ts';
+import { colors } from './theme.ts';
 
 const Title = styled.button`
   ${buttonReset}
   min-height: 44px;
-  color: #253640;
-  -webkit-text-fill-color: #253640;
+  color: ${colors.textBody};
+  -webkit-text-fill-color: ${colors.textBody};
   text-align: left;
   display: flex;
   flex-direction: row;

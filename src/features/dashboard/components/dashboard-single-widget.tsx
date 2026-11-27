@@ -2,15 +2,17 @@ import styled from '@emotion/styled';
 import { FaChartLine, FaUsers } from 'react-icons/fa';
 import { MdOutlineSportsMartialArts, MdOutlineSportsSoccer, MdOutlineSsidChart } from 'react-icons/md';
 
+import { colors, fontSize, media, radius } from '../../../shared/ui/theme.ts';
+
 const Container = styled.div<{ backgroundColor: string }>`
   display: flex;
-  border-radius: 15px;
+  border-radius: ${radius.xl};
   align-items: flex-start;
   gap: 10px;
   flex-direction: column;
   background-color: ${(props) => props.backgroundColor};
   padding: 20px;
-  @media (max-width: 900px) {
+  ${media.tablet} {
     width: 100%;
     max-width: 300px;
     box-sizing: border-box;
@@ -19,22 +21,22 @@ const Container = styled.div<{ backgroundColor: string }>`
 const Title = styled.span`
   font-family: Axiforma;
   font-weight: 400;
-  font-size: 14px;
-  color: #3d3d3d;
+  font-size: ${fontSize.sm};
+  color: ${colors.textDark};
   white-space: nowrap;
 `;
 const Value = styled.span`
   font-family: Axiforma;
   font-weight: bold;
-  font-size: 24px;
-  color: #252424;
+  font-size: ${fontSize.xl};
+  color: ${colors.textStrong};
 `;
 const IconCircle = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: black;
-  border-radius: 50%;
+  background-color: ${colors.black};
+  border-radius: ${radius.round};
   width: 30px;
   height: 30px;
 `;
@@ -47,12 +49,12 @@ const Content = styled.div`
 const widgetType = {
   Users: {
     icon: FaUsers,
-    backgroundColor: '#E0E9FF',
+    backgroundColor: colors.blue100,
   },
-  Associate: { icon: MdOutlineSportsSoccer, backgroundColor: '#E4FFE0' },
-  Activity: { icon: MdOutlineSportsMartialArts, backgroundColor: '#FFE0E0' },
-  Value: { icon: FaChartLine, backgroundColor: '#fec949' },
-  Value2: { icon: MdOutlineSsidChart, backgroundColor: '#B4FFFF' },
+  Associate: { icon: MdOutlineSportsSoccer, backgroundColor: colors.widgetGreen },
+  Activity: { icon: MdOutlineSportsMartialArts, backgroundColor: colors.widgetPink },
+  Value: { icon: FaChartLine, backgroundColor: colors.widgetYellow },
+  Value2: { icon: MdOutlineSsidChart, backgroundColor: colors.widgetCyan },
 };
 export function DashboardSingleWidget({
   type,
@@ -69,7 +71,7 @@ export function DashboardSingleWidget({
   return (
     <Container backgroundColor={widgetType[type].backgroundColor}>
       <IconCircle>
-        <Icon color={'#ffffff'} size={20} />
+        <Icon color={colors.white} size={20} />
       </IconCircle>
 
       <Content>

@@ -1,15 +1,15 @@
 import React, { CSSProperties } from 'react';
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
+import { colors } from '../../../shared/ui/theme.ts';
+
 interface Data {
   name: string;
   value: number;
-  color?: string;
 }
 
 interface Props {
   data: Data[];
-  colors?: string[]; // Allow custom colors to be passed
 }
 
 const visuallyHidden: CSSProperties = {
@@ -31,10 +31,17 @@ const shuffleArray = <T,>(array: T[]) => {
   return array;
 };
 
-export const PieChartComponent: React.FC<Props> = ({ data, colors }) => {
-  const defaultColors = ['#8884d8', '#82ca9d', '#ffc658', '#0088FE', '#ff63e3', '#FF8042'];
+export const PieChartComponent: React.FC<Props> = ({ data }) => {
+  const defaultColors = [
+    colors.chartPurple,
+    colors.chartGreen,
+    colors.chartYellow,
+    colors.chartBlue,
+    colors.chartPink,
+    colors.chartOrange,
+  ];
 
-  const mergedColors = colors ? colors.concat(defaultColors.slice(colors.length)) : shuffleArray([...defaultColors]);
+  const sliceColors = shuffleArray([...defaultColors]);
 
   return (
     <>
@@ -52,7 +59,7 @@ export const PieChartComponent: React.FC<Props> = ({ data, colors }) => {
           <PieChart>
             <Pie dataKey="value" data={data} cx="50%" cy="50%" outerRadius={65} label>
               {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color || mergedColors[index % mergedColors.length]} />
+                <Cell key={entry.name} fill={sliceColors[index % sliceColors.length]} />
               ))}
             </Pie>
             <Tooltip />

@@ -1,4 +1,5 @@
 import { StudentOnSchoolYearResponse } from '../../../shared/api';
+import { colors } from '../../../shared/ui/theme.ts';
 import { UserListItem } from '../api/project-user.api.ts';
 
 type EnrollmentStatus = StudentOnSchoolYearResponse['status'];
@@ -17,5 +18,5 @@ export function enrollmentStatus(user: UserListItem, schoolYearId: number | unde
 export function statusColor(status: EnrollmentStatus | null): string {
   if (status === 'active') return 'green';
   if (status === 'inactive') return 'red';
-  return '#00193f';
+  return colors.navy800;
 }

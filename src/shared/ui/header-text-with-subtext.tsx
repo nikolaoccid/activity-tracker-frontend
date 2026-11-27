@@ -1,10 +1,12 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
+import { colors, fontSize } from './theme.ts';
+
 const HeaderSubtext = styled.span`
   font-style: normal;
-  font-size: 12px;
-  color: #606060;
+  font-size: ${fontSize.xs};
+  color: ${colors.textMuted};
 `;
 const HeaderContainer = styled.div`
   display: flex;

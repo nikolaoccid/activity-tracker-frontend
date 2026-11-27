@@ -5,10 +5,11 @@ import { useNavigate } from 'react-router-dom';
 import backBttnImg from '/back-button.png';
 
 import { buttonReset } from './button-reset.ts';
+import { colors } from './theme.ts';
 const Content = styled.button`
   ${buttonReset}
-  color: #253640;
-  -webkit-text-fill-color: #253640;
+  color: ${colors.textBody};
+  -webkit-text-fill-color: ${colors.textBody};
   min-height: 44px;
   display: flex;
   flex: 1;

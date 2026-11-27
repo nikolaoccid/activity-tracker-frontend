@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 import { FaUserTie } from 'react-icons/fa6';
 
+import { colors, fontSize, media, radius } from '../../../shared/ui/theme.ts';
 import { useAuthenticatedUser } from '../hooks/use-authenticated-user.ts';
 
 const BadgeContainer = styled.div`
@@ -9,7 +10,7 @@ const BadgeContainer = styled.div`
   flex-direction: row;
   font-family: Axiforma;
   gap: 10px;
-  @media (max-width: 600px) {
+  ${media.phone} {
     gap: 6px;
     align-items: center;
   }
@@ -21,19 +22,19 @@ const UserDetails = styled.div`
 `;
 const UserText = styled.span`
   font-weight: 500;
-  font-size: 14px;
-  color: #252424;
-  @media (max-width: 600px) {
-    font-size: 12px;
+  font-size: ${fontSize.sm};
+  color: ${colors.textStrong};
+  ${media.phone} {
+    font-size: ${fontSize.xs};
     line-height: 16px;
   }
 `;
 const UserSubtext = styled.span`
   font-style: normal;
-  font-size: 12px;
-  color: #606060;
-  @media (max-width: 600px) {
-    font-size: 12px;
+  font-size: ${fontSize.xs};
+  color: ${colors.textMuted};
+  ${media.phone} {
+    font-size: ${fontSize.xs};
     line-height: 14px;
   }
 `;
@@ -41,12 +42,12 @@ const ProfileImage = styled.div`
   flex: none;
   width: 42px;
   height: 42px;
-  @media (max-width: 600px) {
+  ${media.phone} {
     width: 34px;
     height: 34px;
   }
-  background-color: #f1c40f;
-  border-radius: 50%;
+  background-color: ${colors.amber};
+  border-radius: ${radius.round};
   display: flex;
   align-items: center;
   justify-content: center;

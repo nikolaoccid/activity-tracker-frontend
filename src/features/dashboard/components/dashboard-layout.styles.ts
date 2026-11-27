@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
 
+import { media } from '../../../shared/ui/theme.ts';
+
 /** One dashboard tab: hidden (not unmounted) while another tab is selected. */
 export const Container = styled.div<{ show: boolean }>`
   display: ${(props) => (props.show ? 'flex' : 'none')};
@@ -13,7 +15,7 @@ export const Row = styled.div`
   flex-direction: row;
   gap: 30px;
 
-  @media (max-width: 900px) {
+  ${media.tablet} {
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -27,7 +29,7 @@ export const Column = styled.div<{ gap?: string }>`
   width: 50%;
   gap: ${(props) => props.gap ?? ''};
 
-  @media (max-width: 900px) {
+  ${media.tablet} {
     width: 100%;
   }
 `;

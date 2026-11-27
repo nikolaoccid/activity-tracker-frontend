@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { MdSearch } from 'react-icons/md';
 
 import { buttonReset } from './button-reset.ts';
+import { colors, fontSize, media, radius } from './theme.ts';
 import { touchInput } from './touch.ts';
 
 export const Wrapper = styled.div`
@@ -9,7 +10,7 @@ export const Wrapper = styled.div`
   flex: 1;
   max-width: 310px;
   margin-right: 10px;
-  @media (max-width: 900px) {
+  ${media.tablet} {
     width: 100%;
     max-width: none;
     margin-right: 0;
@@ -23,13 +24,13 @@ export const Input = styled.input`
   }
   padding-left: 36px;
   padding-right: 48px;
-  border-radius: 15px;
+  border-radius: ${radius.xl};
   border-width: 0;
   font-family: Axiforma;
   font-style: normal;
-  font-size: 16px;
-  background-color: #f5f5f5;
-  color: #253640;
+  font-size: ${fontSize.md};
+  background-color: ${colors.surfaceInput};
+  color: ${colors.textBody};
   ${touchInput}
   &::-webkit-search-cancel-button {
     -webkit-appearance: none;
@@ -41,7 +42,7 @@ export const Icon = styled(MdSearch)`
   left: 10px;
   top: 50%;
   transform: translateY(-50%);
-  color: #5f6b73;
+  color: ${colors.textSlate};
   pointer-events: none;
 `;
 
@@ -56,6 +57,6 @@ export const ClearButton = styled.button`
   width: 44px;
   height: 100%;
   min-height: 44px;
-  color: #253640;
-  -webkit-text-fill-color: #253640;
+  color: ${colors.textBody};
+  -webkit-text-fill-color: ${colors.textBody};
 `;

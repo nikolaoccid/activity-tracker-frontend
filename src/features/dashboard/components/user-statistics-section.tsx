@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { ProjectUserStatisticsResponse } from '../../../shared/api';
+import { colors } from '../../../shared/ui/theme.ts';
 import { RowContainer } from '../../shell';
 import { BarChartComponent } from './bar-chart-component.tsx';
 import { BigBanner } from './big-banner.tsx';
@@ -37,7 +38,7 @@ export function UserStatisticsSection({ users }: { users: ProjectUserStatisticsR
             { name: t('Social welfare'), count: users.sourceSystems.czss },
             { name: t('Family center'), count: users.sourceSystems.obiteljskicentar },
           ]}
-          color="#82ca9d"
+          color={colors.chartGreen}
         />
       )}
 
@@ -62,7 +63,7 @@ export function UserStatisticsSection({ users }: { users: ProjectUserStatisticsR
             { name: t('Recommendation'), count: users.protectionTypes.preporuka },
             { name: t('Foster parents'), count: users.protectionTypes.udomiteljstvo },
           ]}
-          color="#004279"
+          color={colors.navy600}
         />
       )}
     </>

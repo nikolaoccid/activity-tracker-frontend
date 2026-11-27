@@ -3,12 +3,13 @@ import { BsCalendar3 } from 'react-icons/bs';
 import { Link } from 'react-router-dom';
 
 import { SchoolYearResponse } from '../../../shared/api';
+import { colors, fontSize, radius } from '../../../shared/ui/theme.ts';
 
 const ColorScheme = [
-  { backgroundColor: '#FFE0FA', color: '#5F004F' },
-  { backgroundColor: '#E0E9FF', color: '#00265F' },
-  { backgroundColor: '#FFF8E0', color: '#5F4400' },
-  { backgroundColor: '#EAFFE0', color: '#005F31' },
+  { backgroundColor: colors.pink100, color: colors.pink900 },
+  { backgroundColor: colors.blue100, color: colors.navy700 },
+  { backgroundColor: colors.sand100, color: colors.sand900 },
+  { backgroundColor: colors.mint100, color: colors.mint900 },
 ];
 const Container = styled(Link)<{ colorScheme: number }>`
   text-decoration: none;
@@ -19,7 +20,7 @@ const Container = styled(Link)<{ colorScheme: number }>`
   gap: 20px;
   width: 150px;
   height: 150px;
-  border-radius: 15px;
+  border-radius: ${radius.xl};
   background-color: ${(props) => ColorScheme[props.colorScheme].backgroundColor};
   color: ${(props) => ColorScheme[props.colorScheme].color};
 
@@ -29,7 +30,7 @@ const Container = styled(Link)<{ colorScheme: number }>`
 
   font-family: Axiforma;
   font-weight: 500;
-  font-size: 16px;
+  font-size: ${fontSize.md};
 `;
 const Title = styled.span``;
 function darkenColor(color: string, percent: number) {

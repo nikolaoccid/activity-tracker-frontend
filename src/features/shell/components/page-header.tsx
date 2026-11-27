@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
 
+import { colors, media } from '../../../shared/ui/theme.ts';
+
 export const UsersHeader = styled.div`
   display: flex;
   flex-direction: column;
@@ -16,7 +18,7 @@ export const HeaderTitle = styled.span`
 export const Divider = styled.hr`
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid #ececec;
+  border: 1px solid ${colors.borderLight};
   margin: 0;
 `;
 
@@ -25,7 +27,7 @@ export const RowContainer = styled.div`
   flex-direction: row;
   justify-content: space-between;
 
-  @media (max-width: 1100px) {
+  ${media.wide} {
     flex-direction: column;
     gap: 20px;
   }

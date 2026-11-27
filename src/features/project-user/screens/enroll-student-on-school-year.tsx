@@ -7,6 +7,7 @@ import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
@@ -36,7 +37,7 @@ export const EnrollStudentOnSchoolYear = () => {
   });
 
   if (isLoading || isEnrolling) {
-    return <Spinner SpinnerComponent={PuffLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={PuffLoader} color={colors.blue500} />;
   }
 
   return (

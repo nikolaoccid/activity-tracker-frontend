@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { colors } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { ListScreen, useListScreen } from '../../shell';
@@ -14,7 +15,7 @@ const Select = styled.select`
   font-weight: bold;
   max-width: 380px;
   border-radius: 8px;
-  background-color: #e0e9ff;
+  background-color: ${colors.blue100};
 
   appearance: none;
   background-image: url('/down-chevron.svg');

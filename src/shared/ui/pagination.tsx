@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { colors, radius, space } from './theme.ts';
 import { touchMinWidth, touchTarget } from './touch.ts';
 
 const PaginationContainer = styled.div`
@@ -9,29 +10,29 @@ const PaginationContainer = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: ${space.sm};
   padding-bottom: 20px;
 `;
 const PageButton = styled.button<{ active: boolean }>`
-  border: 1px solid #e0e9ff;
+  border: 1px solid ${colors.blue100};
   padding: 5px 10px;
-  color: #041643;
+  color: ${colors.navy900};
   ${touchMinWidth}
   ${touchTarget}
-  border-radius: 5px;
-  background-color: #e0e9ff;
+  border-radius: ${radius.md};
+  background-color: ${colors.blue100};
 
   @media (hover: hover) {
     &:hover {
-      background-color: #041643;
-      color: #fff;
+      background-color: ${colors.navy900};
+      color: ${colors.white};
     }
   }
   ${({ active }) =>
     active &&
     `
-    background-color: #041643;
-    color: #ffffff;
+    background-color: ${colors.navy900};
+    color: ${colors.white};
   `}
 `;
 export function Pagination({

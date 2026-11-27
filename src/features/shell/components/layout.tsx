@@ -5,6 +5,8 @@ import '../../../shared/ui/base.css';
 
 import styled from '@emotion/styled';
 
+import { colors, media } from '../../../shared/ui/theme.ts';
+
 /** Height of the dark top bar on phones; the page header sticks right below it. */
 export const MOBILE_BAR_HEIGHT = 52;
 
@@ -14,9 +16,9 @@ export const DashboardContainer = styled.div`
   flex-direction: row;
   width: 100%;
   height: 100%;
-  background-color: #ffffff;
+  background-color: ${colors.white};
 
-  @media (max-width: 600px) {
+  ${media.phone} {
     flex-direction: column;
   }
 `;
@@ -27,6 +29,6 @@ export const ContentContainer = styled.main`
   width: 100%;
   height: 100%;
 
-  @media (max-width: 600px) {
+  ${media.phone} {
   }
 `;

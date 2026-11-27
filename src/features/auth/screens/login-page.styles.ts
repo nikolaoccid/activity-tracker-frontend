@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 
+import { colors, media, space } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { touchTarget } from '../../../shared/ui/touch.ts';
 
@@ -8,7 +9,7 @@ export const PageContainer = styled.main`
   flex-direction: row;
   align-items: center;
   justify-content: start;
-  @media (max-width: 670px) {
+  ${media.phone} {
     flex-direction: column;
     align-items: stretch;
   }
@@ -22,10 +23,10 @@ export const FormContainer = styled.div`
   height: 92vh;
   padding: 1rem;
   gap: 30px;
-  @media (max-width: 800px) {
+  ${media.tablet} {
     width: 100%;
   }
-  @media (max-width: 670px) {
+  ${media.phone} {
     height: auto;
     box-sizing: border-box;
   }
@@ -38,14 +39,14 @@ export const Input = styled.input`
 `;
 export const Button = styled.button`
   padding: 0.5rem 1rem;
-  background-color: #333;
-  color: white;
+  background-color: ${colors.textDarkest};
+  color: ${colors.white};
   border: none;
   cursor: pointer;
   ${touchTarget}
 `;
 export const ErrorMessage = styled.p`
-  color: red;
+  color: ${colors.red};
   margin-top: 0.5rem;
 `;
 export const Content = styled.div`
@@ -56,10 +57,10 @@ export const Content = styled.div`
   align-items: center;
   height: 100vh;
   width: 80%;
-  @media (max-width: 670px) {
+  ${media.phone} {
     height: auto;
     width: 100%;
-    padding: 8px 0 80px;
+    padding: ${space.sm} 0 80px;
   }
 `;
 export const InputContainer = styled.div`

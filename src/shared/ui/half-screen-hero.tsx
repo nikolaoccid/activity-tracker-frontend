@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
+import { colors, media } from './theme.ts';
+
 const HeroContainer = styled.div`
   background-image: url('/hero-school-year-chooser.png');
   background-repeat: no-repeat;
@@ -15,8 +17,8 @@ const HeroWrapper = styled.div<{ shouldHide: boolean }>`
   width: 50%;
   height: 100vh;
   height: 100dvh;
-  background-color: #041643;
-  @media (max-width: 670px) {
+  background-color: ${colors.navy900};
+  ${media.phone} {
     width: 100%;
     height: 160px;
   }
@@ -28,9 +30,9 @@ const Logo = styled.span`
   font-style: normal;
   font-size: 2.5em;
   transform: rotate(-4deg);
-  color: #ffffff;
+  color: ${colors.white};
 
-  @media (max-width: 670px) {
+  ${media.phone} {
     font-size: 1.5em;
   }
 `;

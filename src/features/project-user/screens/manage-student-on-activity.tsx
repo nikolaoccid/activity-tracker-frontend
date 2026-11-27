@@ -8,6 +8,7 @@ import { ActivityDetailResponse } from '../../../shared/api';
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Input } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { backendFormattedDate } from '../../../shared/utils/backend-formatted-date.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { useActivities } from '../../activity';
@@ -54,7 +55,7 @@ export const ManageStudentOnActivity = ({ query }: { query?: string }) => {
   };
 
   if (isLoadingUser || isEnrolling || isLoadingActivities) {
-    return <Spinner SpinnerComponent={PuffLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={PuffLoader} color={colors.blue500} />;
   }
   return (
     <ContentContainer>

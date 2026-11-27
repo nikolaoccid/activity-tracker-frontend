@@ -6,6 +6,7 @@ import { DetailRow, ProfileContainer, ProfileHeader, Section } from '../../../sh
 import { ProfileTitle } from '../../../shared/ui/profile-title.tsx';
 import { SectionHeader } from '../../../shared/ui/section-header.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { ProjectAssociateActivityTable } from '../components/project-associate-activity-table.tsx';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
@@ -21,7 +22,7 @@ export function ProjectAssociateView() {
   );
   const associateUrl = `/${schoolYear?.startYear}/project-associates/${associate?.id}`;
 
-  if (isLoading) return <Spinner SpinnerComponent={PropagateLoader} color={'#2196f3'} />;
+  if (isLoading) return <Spinner SpinnerComponent={PropagateLoader} color={colors.blue500} />;
   if (associate === undefined) return null;
   const activities = associate.activity?.filter((activity) => activity.schoolYearId === (schoolYear?.id ?? 0));
 

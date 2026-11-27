@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 
 import { buttonReset } from '../../../shared/ui/button-reset.ts';
+import { colors, media, space } from '../../../shared/ui/theme.ts';
 import { MOBILE_BAR_HEIGHT } from './layout.tsx';
 
 /** On phones this is the dark top bar: it sticks to the top, the menu opens as a panel under it. */
@@ -13,23 +14,23 @@ export const NavigationContainer = styled.nav`
   border-top-left-radius: 15px;
   border-bottom-left-radius: 15px;
 
-  background-color: #041643;
-  color: #afafaf;
+  background-color: ${colors.navy900};
+  color: ${colors.textOnDark};
 
   font-family: Axiforma;
   line-height: 1.5;
   font-weight: 400;
 
-  @media (max-width: 600px) {
+  ${media.phone} {
     position: sticky;
     top: 0;
     z-index: 50;
-    padding: env(safe-area-inset-top) 8px 0;
+    padding: env(safe-area-inset-top) ${space.sm} 0;
     border-radius: 0 0 15px 15px;
   }
 `;
 export const SectionContainer = styled.div<{ isOpen: boolean }>`
-  @media (max-width: 600px) {
+  ${media.phone} {
     display: ${(props) => (props.isOpen ? 'flex' : 'none')};
     flex-direction: column;
     position: absolute;
@@ -39,8 +40,8 @@ export const SectionContainer = styled.div<{ isOpen: boolean }>`
     max-height: calc(100vh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
     max-height: calc(100dvh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
     overflow-y: auto;
-    padding-bottom: 12px;
-    background-color: #041643;
+    padding-bottom: ${space.md};
+    background-color: ${colors.navy900};
     border-radius: 0 0 15px 15px;
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
   }
@@ -52,9 +53,9 @@ export const MenuButton = styled.button`
   justify-content: center;
   width: 44px;
   height: 44px;
-  color: #ffffff;
-  -webkit-text-fill-color: #ffffff;
-  @media (max-width: 600px) {
+  color: ${colors.white};
+  -webkit-text-fill-color: ${colors.white};
+  ${media.phone} {
     display: flex;
   }
 `;
@@ -63,7 +64,7 @@ export const LogoSection = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-bottom: 20px;
-  @media (max-width: 600px) {
+  ${media.phone} {
     /* menu button | centered logo | spacer of the same width keeps the logo in the middle */
     display: grid;
     grid-template-columns: 44px 1fr 44px;
@@ -80,8 +81,8 @@ export const Logo = styled(Link)`
   font-style: normal;
   font-size: 1.5em;
   transform: rotate(-4deg);
-  color: #ffffff;
-  @media (max-width: 600px) {
+  color: ${colors.white};
+  ${media.phone} {
     justify-self: center;
     display: inline-flex;
     align-items: center;

@@ -20,14 +20,13 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--color-link);
   text-decoration: inherit;
 }
 
 body {
   margin: 0;
   display: flex;
-  /*min-width: 320px;*/
   min-height: 100vh;
   width: 100%;
 }
@@ -45,7 +44,7 @@ h2 {
 }
 
 button {
-  background-color: #1565c0;
+  background-color: var(--color-blue-700);
   text-transform: uppercase;
   border-radius: 4px;
   padding: 10px 30px;
@@ -57,7 +56,7 @@ button {
   font-weight: normal;
 }
 button:focus-visible {
-  outline: 2px solid #1352f1;
+  outline: 2px solid var(--color-blue-600);
   outline-offset: 2px;
 }
 input,
@@ -76,7 +75,7 @@ label {
 }
 
 :focus-visible {
-  outline: 2px solid #1352f1;
+  outline: 2px solid var(--color-blue-600);
   outline-offset: 2px;
 }
 

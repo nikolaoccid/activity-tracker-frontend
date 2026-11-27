@@ -7,6 +7,7 @@ import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { TextField } from '../../../shared/ui/form-fields.tsx';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useCategory } from '../hooks/use-categories.ts';
 import { useSaveCategory } from '../hooks/use-category-mutations.ts';
 import { categorySchema } from '../model/category-schema.ts';
@@ -34,7 +35,7 @@ export function ManageCategory() {
   });
 
   if (isSaving) {
-    return <Spinner SpinnerComponent={CircleLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={CircleLoader} color={colors.blue500} />;
   }
   return (
     <FormScreen formik={formik} wide submit={<button type="submit">{t('Confirm')}</button>}>

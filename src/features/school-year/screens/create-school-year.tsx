@@ -7,12 +7,13 @@ import { Button, CenterContent, FlexRowContainer, Select } from '../../../shared
 import { HalfScreenHero } from '../../../shared/ui/half-screen-hero.tsx';
 import { HeaderTextWithSubtext } from '../../../shared/ui/header-text-with-subtext.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useCreateSchoolYear } from '../hooks/use-create-school-year.ts';
 import { useSchoolYears } from '../hooks/use-school-years.ts';
 import { generateSchoolYears } from '../model/generate-school-years.ts';
 
 const ErrorMessage = styled.p`
-  color: red;
+  color: ${colors.red};
   margin-top: 0.1rem;
 `;
 const Content = styled(CenterContent)<{ hideHero: boolean }>`
@@ -30,7 +31,7 @@ export const CreateSchoolYear = ({ hideHero = false }) => {
 
   const handleClick = () => createSchoolYear(parseInt(selectedYear));
   if (isLoading || schoolYearLoading) {
-    return <Spinner SpinnerComponent={GridLoader} color="#2196f3" />;
+    return <Spinner SpinnerComponent={GridLoader} color={colors.blue500} />;
   }
   return (
     <FlexRowContainer>

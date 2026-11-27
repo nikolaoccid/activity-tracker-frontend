@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 
+import { colors, fontSize, radius } from '../../../shared/ui/theme.ts';
+
 export const Section = styled.div`
   display: flex;
   flex-direction: column;
@@ -10,8 +12,8 @@ export const Section = styled.div`
 export const SectionTitle = styled.h2`
   margin: 0;
   font-weight: 400;
-  font-size: 12px;
-  color: #afafaf;
+  font-size: ${fontSize.xs};
+  color: ${colors.textOnDark};
 `;
 export const SectionItem = styled(Link)<{ active: boolean }>`
   color: inherit;
@@ -22,23 +24,23 @@ export const SectionItem = styled(Link)<{ active: boolean }>`
   padding: 15px 15px 15px 10px;
 
   &:hover {
-    border-radius: 10px;
+    border-radius: ${radius.lg};
     border-style: solid;
     border-width: 0px;
-    background-color: #ffffff;
-    color: #252424;
+    background-color: ${colors.white};
+    color: ${colors.textStrong};
   }
   ${({ active }) =>
     active &&
     `
-    border-radius: 10px;
+    border-radius: ${radius.lg};
     border-style: solid;
     border-width: 0px;
-    background-color: #ffffff;
-    color: #252424;
+    background-color: ${colors.white};
+    color: ${colors.textStrong};
     font-weight: 500;
   `}
 `;
 export const SectionItemText = styled.span`
-  font-size: 14px;
+  font-size: ${fontSize.sm};
 `;

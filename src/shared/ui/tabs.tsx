@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 
 import { buttonReset } from './button-reset.ts';
+import { colors, fontSize, space } from './theme.ts';
 
 const TabRow = styled.div`
   display: flex;
@@ -8,9 +9,9 @@ const TabRow = styled.div`
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 20px;
+  gap: ${space.xs} 20px;
   font-family: Axiforma;
-  font-size: 12px;
+  font-size: ${fontSize.xs};
   font-weight: normal;
   padding: 5px 0;
 `;
@@ -18,16 +19,16 @@ const TabRow = styled.div`
 const Tab = styled.button<{ current: boolean }>`
   ${buttonReset}
   min-height: 44px;
-  padding: 0 4px;
-  color: #252424;
-  -webkit-text-fill-color: #252424;
+  padding: 0 ${space.xs};
+  color: ${colors.textStrong};
+  -webkit-text-fill-color: ${colors.textStrong};
   background: transparent;
   font-weight: ${(props) => (props.current ? 'bold' : 'normal')};
-  border-bottom: 3px solid ${(props) => (props.current ? '#1565c0' : 'transparent')};
+  border-bottom: 3px solid ${(props) => (props.current ? colors.blue700 : 'transparent')};
   @media (hover: hover) {
     &:hover {
-      border-bottom-color: #9bb8e0;
-      color: #252424;
+      border-bottom-color: ${colors.blue200};
+      color: ${colors.textStrong};
     }
   }
 `;

@@ -6,6 +6,7 @@ import { ProfileContainer, ProfileHeader } from '../../../shared/ui/profile.tsx'
 import { ProfileTitle } from '../../../shared/ui/profile-title.tsx';
 import { SectionHeader } from '../../../shared/ui/section-header.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { UserActivityTable } from '../components/user-activity-table.tsx';
 import { UserDetailsTabs } from '../components/user-details-tabs.tsx';
 import { useActivityEnrollments } from '../hooks/use-activity-enrollments.ts';
@@ -21,7 +22,7 @@ export function UserView() {
   const { data: attendances } = useActivityEnrollments(enrollment?.id);
   const userUrl = `/${schoolYear?.startYear}/users/${user?.id}`;
 
-  if (isLoading || isUnenrolling) return <Spinner SpinnerComponent={PuffLoader} color={'#2196f3'} />;
+  if (isLoading || isUnenrolling) return <Spinner SpinnerComponent={PuffLoader} color={colors.blue500} />;
   if (user === undefined) return null;
   return (
     <ProfileContainer>

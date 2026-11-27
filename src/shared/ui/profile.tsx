@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
+import { colors, fontSize } from './theme.ts';
+
 /** Layout pieces shared by the user and associate profile flyouts. */
 export const ProfileContainer = styled.div`
   display: flex;
@@ -38,17 +40,17 @@ const ProfileItem = styled.div`
 
 const Label = styled.span`
   font-weight: bold;
-  font-size: 14px;
+  font-size: ${fontSize.sm};
 `;
 
 /** An empty value shows an en dash, so a label is never left dangling. */
 const Value = styled.span`
   font-weight: normal;
-  font-size: 14px;
+  font-size: ${fontSize.sm};
   min-width: 0;
   overflow-wrap: anywhere;
   &:empty::before {
-    content: '\2013';
+    content: '–';
   }
 `;
 
@@ -59,7 +61,7 @@ export const HeaderWithShadow = styled.div`
   align-items: center;
   width: 100%;
   height: 50px;
-  background-color: white;
+  background-color: ${colors.white};
   box-shadow: 0px 2px 5px -1px rgba(0, 0, 0, 0.2);
 `;
 

@@ -6,6 +6,7 @@ import { CategoryResponse } from '../../../shared/api';
 import { DeleteButton, EditButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { useDeleteCategory } from '../hooks/use-category-mutations.ts';
 
@@ -15,7 +16,7 @@ export function CategoriesTable({ categories }: { categories: CategoryResponse[]
   const { mutate: deleteCategory } = useDeleteCategory();
 
   if (isLoading) {
-    return <Spinner SpinnerComponent={GridLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={GridLoader} color={colors.blue500} />;
   }
   return (
     <TableContainer>
@@ -24,7 +25,7 @@ export function CategoriesTable({ categories }: { categories: CategoryResponse[]
           {categories.map((category) => (
             <TableRow key={category.id}>
               <Icon pointer>
-                <GoDotFill size={18} color={'#00193f'} />
+                <GoDotFill size={18} color={colors.navy800} />
               </Icon>
               <TableDataLeft>{category.categoryName}</TableDataLeft>
               <Icon pointer>

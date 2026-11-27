@@ -6,6 +6,7 @@ import { ProjectAssociateResponse } from '../../../shared/api';
 import { EditButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, RowLink, Table, TableContainer, TableData, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 
 export function ProjectAssociateTable({ associates }: { associates: ProjectAssociateResponse[] }) {
@@ -17,7 +18,7 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
     navigate(`/${schoolYear?.startYear}/project-associates/${club.id}`);
 
   if (isLoading) {
-    return <Spinner SpinnerComponent={GridLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={GridLoader} color={colors.blue500} />;
   }
   return (
     <TableContainer>
@@ -26,7 +27,7 @@ export function ProjectAssociateTable({ associates }: { associates: ProjectAssoc
           {associates.map((club) => (
             <TableRow clickable key={club.id}>
               <Icon onClick={() => onRowClick(club)}>
-                <GoDotFill size={18} color={'#00193f'} />
+                <GoDotFill size={18} color={colors.navy800} />
               </Icon>
               <TableDataLeft onClick={() => onRowClick(club)}>
                 <RowLink

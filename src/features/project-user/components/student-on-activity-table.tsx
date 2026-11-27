@@ -3,6 +3,7 @@ import { GoDotFill } from 'react-icons/go';
 
 import { ActivityDetailResponse } from '../../../shared/api';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { formatPrice } from '../../../shared/utils/format-price.ts';
 export function StudentOnActivityTable({
   activities,
@@ -20,7 +21,7 @@ export function StudentOnActivityTable({
             activities.map((item) => (
               <TableRow clickable key={item.id} onClick={() => onActivityClick(item)}>
                 <Icon>
-                  <GoDotFill size={18} color={'#00193f'} />
+                  <GoDotFill size={18} color={colors.navy800} />
                 </Icon>
                 <TableData>{item.projectAssociate.clubName}</TableData>
                 <TableData label={t('Activity')}>{item.activityName}</TableData>

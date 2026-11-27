@@ -8,6 +8,7 @@ import { TextField } from '../../../shared/ui/form-fields.tsx';
 import { StatusSelect } from '../../../shared/ui/form-fields.tsx';
 import { FormScreen } from '../../../shared/ui/form-screen.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSchoolYear } from '../../school-year';
 import { useActivity } from '../hooks/use-activity.ts';
 import { useSaveActivity } from '../hooks/use-activity-mutations.ts';
@@ -42,7 +43,7 @@ export function ManageActivity() {
   });
 
   if (isSaving) {
-    return <Spinner SpinnerComponent={RiseLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={RiseLoader} color={colors.blue500} />;
   }
 
   return (

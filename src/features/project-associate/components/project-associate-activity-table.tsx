@@ -7,6 +7,7 @@ import { AssociateActivityResponse } from '../../../shared/api';
 import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { useDeleteActivity } from '../../activity';
 
@@ -19,7 +20,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
     navigate(`/${startYear}/project-associates/${projectAssociateId}/activities/${activity?.id}/edit`);
 
   if (!activities) {
-    return <Spinner SpinnerComponent={ClockLoader} color={'#2196f3'} />;
+    return <Spinner SpinnerComponent={ClockLoader} color={colors.blue500} />;
   }
 
   return (
@@ -36,7 +37,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
                       ? 'green'
                       : activity.activityStatus === 'inactive'
                       ? 'red'
-                      : '#ece61b'
+                      : colors.dotPending
                   }
                 />
               </Icon>

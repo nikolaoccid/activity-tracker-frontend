@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PiGlobeLight } from 'react-icons/pi';
 
 import { config } from '../config.ts';
+import { colors, fontSize, media, space } from './theme.ts';
 
 /** Fixed bottom-right switch; keeps clear of the iOS home indicator. */
 const Container = styled.button`
@@ -16,18 +17,18 @@ const Container = styled.button`
   width: 124px;
   height: 44px;
   /* In the page flow on phones, so it never covers a row. */
-  @media (max-width: 900px) {
+  ${media.tablet} {
     position: static;
-    margin: 12px auto max(12px, env(safe-area-inset-bottom));
+    margin: ${space.md} auto max(${space.md}, env(safe-area-inset-bottom));
   }
-  @media (pointer: fine) and (min-width: 901px) {
+  ${media.desktop} {
     width: 115px;
     height: 38px;
   }
   padding: 0;
   overflow: hidden;
-  background-color: #ccc;
-  color: #333;
+  background-color: ${colors.gray300};
+  color: ${colors.textDarkest};
   border-radius: 12px;
   cursor: pointer;
 `;
@@ -36,8 +37,8 @@ const Option = styled.span<{ isActive: boolean }>`
   flex: 1;
   text-align: center;
   font-family: Axiforma;
-  font-size: 14px;
-  color: ${(props) => (props.isActive ? '#000' : '#333')};
+  font-size: ${fontSize.sm};
+  color: ${(props) => (props.isActive ? colors.black : colors.textDarkest)};
   font-weight: ${(props) => (props.isActive ? 'bold' : 'normal')};
 `;
 

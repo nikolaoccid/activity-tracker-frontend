@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
 
+import { colors, radius } from '../../../shared/ui/theme.ts';
+
 const Container = styled.div`
   display: flex;
   flex-direction: row;
@@ -7,10 +9,10 @@ const Container = styled.div`
   max-width: 100%;
   box-sizing: border-box;
 
-  background-color: #f39e21;
+  background-color: ${colors.orange};
   padding: 5px 10px;
-  border-radius: 5px;
-  color: #004279;
+  border-radius: ${radius.md};
+  color: ${colors.navy600};
   font-weight: bold;
 `;
 const Text = styled.div`

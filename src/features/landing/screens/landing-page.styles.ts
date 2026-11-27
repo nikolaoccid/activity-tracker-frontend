@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import hero from '/hero.jpeg';
 
 import { buttonReset } from '../../../shared/ui/button-reset.ts';
+import { colors, radius } from '../../../shared/ui/theme.ts';
 
 export const LandingPageContainer = styled.div`
   width: 100%;
@@ -14,22 +15,22 @@ export const LandingPageContainer = styled.div`
   background-size: cover;
 `;
 export const Heading = styled.h1`
-  color: white;
+  color: ${colors.white};
   font-size: 2rem;
   text-align: center;
 `;
 export const SubHeading = styled.h2`
   font-size: 1.5rem;
-  color: white;
+  color: ${colors.white};
   text-align: center;
 `;
 export const CTALink = styled(Link)`
-  background-color: #1565c0;
+  background-color: ${colors.blue700};
   font-weight: 800;
   text-transform: uppercase;
-  border-radius: 5px;
+  border-radius: ${radius.md};
   padding: 15px 30px;
-  color: white;
+  color: ${colors.white};
 `;
 export const Overlay = styled.div`
   position: absolute;
@@ -55,8 +56,8 @@ export const CenterContent = styled.div`
 export const ArrowButton = styled.button`
   position: absolute;
   ${buttonReset}
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  color: ${colors.white};
+  -webkit-text-fill-color: ${colors.white};
   top: 90%;
   right: 50%;
 `;

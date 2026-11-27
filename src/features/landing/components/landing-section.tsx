@@ -3,19 +3,21 @@ import { MutableRefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
+import { colors, media, radius, space } from '../../../shared/ui/theme.ts';
+
 const Container = styled.div`
   display: flex;
   flex-direction: row;
   padding: 1vw;
-  border: 1px solid #e6e7ea;
+  border: 1px solid ${colors.borderMuted};
   border-radius: 1vw;
   margin: 3vw;
   box-shadow: 0 4px 4px rgba(18, 22, 39, 0.02);
-  @media (max-width: 900px) {
+  ${media.tablet} {
     flex-direction: column;
-    margin: 16px;
-    padding: 8px;
-    border-radius: 10px;
+    margin: ${space.lg};
+    padding: ${space.sm};
+    border-radius: ${radius.lg};
   }
 `;
 const LeftContent = styled.div`
@@ -25,10 +27,10 @@ const LeftContent = styled.div`
   box-sizing: border-box;
   width: 40%;
   gap: 1.85vw;
-  @media (max-width: 900px) {
+  ${media.tablet} {
     width: 100%;
-    padding: 16px;
-    gap: 12px;
+    padding: ${space.lg};
+    gap: ${space.md};
   }
 `;
 const RightContent = styled.div`
@@ -36,9 +38,9 @@ const RightContent = styled.div`
   box-sizing: border-box;
   width: 60%;
   padding: 0.75vw;
-  @media (max-width: 900px) {
+  ${media.tablet} {
     width: 100%;
-    padding: 8px;
+    padding: ${space.sm};
   }
 
   background:
@@ -62,7 +64,7 @@ const Subtext = styled.span`
   font-family: Axiforma;
   font-style: normal;
   font-size: 1.1em;
-  color: #606060;
+  color: ${colors.textMuted};
 `;
 const SubtextContainer = styled.div`
   display: flex;
@@ -84,7 +86,7 @@ export function LandingSection({ title, subtext, picture, forwardRef }: LandingS
         <SubtextContainer>
           {subtext.map((text) => (
             <Subtext key={text}>
-              <GoDotFill size={15} color={'#051033'} /> {t(text)}
+              <GoDotFill size={15} color={colors.navy950} /> {t(text)}
             </Subtext>
           ))}
         </SubtextContainer>

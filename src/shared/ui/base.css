@@ -14,7 +14,7 @@ body {
   font-family: 'Source Sans Pro', SourceSansPro, sans-serif;
   font-size: 16px;
   line-height: 24px;
-  color: #253640;
+  color: var(--color-text-body);
   background-color: transparent;
 }
 input,
@@ -27,10 +27,10 @@ textarea {
 }
 /* the reset above makes buttons inherit the dark text color; the default blue button needs white on blue */
 button {
-  color: #fff;
+  color: var(--color-white);
 }
 button:disabled {
-  color: #4a4a4a;
+  color: var(--color-text-disabled);
 }
 [role='button'] {
   cursor: pointer;
@@ -39,7 +39,7 @@ hr {
   margin-bottom: 20px;
   margin-top: 20px;
   border: 0;
-  border-top: 1px solid #eaedef;
+  border-top: 1px solid var(--color-border);
 }
 img {
   vertical-align: middle;
