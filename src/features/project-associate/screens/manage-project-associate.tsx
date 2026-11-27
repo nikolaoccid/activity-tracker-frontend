@@ -13,7 +13,7 @@ import { useSaveProjectAssociate } from '../hooks/use-save-project-associate.ts'
 import { associateSchema } from '../model/associate-schema.ts';
 
 //This component creates and updates project associate
-export const ManageProjectAssociate = () => {
+export function ManageProjectAssociate() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { projectAssociateId } = useParams();
@@ -86,6 +86,4 @@ export const ManageProjectAssociate = () => {
       </CenterContent>
     </PageContainer>
   );
-};
-
-export default ManageProjectAssociate;
+}

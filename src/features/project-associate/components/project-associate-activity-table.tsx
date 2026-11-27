@@ -8,6 +8,7 @@ import { AssociateActivityResponse } from '../../../shared/api';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { useDeleteActivity } from '../../activity';
 
 export function ProjectAssociateActivityTable({ activities }: { activities: AssociateActivityResponse[] | undefined }) {
@@ -42,7 +43,7 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
               </Icon>
               <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
               <TableData label={t('Price')} onClick={() => onRowClick(activity)}>
-                {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
+                {formatPrice(activity.activityPrice, t('Free'))}
               </TableData>
               <Icon>
                 <IconButton

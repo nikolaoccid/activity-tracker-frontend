@@ -14,7 +14,7 @@ const ZebraRow = styled(TableRow)`
 `;
 
 /** Per-category counts on the legacy statistics page. */
-const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsResponse[] }) => {
+export const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsResponse[] }) => {
   const { t } = useTranslation();
   return (
     <TableContainer>
@@ -45,5 +45,3 @@ const ResponsiveTableComponent = ({ data }: { data: ProjectAssociatesStatisticsR
     </TableContainer>
   );
 };
-
-export default ResponsiveTableComponent;

@@ -68,7 +68,7 @@ const ArrowButton = styled.button`
   right: 50%;
 `;
 
-function LandingPage() {
+export function LandingPage() {
   const { t } = useTranslation();
   const { data: user } = useAuthenticatedUser();
   const firstSectionRef = useRef<HTMLDivElement>(null);
@@ -112,5 +112,3 @@ function LandingPage() {
     </main>
   );
 }
-
-export default LandingPage;

@@ -20,7 +20,7 @@ const Form = styled.form`
 `;
 
 /** Creates a category, or edits the one in the URL. */
-function ManageCategory() {
+export function ManageCategory() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { categoryId } = useParams();
@@ -60,5 +60,3 @@ function ManageCategory() {
     </PageContainer>
   );
 }
-
-export default ManageCategory;

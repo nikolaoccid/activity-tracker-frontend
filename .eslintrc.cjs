@@ -32,6 +32,8 @@ module.exports = {
     },
   ],
   rules: {
+    // Named exports only: one name per thing everywhere, easier to find and rename.
+    'no-restricted-exports': ['error', { restrictDefaultExports: { direct: true, named: true, defaultFrom: true } }],
     'no-restricted-imports': ['error', { patterns: ['pivotal-ui*', '**/codegen/*'] }],
     'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     '@typescript-eslint/no-explicit-any': 'error',

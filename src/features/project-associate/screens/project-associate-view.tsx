@@ -1,110 +1,54 @@
 import { useTranslation } from 'react-i18next';
-import { MdEdit } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PropagateLoader } from 'react-spinners';
 
-import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
-import { IconButton } from '../../../shared/ui/icon-button.tsx';
-import {
-  CenterContainer,
-  HeaderContainer,
-  HeaderWithShadow,
-  Label,
-  ProfileContainer,
-  ProfileHeader,
-  ProfileItem,
-  RightContainer,
-  Row,
-  Section,
-  Value,
-} from '../../../shared/ui/profile.tsx';
+import { DetailRow, ProfileContainer, ProfileHeader, Section } from '../../../shared/ui/profile.tsx';
+import { ProfileTitle } from '../../../shared/ui/profile-title.tsx';
+import { SectionHeader } from '../../../shared/ui/section-header.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
-import { Status } from '../../../shared/ui/status.tsx';
-import { PanelTitle } from '../../../shared/ui/typography.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 import { ProjectAssociateActivityTable } from '../components/project-associate-activity-table.tsx';
 import { useProjectAssociate } from '../hooks/use-project-associates.ts';
 
-const ProjectAssociateView = ({ onClose }: { onClose?: () => void }) => {
+/** A club's profile: contact details and its activities in the selected school year. */
+export function ProjectAssociateView() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { projectAssociateId } = useParams();
   const { data: schoolYear } = useSelectedSchoolYear();
-  const { data: projectAssociate, isLoading } = useProjectAssociate(
+  const { data: associate, isLoading } = useProjectAssociate(
     projectAssociateId ? Number(projectAssociateId) : undefined,
   );
+  const associateUrl = `/${schoolYear?.startYear}/project-associates/${associate?.id}`;
 
-  if (isLoading) {
-    return <Spinner SpinnerComponent={PropagateLoader} color={'#2196f3'} />;
-  }
-
-  const filteredActivities = projectAssociate?.activity?.filter(
-    (activity) => activity.schoolYearId === (schoolYear ? schoolYear?.id : 0),
-  );
+  if (isLoading) return <Spinner SpinnerComponent={PropagateLoader} color={'#2196f3'} />;
+  if (associate === undefined) return null;
+  const activities = associate.activity?.filter((activity) => activity.schoolYearId === (schoolYear?.id ?? 0));
 
   return (
-    projectAssociate !== undefined && (
-      <ProfileContainer>
-        <Row>
-          <HeaderContainer>
-            <ProfileHeader>{projectAssociate.clubName}</ProfileHeader>
-            <Status status={projectAssociate.projectAssociateStatus}></Status>
-          </HeaderContainer>
-          <IconButton
-            icon={MdEdit}
-            label={t('Edit')}
-            onClick={() => {
-              navigate(`/${schoolYear ? schoolYear.startYear : 0}/project-associates/${projectAssociate?.id}/edit`);
-              onClose?.();
-            }}
-            style={{ marginRight: '25px' }}
-          />
-        </Row>
-        <Section>
-          <ProfileItem>
-            <Label>{t('Category')}</Label>
-            <Value>{projectAssociate?.category?.categoryName}</Value>
-          </ProfileItem>
-          <ProfileItem>
-            <Label>{t('Email')}:</Label>
-            <Value>{projectAssociate?.email}</Value>
-          </ProfileItem>
-          <ProfileItem>
-            <Label>{t('Contact person')}</Label>
-            <Value>
-              {projectAssociate?.mobilePhone} - {projectAssociate?.contactPerson}
-            </Value>
-          </ProfileItem>
-          <ProfileItem>
-            <Label>{t('Address')}</Label>
-            <Value>
-              {projectAssociate?.address}, {projectAssociate?.city}
-            </Value>
-          </ProfileItem>
-        </Section>
-
-        <HeaderWithShadow>
-          <HeaderContainer>
-            <CenterContainer>
-              <PanelTitle>{t('Activities')}</PanelTitle>
-            </CenterContainer>
-
-            <RightContainer>
-              <AddNewButton
-                text={t('Add')}
-                onClick={() =>
-                  navigate(`/${schoolYear?.startYear}/project-associates/${projectAssociate?.id}/activities/new`)
-                }
-                disabled={projectAssociate?.projectAssociateStatus === 'inactive'}
-              />
-            </RightContainer>
-          </HeaderContainer>
-        </HeaderWithShadow>
-
-        <ProjectAssociateActivityTable activities={filteredActivities} />
-      </ProfileContainer>
-    )
+    <ProfileContainer>
+      <ProfileTitle
+        title={<ProfileHeader>{associate.clubName}</ProfileHeader>}
+        status={associate.projectAssociateStatus}
+        onEdit={() => navigate(`/${schoolYear?.startYear ?? 0}/project-associates/${associate.id}/edit`)}
+      />
+      <Section>
+        <DetailRow label={t('Category')}>{associate.category?.categoryName}</DetailRow>
+        <DetailRow label={`${t('Email')}:`}>{associate.email}</DetailRow>
+        <DetailRow label={t('Contact person')}>
+          {associate.mobilePhone} - {associate.contactPerson}
+        </DetailRow>
+        <DetailRow label={t('Address')}>
+          {associate.address}, {associate.city}
+        </DetailRow>
+      </Section>
+      <SectionHeader
+        title={t('Activities')}
+        addLabel={t('Add')}
+        onAdd={() => navigate(`${associateUrl}/activities/new`)}
+        addDisabled={associate.projectAssociateStatus === 'inactive'}
+      />
+      <ProjectAssociateActivityTable activities={activities} />
+    </ProfileContainer>
   );
-};
-
-export default ProjectAssociateView;
+}

@@ -1,1 +1,1 @@
-export { default as LandingPage } from './screens/landing-page.tsx';
+export { LandingPage } from './screens/landing-page.tsx';

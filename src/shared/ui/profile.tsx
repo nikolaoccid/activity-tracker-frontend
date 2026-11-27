@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { ReactNode } from 'react';
 
 /** Layout pieces shared by the user and associate profile flyouts. */
 export const ProfileContainer = styled.div`
@@ -83,3 +84,13 @@ export const Section = styled.div<{ current?: boolean }>`
   padding: 20px;
   height: 30vh;
 `;
+
+/** One "Label  value" line of a profile; an empty value shows a dash. */
+export function DetailRow({ label, children }: { label: ReactNode; children?: ReactNode }) {
+  return (
+    <ProfileItem>
+      <Label>{label}</Label>
+      <Value>{children}</Value>
+    </ProfileItem>
+  );
+}

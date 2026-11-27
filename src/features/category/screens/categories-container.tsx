@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { DashboardContainer, RouteFlyout } from '../../shell';
 import { CategoriesPage } from './categories-page.tsx';
-import ManageCategory from './manage-category.tsx';
+import { ManageCategory } from './manage-category.tsx';
 
 export function CategoriesContainer() {
   const { t } = useTranslation();

@@ -9,6 +9,7 @@ import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
+import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { useRemoveActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
@@ -60,10 +61,10 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
                   {activity?.activity?.projectAssociate?.clubName}
                 </TableData>
                 <TableData centered label={t('Price')} onClick={() => onRowClick(activity)}>
-                  {activity?.activity.activityPrice > 0 ? activity?.activity.activityPrice + 'EUR' : t('Free')}
+                  {formatPrice(activity?.activity.activityPrice, t('Free'))}
                 </TableData>
                 <TableData centered label={t('Activity cost')} onClick={() => onRowClick(activity)}>
-                  {activity?.actualActivityCost > 0 ? activity.actualActivityCost + 'EUR' : t('Free')}
+                  {formatPrice(activity?.actualActivityCost, t('Free'))}
                 </TableData>
                 <TableData centered label={t('Enrollment date')} onClick={() => onRowClick(activity)}>
                   {croatianDateFormat(activity?.enrollmentDate ?? activity?.createdAt)}

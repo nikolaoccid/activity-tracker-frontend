@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { Button, CenterContent, Form } from '../../../shared/ui/common-styles.ts';
 import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { formatPrice } from '../../../shared/utils/format-price.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
 import { useActivityEnrollments, useUpdateActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
@@ -44,9 +45,8 @@ export function EditUserOnActivity() {
       ),
     enableReinitialize: true,
   });
-  const associateInfo = `${activity?.activity?.activityName}, ${activity?.activity?.projectAssociate?.clubName}, ${
-    activity?.activity?.activityPrice !== 0 ? activity?.activity?.activityPrice + 'EUR' : t('Free')
-  }`;
+  const associateInfo = `${activity?.activity?.activityName}, ${activity?.activity?.projectAssociate
+    ?.clubName}, ${formatPrice(activity?.activity?.activityPrice, t('Free'))}`;
   const projectUserInfo = `${projectUser?.childName} ${projectUser?.childSurname}`;
 
   const disableUnenrollmentDate = formik.values.activityStatus !== 'inactive';

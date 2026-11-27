@@ -7,7 +7,7 @@ import { ApiError } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
 import { getCategoryOptions } from '../../category/api/category.api.ts';
 import { createProjectAssociate } from '../api/project-associate.api.ts';
-import ManageProjectAssociate from './manage-project-associate.tsx';
+import { ManageProjectAssociate } from './manage-project-associate.tsx';
 
 vi.mock('../api/project-associate.api.ts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/project-associate.api.ts')>()),

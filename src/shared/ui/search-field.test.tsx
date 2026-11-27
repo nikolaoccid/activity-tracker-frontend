@@ -2,7 +2,8 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SEARCH_DEBOUNCE_MS, SearchField } from './search-field.tsx';
+import { SearchField } from './search-field.tsx';
+import { SEARCH_DEBOUNCE_MS } from './use-debounced-search.ts';
 
 describe('SearchField', () => {
   beforeEach(() => {

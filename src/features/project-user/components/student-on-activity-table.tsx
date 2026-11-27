@@ -3,6 +3,7 @@ import { GoDotFill } from 'react-icons/go';
 
 import { ActivityDetailResponse } from '../../../shared/api';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { formatPrice } from '../../../shared/utils/format-price.ts';
 export function StudentOnActivityTable({
   activities,
   onActivityClick,
@@ -23,7 +24,7 @@ export function StudentOnActivityTable({
                 </Icon>
                 <TableData>{item.projectAssociate.clubName}</TableData>
                 <TableData label={t('Activity')}>{item.activityName}</TableData>
-                <TableData label={t('Price')}>{item.activityPrice ? item.activityPrice + '€' : t('Free')}</TableData>
+                <TableData label={t('Price')}>{formatPrice(item.activityPrice, t('Free'), '€')}</TableData>
               </TableRow>
             ))
           ) : (

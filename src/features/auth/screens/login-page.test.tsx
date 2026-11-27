@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, readSession } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
 import { login } from '../api/auth.api.ts';
-import LoginPage from './login-page.tsx';
+import { LoginPage } from './login-page.tsx';
 
 vi.mock('../api/auth.api.ts', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../api/auth.api.ts')>()),

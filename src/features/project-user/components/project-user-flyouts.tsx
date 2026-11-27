@@ -5,9 +5,9 @@ import { ActivityView } from '../screens/activity-view.tsx';
 import { AddEditRequestView } from '../screens/add-edit-request-view.tsx';
 import { EditUserOnActivity } from '../screens/edit-user-on-activity.tsx';
 import { EnrollStudentOnSchoolYear } from '../screens/enroll-student-on-school-year.tsx';
-import ManageProjectUserView from '../screens/manage-project-user-view.tsx';
+import { ManageProjectUserView } from '../screens/manage-project-user-view.tsx';
 import { ManageStudentOnActivityContainer } from '../screens/manage-student-on-activity-container.tsx';
-import UserView from '../screens/user-view.tsx';
+import { UserView } from '../screens/user-view.tsx';
 
 const users = '/:startYear/users';
 const userUrl = ({ startYear, userId }: Record<string, string | undefined>) => `/${startYear}/users/${userId}`;

@@ -1,0 +1,91 @@
+import styled from '@emotion/styled';
+import { Link } from 'react-router-dom';
+
+import { buttonReset } from '../../../shared/ui/button-reset.ts';
+import { MOBILE_BAR_HEIGHT } from './layout.tsx';
+
+/** On phones this is the dark top bar: it sticks to the top, the menu opens as a panel under it. */
+export const NavigationContainer = styled.nav`
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 0px;
+
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+
+  background-color: #041643;
+  color: #afafaf;
+
+  font-family: Axiforma;
+  line-height: 1.5;
+  font-weight: 400;
+
+  @media (max-width: 600px) {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: env(safe-area-inset-top) 8px 0;
+    border-radius: 0 0 15px 15px;
+  }
+`;
+export const SectionContainer = styled.div<{ isOpen: boolean }>`
+  @media (max-width: 600px) {
+    display: ${(props) => (props.isOpen ? 'flex' : 'none')};
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
+    max-height: calc(100dvh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
+    overflow-y: auto;
+    padding-bottom: 12px;
+    background-color: #041643;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+  }
+`;
+export const MenuButton = styled.button`
+  ${buttonReset}
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  @media (max-width: 600px) {
+    display: flex;
+  }
+`;
+export const LogoSection = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  @media (max-width: 600px) {
+    /* menu button | centered logo | spacer of the same width keeps the logo in the middle */
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    height: ${MOBILE_BAR_HEIGHT}px;
+    padding-bottom: 0;
+    text-align: center;
+  }
+`;
+export const Logo = styled(Link)`
+  text-decoration: none;
+  font-family: 'Mr Dafoe', cursive;
+  line-height: 1.5;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.5em;
+  transform: rotate(-4deg);
+  color: #ffffff;
+  @media (max-width: 600px) {
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.4em;
+  }
+`;

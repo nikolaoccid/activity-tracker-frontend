@@ -8,7 +8,7 @@ import { Submenu } from '../../shell';
 import { BarChartComponent } from '../components/bar-chart-component.tsx';
 import { BigBanner } from '../components/big-banner.tsx';
 import { PieChartComponent } from '../components/pie-chart-component.tsx';
-import ResponsiveTableComponent from '../components/responsive-table-component.tsx';
+import { ResponsiveTableComponent } from '../components/responsive-table-component.tsx';
 import { SmallBanner } from '../components/small-banner.tsx';
 import { TinyBarChartsComponent } from '../components/tiny-bar-charts.tsx';
 import { useAssociateStatistics, useProjectUserStatistics } from '../hooks/use-statistics.ts';

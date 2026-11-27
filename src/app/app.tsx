@@ -1,4 +1,4 @@
-import './App.css';
+import './app.css';
 
 import { Suspense } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
