@@ -42,10 +42,15 @@ function kindForStatus(status: number): ApiErrorKind {
   return status >= 500 ? 'server' : 'unknown';
 }
 
-/** The backend answers errors as `{ statusCode, message: string | string[], error }`. */
+/**
+ * The backend answers errors as `{ code, message, details?, requestId }`; validation failures list each problem in
+ * `details`. Older servers sent `{ statusCode, message: string | string[] }`, which this still reads.
+ */
 function serverMessages(data: unknown): string[] {
-  if (typeof data !== 'object' || data === null || !('message' in data)) return [];
-  const { message } = data as { message: unknown };
+  if (typeof data !== 'object' || data === null) return [];
+  const { message, details } = data as { message?: unknown; details?: unknown };
+  const detailMessages = [details].flat().filter((m): m is string => typeof m === 'string');
+  if (detailMessages.length > 0) return detailMessages;
   return [message].flat().filter((m): m is string => typeof m === 'string');
 }
 

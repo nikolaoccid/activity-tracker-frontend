@@ -1,6 +1,5 @@
 import {
-  type Activity,
-  type ActivityActivityStatusEnum,
+  type ActivityResponseActivityStatusEnum,
   client,
   type CreateActivityDto,
   queryRoots,
@@ -16,21 +15,23 @@ export const activityKeys = {
 
 export interface ActivityFilter {
   query?: string;
-  status?: ActivityActivityStatusEnum;
+  status?: ActivityResponseActivityStatusEnum;
   schoolYearId?: number;
   /** When set, the backend leaves out activities this enrollment already attends. */
   studentOnSchoolYearId?: number;
 }
 
-export const getActivity = (id: number) => request<Activity>(client.activity.activityControllerFindOne(id.toString()));
+export const getActivity = (id: number) => request(client.activity.activityControllerFindOne(id));
 
 export const findActivities = ({ query, status, schoolYearId, studentOnSchoolYearId }: ActivityFilter) =>
-  request<Activity[]>(client.activity.activityControllerFindAll(status, query, studentOnSchoolYearId, schoolYearId));
+  request(
+    client.activity.activityControllerFindAll(100, undefined, query, schoolYearId, studentOnSchoolYearId, status),
+  );
 
 export const createActivity = (activity: CreateActivityDto) =>
-  request<Activity>(client.activity.activityControllerCreate(activity));
+  request(client.activity.activityControllerCreate(activity));
 
 export const updateActivity = (id: number, activity: UpdateActivityDto) =>
-  request<Activity>(client.activity.activityControllerUpdate(id.toString(), activity));
+  request(client.activity.activityControllerUpdate(id, activity));
 
-export const deleteActivity = (id: number) => request<void>(client.activity.activityControllerRemove(id.toString()));
+export const deleteActivity = (id: number) => request(client.activity.activityControllerRemove(id));

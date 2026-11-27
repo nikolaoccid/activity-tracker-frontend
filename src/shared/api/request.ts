@@ -2,22 +2,15 @@ import { AxiosPromise } from 'axios';
 
 import { toApiError } from './errors.ts';
 
-/** Page envelope returned by every paginated list endpoint. */
-export interface Paginated<T> {
-  items: T[];
-  meta: { totalItems: number; itemCount: number; itemsPerPage: number; totalPages: number; currentPage: number };
-}
-
 /**
- * Unwraps an axios response to its body and fixes its type.
+ * Unwraps an axios response to its body, typed by the generated client (the backend's OpenAPI document describes
+ * every response), and turns any failure into an {@link ApiError}.
  *
- * The generated client types most responses as `void` because the backend's OpenAPI document does not describe
- * them yet. This is the single place where the body type is asserted; feature `api/` modules pass the model type
- * they know the endpoint returns, so no `any` leaks into screens.
+ * The one exception is an endpoint documented as a bare `object`: callers pass the type they know it returns.
  */
-export async function request<T>(call: AxiosPromise<unknown>): Promise<T> {
+export async function request<T = unknown>(call: AxiosPromise<T>): Promise<T> {
   try {
-    return (await call).data as T;
+    return (await call).data;
   } catch (error) {
     throw toApiError(error);
   }

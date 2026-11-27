@@ -3,7 +3,7 @@ import {
   type CreateStudentOnSchoolYearDto,
   queryRoots,
   request,
-  type StudentOnSchoolYear,
+  type StudentOnSchoolYearResponse,
   type UpdateStudentOnSchoolYearDto,
 } from '../../../shared/api';
 
@@ -17,15 +17,16 @@ export const enrollmentKeys = {
  * The user's enrollment in the school year, or `null` when not enrolled
  * (the backend answers 200 with an empty body in that case).
  */
-export const getEnrollment = async (userId: number, schoolYearId: number) =>
-  (await request<StudentOnSchoolYear | ''>(
-    client.studentOnSchoolYear.studentOnSchoolYearControllerFindAll(schoolYearId, userId),
-  )) || null;
+export const getEnrollment = async (userId: number, schoolYearId: number) => {
+  // The generated client documents this endpoint's body only as `object`.
+  const body = await request<object>(
+    client.studentOnSchoolYear.studentOnSchoolYearControllerFindAll(undefined, undefined, userId, schoolYearId),
+  );
+  return (body || null) as StudentOnSchoolYearResponse | null;
+};
 
 export const createEnrollment = (enrollment: CreateStudentOnSchoolYearDto) =>
-  request<StudentOnSchoolYear>(client.studentOnSchoolYear.studentOnSchoolYearControllerCreate(enrollment));
+  request(client.studentOnSchoolYear.studentOnSchoolYearControllerCreate(enrollment));
 
 export const updateEnrollment = (id: number, enrollment: UpdateStudentOnSchoolYearDto) =>
-  request<StudentOnSchoolYear>(
-    client.studentOnSchoolYear.studentOnSchoolYearControllerUpdate(id.toString(), enrollment),
-  );
+  request(client.studentOnSchoolYear.studentOnSchoolYearControllerUpdate(id, enrollment));

@@ -1,11 +1,4 @@
-import {
-  client,
-  type CreateUserRequestDto,
-  queryRoots,
-  request,
-  type UpdateUserRequestDto,
-  type UserRequest,
-} from '../../../shared/api';
+import { client, type CreateUserRequestDto, queryRoots, request, type UpdateUserRequestDto } from '../../../shared/api';
 
 /** Purchase requests a user makes for an activity or for the school year. */
 export const userRequestKeys = {
@@ -14,13 +7,12 @@ export const userRequestKeys = {
 };
 
 export const getUserRequests = (studentOnSchoolYearId: number) =>
-  request<UserRequest[]>(client.userRequests.userRequestControllerFindAll(undefined, studentOnSchoolYearId));
+  request(client.userRequests.userRequestControllerFindAll(100, undefined, studentOnSchoolYearId));
 
 export const createUserRequest = (userRequest: CreateUserRequestDto) =>
-  request<UserRequest>(client.userRequests.userRequestControllerCreate(userRequest));
+  request(client.userRequests.userRequestControllerCreate(userRequest));
 
 export const updateUserRequest = (id: number, userRequest: UpdateUserRequestDto) =>
-  request<UserRequest>(client.userRequests.userRequestControllerUpdate(id.toString(), userRequest));
+  request(client.userRequests.userRequestControllerUpdate(id, userRequest));
 
-export const deleteUserRequest = (id: number) =>
-  request<void>(client.userRequests.userRequestControllerRemove(id.toString()));
+export const deleteUserRequest = (id: number) => request(client.userRequests.userRequestControllerRemove(id));

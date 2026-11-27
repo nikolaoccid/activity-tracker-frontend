@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import { BsCalendar3 } from 'react-icons/bs';
 import { Link } from 'react-router-dom';
 
-import { SchoolYear } from '../../../shared/api';
+import { SchoolYearResponse } from '../../../shared/api';
 
 const ColorScheme = [
   { backgroundColor: '#FFE0FA', color: '#5F004F' },
@@ -51,7 +51,7 @@ function darkenColor(color: string, percent: number) {
   );
 }
 
-export function ChooserWidget({ item, index }: { item: SchoolYear; index: number }) {
+export function ChooserWidget({ item, index }: { item: SchoolYearResponse; index: number }) {
   const colorSchemeIndex = index % 4;
   return (
     <Container colorScheme={colorSchemeIndex} to={`/${item.startYear}/dashboard`}>

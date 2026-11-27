@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import i18n from 'i18next';
 
-import { CreateUserRequestDto, UpdateUserRequestDto, UserRequest } from '../../../shared/api';
+import { CreateUserRequestDto, UpdateUserRequestDto, UserRequestResponse } from '../../../shared/api';
 import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
 import {
   createUserRequest,
@@ -20,7 +20,7 @@ export function useUserRequests(studentOnSchoolYearId: number | undefined) {
 }
 
 /** Requests of a user's school year, split into those tied to one activity and those that are not. */
-export function splitRequests(requests: UserRequest[] | undefined) {
+export function splitRequests(requests: UserRequestResponse[] | undefined) {
   const all = requests ?? [];
   return {
     userRequests: all.filter((request) => !request.studentOnActivityId),

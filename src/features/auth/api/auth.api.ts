@@ -1,11 +1,10 @@
-import { client, type LoginDto, type LoginResponseDto, queryRoots, request, type User } from '../../../shared/api';
+import { client, type LoginDto, queryRoots, request } from '../../../shared/api';
 
 export const authKeys = {
   all: [queryRoots.auth] as const,
   me: () => [...authKeys.all, 'me'] as const,
 };
 
-export const login = (credentials: LoginDto) =>
-  request<LoginResponseDto>(client.auth.authControllerLoginJwt(credentials));
+export const login = (credentials: LoginDto) => request(client.auth.authControllerLoginJwt(credentials));
 
-export const getMe = () => request<User>(client.users.usersControllerMe());
+export const getMe = () => request(client.users.usersControllerMe());

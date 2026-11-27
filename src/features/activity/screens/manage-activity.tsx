@@ -27,7 +27,6 @@ export function ManageActivity() {
 
   const formik = useFormik({
     initialValues: {
-      id: activity?.id ?? 0,
       activityName: activity?.activityName ?? '',
       activityPrice: activity?.activityPrice ?? 0,
       projectAssociateId: Number(projectAssociateId ?? 0),

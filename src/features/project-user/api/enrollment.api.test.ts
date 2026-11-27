@@ -26,9 +26,14 @@ describe('getEnrollment', () => {
     await expect(getEnrollment(1, 2)).resolves.toBeNull();
   });
 
-  it('asks for the school year and the user, in the order the generated client expects', async () => {
+  it('asks for the user and the school year', async () => {
     respondWith('');
     await getEnrollment(10, 20);
-    expect(client.studentOnSchoolYear.studentOnSchoolYearControllerFindAll).toHaveBeenCalledWith(20, 10);
+    expect(client.studentOnSchoolYear.studentOnSchoolYearControllerFindAll).toHaveBeenCalledWith(
+      undefined,
+      undefined,
+      10,
+      20,
+    );
   });
 });

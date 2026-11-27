@@ -34,7 +34,6 @@ export const ManageProjectAssociate = () => {
 
   const formik = useFormik({
     initialValues: {
-      id: projectAssociate?.id ?? 0,
       clubName: projectAssociate?.clubName ?? '',
       email: projectAssociate?.email ?? '',
       mobilePhone: projectAssociate?.mobilePhone ?? '',

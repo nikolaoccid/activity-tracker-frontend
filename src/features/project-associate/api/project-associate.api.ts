@@ -1,8 +1,6 @@
 import {
   client,
   type CreateProjectAssociateDto,
-  type Paginated,
-  type ProjectAssociate,
   queryRoots,
   request,
   type UpdateProjectAssociateDto,
@@ -16,15 +14,13 @@ export const projectAssociateKeys = {
 };
 
 export const getProjectAssociates = (page: number, query: string) =>
-  request<Paginated<ProjectAssociate>>(
-    client.projectAssociate.projectAssociateControllerFindAll(undefined, page, query),
-  );
+  request(client.projectAssociate.projectAssociateControllerFindAll(query, page));
 
 export const getProjectAssociate = (id: number) =>
-  request<ProjectAssociate>(client.projectAssociate.projectAssociateControllerFindOne(id.toString()));
+  request(client.projectAssociate.projectAssociateControllerFindOne(id));
 
 export const createProjectAssociate = (associate: CreateProjectAssociateDto) =>
-  request<ProjectAssociate>(client.projectAssociate.projectAssociateControllerCreate(associate));
+  request(client.projectAssociate.projectAssociateControllerCreate(associate));
 
 export const updateProjectAssociate = (id: number, associate: UpdateProjectAssociateDto) =>
-  request<ProjectAssociate>(client.projectAssociate.projectAssociateControllerUpdate(id.toString(), associate));
+  request(client.projectAssociate.projectAssociateControllerUpdate(id, associate));

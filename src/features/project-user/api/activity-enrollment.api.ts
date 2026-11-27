@@ -3,7 +3,6 @@ import {
   type CreateStudentOnActivityDto,
   queryRoots,
   request,
-  type StudentOnActivity,
   type UpdateStudentOnActivityDto,
 } from '../../../shared/api';
 
@@ -14,7 +13,7 @@ export const activityEnrollmentKeys = {
 };
 
 export const getActivityEnrollments = (studentOnSchoolYearId: number) =>
-  request<StudentOnActivity[]>(client.studentOnActivity.studentOnActivityControllerFindAll(studentOnSchoolYearId));
+  request(client.studentOnActivity.studentOnActivityControllerFindAll(100, undefined, studentOnSchoolYearId));
 
 /** The OpenAPI document marks `unenrollmentDate` as required, but a new enrollment has none. */
 export type NewActivityEnrollment = Omit<CreateStudentOnActivityDto, 'unenrollmentDate'> & {
@@ -22,12 +21,10 @@ export type NewActivityEnrollment = Omit<CreateStudentOnActivityDto, 'unenrollme
 };
 
 export const createActivityEnrollment = (enrollment: NewActivityEnrollment) =>
-  request<StudentOnActivity>(
-    client.studentOnActivity.studentOnActivityControllerCreate(enrollment as CreateStudentOnActivityDto),
-  );
+  request(client.studentOnActivity.studentOnActivityControllerCreate(enrollment as CreateStudentOnActivityDto));
 
 export const updateActivityEnrollment = (id: number, enrollment: UpdateStudentOnActivityDto) =>
-  request<StudentOnActivity>(client.studentOnActivity.studentOnActivityControllerUpdate(id.toString(), enrollment));
+  request(client.studentOnActivity.studentOnActivityControllerUpdate(id, enrollment));
 
 export const deleteActivityEnrollment = (id: number) =>
-  request<void>(client.studentOnActivity.studentOnActivityControllerRemove(id.toString()));
+  request(client.studentOnActivity.studentOnActivityControllerRemove(id));

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import i18n from 'i18next';
 
-import { CreateStudentOnSchoolYearDto, queryRoots, StudentOnSchoolYear } from '../../../shared/api';
+import { CreateStudentOnSchoolYearDto, queryRoots, StudentOnSchoolYearResponse } from '../../../shared/api';
 import { toastError, toastSuccess } from '../../../shared/utils/toast.ts';
 import { createEnrollment, enrollmentKeys, getEnrollment, updateEnrollment } from '../api/enrollment.api.ts';
 import { projectUserKeys } from '../api/project-user.api.ts';
@@ -31,7 +31,7 @@ export type EnrollmentForm = Pick<CreateStudentOnSchoolYearDto, 'sourceSystem' |
 export function useEnrollUser(userId: number, schoolYearId: number) {
   const invalidate = useInvalidateEnrollmentData();
   return useMutation({
-    mutationFn: ({ existing, form }: { existing?: StudentOnSchoolYear | null; form: EnrollmentForm }) =>
+    mutationFn: ({ existing, form }: { existing?: StudentOnSchoolYearResponse | null; form: EnrollmentForm }) =>
       existing
         ? updateEnrollment(existing.id, { id: existing.id, status: 'active', ...form })
         : createEnrollment({ userId, schoolYearId, status: 'active', ...form }),
@@ -47,7 +47,7 @@ export function useEnrollUser(userId: number, schoolYearId: number) {
 export function useUnenrollUser() {
   const invalidate = useInvalidateEnrollmentData();
   return useMutation({
-    mutationFn: (enrollment: StudentOnSchoolYear) =>
+    mutationFn: (enrollment: StudentOnSchoolYearResponse) =>
       updateEnrollment(enrollment.id, { id: enrollment.id, status: 'inactive' }),
     onSuccess: async () => {
       await invalidate();

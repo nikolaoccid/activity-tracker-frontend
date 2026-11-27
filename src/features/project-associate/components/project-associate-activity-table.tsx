@@ -4,18 +4,18 @@ import { MdDelete } from 'react-icons/md';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
-import { Activity } from '../../../shared/api';
+import { AssociateActivityResponse } from '../../../shared/api';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { useDeleteActivity } from '../../activity';
 
-export function ProjectAssociateActivityTable({ activities }: { activities: Activity[] | undefined }) {
+export function ProjectAssociateActivityTable({ activities }: { activities: AssociateActivityResponse[] | undefined }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { startYear, projectAssociateId } = useParams();
   const { mutate: deleteActivity } = useDeleteActivity();
-  const onRowClick = (activity: Activity) =>
+  const onRowClick = (activity: AssociateActivityResponse) =>
     navigate(`/${startYear}/project-associates/${projectAssociateId}/activities/${activity?.id}/edit`);
 
   if (!activities) {
@@ -41,7 +41,6 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Acti
                 />
               </Icon>
               <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
-              <TableData onClick={() => onRowClick(activity)}>{activity?.projectAssociate?.clubName}</TableData>
               <TableData onClick={() => onRowClick(activity)}>
                 {activity.activityPrice > 0 ? activity.activityPrice + 'EUR' : t('Free')}
               </TableData>

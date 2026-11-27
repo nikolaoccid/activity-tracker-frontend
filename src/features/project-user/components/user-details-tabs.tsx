@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ProjectUser, StudentOnSchoolYear } from '../../../shared/api';
+import { ProjectUserResponse, StudentOnSchoolYearResponse } from '../../../shared/api';
 import { Button } from '../../../shared/ui/common-styles.ts';
 import { Label, ProfileItem, Section, Value } from '../../../shared/ui/profile.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
@@ -38,9 +38,9 @@ const ButtonContainer = styled.div`
 `;
 
 interface UserDetailsTabsProps {
-  user: ProjectUser;
+  user: ProjectUserResponse;
   /** `null` when the user is not enrolled in the selected school year. */
-  enrollment: StudentOnSchoolYear | null | undefined;
+  enrollment: StudentOnSchoolYearResponse | null | undefined;
   onEnroll: () => void;
   onUnenroll: () => void;
 }

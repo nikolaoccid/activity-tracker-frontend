@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Activity Tracker backend
- * Backend application for Activity Tracker
+ * Activity Tracker API
+ * Activities, attendance and statistics per school year
  *
  * The version of the OpenAPI document: 1.0
  * 

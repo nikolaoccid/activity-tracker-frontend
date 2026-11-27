@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SchoolYear } from '../../../shared/api';
+import { SchoolYearResponse } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
 import { getSchoolYear } from '../../school-year/api/school-year.api.ts';
 import { UserListItem } from '../api/project-user.api.ts';
@@ -50,7 +50,7 @@ function renderTable() {
 
 describe('UsersTable', () => {
   beforeEach(() => {
-    vi.mocked(getSchoolYear).mockResolvedValue({ id: 1, startYear: 2025, endYear: 2026 } as SchoolYear);
+    vi.mocked(getSchoolYear).mockResolvedValue({ id: 1, startYear: 2025, endYear: 2026 } as SchoolYearResponse);
   });
 
   it('shows the child, the guardian and the formatted birth date', async () => {

@@ -69,7 +69,6 @@ export const ManageProjectUserView = () => {
 
   const formik = useFormik({
     initialValues: {
-      id: projectUser?.id ?? 0,
       oib: projectUser?.oib ?? '',
       gender: projectUser?.gender ?? 'male',
       guardianName: projectUser?.guardianName ?? '',

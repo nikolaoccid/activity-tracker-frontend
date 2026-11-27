@@ -1,11 +1,11 @@
 import {
   client,
   type CreateProjectUserDto,
-  type Paginated,
-  type ProjectUser,
+  type EnrolledUserResponse,
+  type PageMeta,
+  type ProjectUserWithEnrolmentsResponse,
   queryRoots,
   request,
-  type StudentOnSchoolYear,
   type UpdateProjectUserDto,
 } from '../../../shared/api';
 
@@ -16,8 +16,8 @@ export const projectUserKeys = {
   detail: (id: number) => [...projectUserKeys.all, 'detail', id] as const,
 };
 
-/** A user row as listed; `schoolYearStatus` is present when the list is "enrolled on the school year". */
-export type UserListItem = ProjectUser & { schoolYearStatus?: StudentOnSchoolYear['status'] };
+/** A user row as listed: the plain list carries each user's enrolments, the "enrolled" list the status for the year. */
+export type UserListItem = ProjectUserWithEnrolmentsResponse | EnrolledUserResponse;
 
 export interface UserListFilter {
   page: number;
@@ -29,28 +29,25 @@ export interface UserListFilter {
 
 export function getUsers({ page, query, scope, schoolYearId }: UserListFilter) {
   if (scope === 'enrolled') {
-    return request<Paginated<UserListItem>>(
+    return request<{ items: UserListItem[]; meta: PageMeta }>(
       client.studentOnSchoolYear.studentOnSchoolYearControllerFindUsersBySchoolYear(
-        schoolYearId.toString(),
-        'dateOfEnrollment',
-        undefined,
-        page,
-        'active',
+        schoolYearId,
         query,
+        page,
         undefined,
+        'active',
+        'dateOfEnrollment',
       ),
     );
   }
-  return request<Paginated<UserListItem>>(
-    client.projectUser.projectUserControllerFindAll(schoolYearId, undefined, page, query),
+  return request<{ items: UserListItem[]; meta: PageMeta }>(
+    client.projectUser.projectUserControllerFindAll(query, page, undefined, schoolYearId),
   );
 }
 
-export const getUser = (id: number) =>
-  request<ProjectUser>(client.projectUser.projectUserControllerFindOne(id.toString()));
+export const getUser = (id: number) => request(client.projectUser.projectUserControllerFindOne(id));
 
-export const createUser = (user: CreateProjectUserDto) =>
-  request<ProjectUser>(client.projectUser.projectUserControllerCreate(user));
+export const createUser = (user: CreateProjectUserDto) => request(client.projectUser.projectUserControllerCreate(user));
 
 export const updateUser = (id: number, user: UpdateProjectUserDto) =>
-  request<ProjectUser>(client.projectUser.projectUserControllerUpdate(id.toString(), user));
+  request(client.projectUser.projectUserControllerUpdate(id, user));

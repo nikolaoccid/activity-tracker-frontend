@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * Activity Tracker backend
- * Backend application for Activity Tracker
+ * Activity Tracker API
+ * Activities, attendance and statistics per school year
  *
  * The version of the OpenAPI document: 1.0
  * 
@@ -26,84 +26,142 @@ import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError } from './base';
 /**
  * 
  * @export
- * @interface Activity
+ * @interface ActivityDetailResponse
  */
-export interface Activity {
+export interface ActivityDetailResponse {
+    /**
+     * 
+     * @type {ProjectAssociateResponse}
+     * @memberof ActivityDetailResponse
+     */
+    'projectAssociate': ProjectAssociateResponse;
+    /**
+     * 
+     * @type {SchoolYearResponse}
+     * @memberof ActivityDetailResponse
+     */
+    'schoolYear': SchoolYearResponse;
     /**
      * 
      * @type {number}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'id': number;
     /**
      * 
      * @type {string}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'activityName': string;
     /**
      * 
      * @type {number}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'activityPrice': number;
     /**
      * 
      * @type {string}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
-    'activityStatus': ActivityActivityStatusEnum;
-    /**
-     * 
-     * @type {ProjectAssociate}
-     * @memberof Activity
-     */
-    'projectAssociate': ProjectAssociate;
+    'activityStatus': ActivityDetailResponseActivityStatusEnum;
     /**
      * 
      * @type {number}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'projectAssociateId': number;
     /**
      * 
-     * @type {Array<StudentOnActivity>}
-     * @memberof Activity
-     */
-    'studentOnActivity': Array<StudentOnActivity>;
-    /**
-     * 
-     * @type {SchoolYear}
-     * @memberof Activity
-     */
-    'schoolYear': SchoolYear;
-    /**
-     * 
      * @type {number}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'schoolYearId': number;
     /**
      * 
      * @type {string}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof Activity
+     * @memberof ActivityDetailResponse
      */
     'updatedAt': string;
 }
 
-export const ActivityActivityStatusEnum = {
+export const ActivityDetailResponseActivityStatusEnum = {
     Active: 'active',
     Inactive: 'inactive',
     Pending: 'pending'
 } as const;
 
-export type ActivityActivityStatusEnum = typeof ActivityActivityStatusEnum[keyof typeof ActivityActivityStatusEnum];
+export type ActivityDetailResponseActivityStatusEnum = typeof ActivityDetailResponseActivityStatusEnum[keyof typeof ActivityDetailResponseActivityStatusEnum];
+
+/**
+ * 
+ * @export
+ * @interface ActivityResponse
+ */
+export interface ActivityResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ActivityResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActivityResponse
+     */
+    'activityName': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof ActivityResponse
+     */
+    'activityPrice': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActivityResponse
+     */
+    'activityStatus': ActivityResponseActivityStatusEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof ActivityResponse
+     */
+    'projectAssociateId': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ActivityResponse
+     */
+    'schoolYearId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActivityResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ActivityResponse
+     */
+    'updatedAt': string;
+}
+
+export const ActivityResponseActivityStatusEnum = {
+    Active: 'active',
+    Inactive: 'inactive',
+    Pending: 'pending'
+} as const;
+
+export type ActivityResponseActivityStatusEnum = typeof ActivityResponseActivityStatusEnum[keyof typeof ActivityResponseActivityStatusEnum];
 
 /**
  * 
@@ -139,40 +197,128 @@ export interface AgeGroups {
 /**
  * 
  * @export
- * @interface Category
+ * @interface AssociateActivityResponse
  */
-export interface Category {
+export interface AssociateActivityResponse {
     /**
      * 
      * @type {number}
-     * @memberof Category
+     * @memberof AssociateActivityResponse
      */
     'id': number;
     /**
      * 
      * @type {string}
-     * @memberof Category
+     * @memberof AssociateActivityResponse
      */
-    'categoryName': string;
+    'activityName': string;
     /**
      * 
-     * @type {Array<ProjectAssociate>}
-     * @memberof Category
+     * @type {number}
+     * @memberof AssociateActivityResponse
      */
-    'projectAssociate': Array<ProjectAssociate>;
+    'activityPrice': number;
     /**
      * 
      * @type {string}
-     * @memberof Category
+     * @memberof AssociateActivityResponse
+     */
+    'activityStatus': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AssociateActivityResponse
+     */
+    'projectAssociateId': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof AssociateActivityResponse
+     */
+    'schoolYearId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AssociateActivityResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof Category
+     * @memberof AssociateActivityResponse
      */
     'updatedAt': string;
 }
+/**
+ * 
+ * @export
+ * @interface AttendedActivityResponse
+ */
+export interface AttendedActivityResponse {
+    /**
+     * 
+     * @type {ProjectAssociateResponse}
+     * @memberof AttendedActivityResponse
+     */
+    'projectAssociate': ProjectAssociateResponse;
+    /**
+     * 
+     * @type {number}
+     * @memberof AttendedActivityResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AttendedActivityResponse
+     */
+    'activityName': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof AttendedActivityResponse
+     */
+    'activityPrice': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AttendedActivityResponse
+     */
+    'activityStatus': AttendedActivityResponseActivityStatusEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof AttendedActivityResponse
+     */
+    'projectAssociateId': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof AttendedActivityResponse
+     */
+    'schoolYearId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof AttendedActivityResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AttendedActivityResponse
+     */
+    'updatedAt': string;
+}
+
+export const AttendedActivityResponseActivityStatusEnum = {
+    Active: 'active',
+    Inactive: 'inactive',
+    Pending: 'pending'
+} as const;
+
+export type AttendedActivityResponseActivityStatusEnum = typeof AttendedActivityResponseActivityStatusEnum[keyof typeof AttendedActivityResponseActivityStatusEnum];
+
 /**
  * 
  * @export
@@ -185,6 +331,56 @@ export interface CategoryDto {
      * @memberof CategoryDto
      */
     'categoryName': string;
+}
+/**
+ * 
+ * @export
+ * @interface CategoryPage
+ */
+export interface CategoryPage {
+    /**
+     * 
+     * @type {Array<CategoryResponse>}
+     * @memberof CategoryPage
+     */
+    'items': Array<CategoryResponse>;
+    /**
+     * 
+     * @type {PageMeta}
+     * @memberof CategoryPage
+     */
+    'meta': PageMeta;
+}
+/**
+ * 
+ * @export
+ * @interface CategoryResponse
+ */
+export interface CategoryResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof CategoryResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof CategoryResponse
+     */
+    'categoryName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CategoryResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CategoryResponse
+     */
+    'updatedAt': string;
 }
 /**
  * 
@@ -418,13 +614,13 @@ export interface CreateStudentOnActivityDto {
      * @type {string}
      * @memberof CreateStudentOnActivityDto
      */
-    'enrollmentDate': string;
+    'enrollmentDate'?: string;
     /**
      * 
      * @type {string}
      * @memberof CreateStudentOnActivityDto
      */
-    'unenrollmentDate': string;
+    'unenrollmentDate'?: string;
 }
 
 export const CreateStudentOnActivityDtoActivityStatusEnum = {
@@ -476,7 +672,7 @@ export interface CreateStudentOnSchoolYearDto {
      * @type {string}
      * @memberof CreateStudentOnSchoolYearDto
      */
-    'dateOfEnrollment': string;
+    'dateOfEnrollment'?: string;
 }
 
 export const CreateStudentOnSchoolYearDtoStatusEnum = {
@@ -578,7 +774,7 @@ export interface CreateUserRequestDto {
      * @type {number}
      * @memberof CreateUserRequestDto
      */
-    'studentOnSchoolYearId'?: number;
+    'studentOnSchoolYearId': number;
     /**
      * 
      * @type {number}
@@ -601,6 +797,251 @@ export const CreateUserRequestDtoUserRequestCategoryEnum = {
 
 export type CreateUserRequestDtoUserRequestCategoryEnum = typeof CreateUserRequestDtoUserRequestCategoryEnum[keyof typeof CreateUserRequestDtoUserRequestCategoryEnum];
 
+/**
+ * 
+ * @export
+ * @interface EnrolledUserResponse
+ */
+export interface EnrolledUserResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof EnrolledUserResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'oib': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'gender': EnrolledUserResponseGenderEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'guardianName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'guardianSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'childName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'childSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'dateOfBirth': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'address': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'city': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'school': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'mobilePhone': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'updatedAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof EnrolledUserResponse
+     */
+    'schoolYearStatus': EnrolledUserResponseSchoolYearStatusEnum;
+}
+
+export const EnrolledUserResponseGenderEnum = {
+    Male: 'male',
+    Female: 'female'
+} as const;
+
+export type EnrolledUserResponseGenderEnum = typeof EnrolledUserResponseGenderEnum[keyof typeof EnrolledUserResponseGenderEnum];
+export const EnrolledUserResponseSchoolYearStatusEnum = {
+    Active: 'active',
+    Inactive: 'inactive',
+    Pending: 'pending'
+} as const;
+
+export type EnrolledUserResponseSchoolYearStatusEnum = typeof EnrolledUserResponseSchoolYearStatusEnum[keyof typeof EnrolledUserResponseSchoolYearStatusEnum];
+
+/**
+ * 
+ * @export
+ * @interface EnrolledUsersPage
+ */
+export interface EnrolledUsersPage {
+    /**
+     * 
+     * @type {Array<EnrolledUserResponse>}
+     * @memberof EnrolledUsersPage
+     */
+    'items': Array<EnrolledUserResponse>;
+    /**
+     * 
+     * @type {PageMeta}
+     * @memberof EnrolledUsersPage
+     */
+    'meta': PageMeta;
+}
+/**
+ * 
+ * @export
+ * @interface ErrorResponse
+ */
+export interface ErrorResponse {
+    /**
+     * 
+     * @type {string}
+     * @memberof ErrorResponse
+     */
+    'code': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ErrorResponse
+     */
+    'message': string;
+    /**
+     * 
+     * @type {Array<string>}
+     * @memberof ErrorResponse
+     */
+    'details'?: Array<string>;
+    /**
+     * 
+     * @type {string}
+     * @memberof ErrorResponse
+     */
+    'requestId': string;
+}
+/**
+ * 
+ * @export
+ * @interface HealthControllerReady200Response
+ */
+export interface HealthControllerReady200Response {
+    /**
+     * 
+     * @type {string}
+     * @memberof HealthControllerReady200Response
+     */
+    'status'?: string;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady200Response
+     */
+    'info'?: { [key: string]: HealthControllerReady200ResponseInfoValue; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady200Response
+     */
+    'error'?: { [key: string]: HealthControllerReady200ResponseInfoValue; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady200Response
+     */
+    'details'?: { [key: string]: HealthControllerReady200ResponseInfoValue; };
+}
+/**
+ * 
+ * @export
+ * @interface HealthControllerReady200ResponseInfoValue
+ */
+export interface HealthControllerReady200ResponseInfoValue {
+    [key: string]: string | any;
+
+    /**
+     * 
+     * @type {string}
+     * @memberof HealthControllerReady200ResponseInfoValue
+     */
+    'status'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface HealthControllerReady503Response
+ */
+export interface HealthControllerReady503Response {
+    /**
+     * 
+     * @type {string}
+     * @memberof HealthControllerReady503Response
+     */
+    'status'?: string;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady503Response
+     */
+    'info'?: { [key: string]: HealthControllerReady200ResponseInfoValue; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady503Response
+     */
+    'error'?: { [key: string]: HealthControllerReady200ResponseInfoValue; } | null;
+    /**
+     * 
+     * @type {{ [key: string]: HealthControllerReady200ResponseInfoValue; }}
+     * @memberof HealthControllerReady503Response
+     */
+    'details'?: { [key: string]: HealthControllerReady200ResponseInfoValue; };
+}
 /**
  * 
  * @export
@@ -636,96 +1077,234 @@ export interface LoginResponseDto {
 /**
  * 
  * @export
- * @interface ProjectAssociate
+ * @interface PageMeta
  */
-export interface ProjectAssociate {
+export interface PageMeta {
     /**
      * 
      * @type {number}
-     * @memberof ProjectAssociate
+     * @memberof PageMeta
+     */
+    'totalItems': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof PageMeta
+     */
+    'itemCount': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof PageMeta
+     */
+    'itemsPerPage': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof PageMeta
+     */
+    'totalPages': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof PageMeta
+     */
+    'currentPage': number;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectAssociateDetailResponse
+ */
+export interface ProjectAssociateDetailResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectAssociateDetailResponse
      */
     'id': number;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'clubName': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'email': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'mobilePhone': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'contactPerson': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'address': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'city': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
-    'projectAssociateStatus': ProjectAssociateProjectAssociateStatusEnum;
-    /**
-     * 
-     * @type {Category}
-     * @memberof ProjectAssociate
-     */
-    'category': Category;
+    'projectAssociateStatus': ProjectAssociateDetailResponseProjectAssociateStatusEnum;
     /**
      * 
      * @type {number}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'categoryId': number;
     /**
      * 
-     * @type {Array<Activity>}
-     * @memberof ProjectAssociate
-     */
-    'activity': Array<Activity>;
-    /**
-     * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectAssociate
+     * @memberof ProjectAssociateDetailResponse
      */
     'updatedAt': string;
+    /**
+     * 
+     * @type {CategoryResponse}
+     * @memberof ProjectAssociateDetailResponse
+     */
+    'category': CategoryResponse;
+    /**
+     * 
+     * @type {Array<AssociateActivityResponse>}
+     * @memberof ProjectAssociateDetailResponse
+     */
+    'activity': Array<AssociateActivityResponse>;
 }
 
-export const ProjectAssociateProjectAssociateStatusEnum = {
+export const ProjectAssociateDetailResponseProjectAssociateStatusEnum = {
     Active: 'active',
     Pending: 'pending',
     Inactive: 'inactive'
 } as const;
 
-export type ProjectAssociateProjectAssociateStatusEnum = typeof ProjectAssociateProjectAssociateStatusEnum[keyof typeof ProjectAssociateProjectAssociateStatusEnum];
+export type ProjectAssociateDetailResponseProjectAssociateStatusEnum = typeof ProjectAssociateDetailResponseProjectAssociateStatusEnum[keyof typeof ProjectAssociateDetailResponseProjectAssociateStatusEnum];
+
+/**
+ * 
+ * @export
+ * @interface ProjectAssociatePage
+ */
+export interface ProjectAssociatePage {
+    /**
+     * 
+     * @type {Array<ProjectAssociateResponse>}
+     * @memberof ProjectAssociatePage
+     */
+    'items': Array<ProjectAssociateResponse>;
+    /**
+     * 
+     * @type {PageMeta}
+     * @memberof ProjectAssociatePage
+     */
+    'meta': PageMeta;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectAssociateResponse
+ */
+export interface ProjectAssociateResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectAssociateResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'clubName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'mobilePhone': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'contactPerson': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'address': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'city': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'projectAssociateStatus': ProjectAssociateResponseProjectAssociateStatusEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectAssociateResponse
+     */
+    'categoryId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectAssociateResponse
+     */
+    'updatedAt': string;
+}
+
+export const ProjectAssociateResponseProjectAssociateStatusEnum = {
+    Active: 'active',
+    Pending: 'pending',
+    Inactive: 'inactive'
+} as const;
+
+export type ProjectAssociateResponseProjectAssociateStatusEnum = typeof ProjectAssociateResponseProjectAssociateStatusEnum[keyof typeof ProjectAssociateResponseProjectAssociateStatusEnum];
 
 /**
  * 
@@ -785,113 +1364,187 @@ export interface ProjectAssociatesStatisticsResponse {
 /**
  * 
  * @export
- * @interface ProjectUser
+ * @interface ProjectUserEnrolmentResponse
  */
-export interface ProjectUser {
+export interface ProjectUserEnrolmentResponse {
     /**
      * 
      * @type {number}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
     'id': number;
     /**
      * 
-     * @type {string}
-     * @memberof ProjectUser
+     * @type {number}
+     * @memberof ProjectUserEnrolmentResponse
      */
-    'oib': string;
+    'userId': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectUserEnrolmentResponse
+     */
+    'schoolYearId': number;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
-    'gender': ProjectUserGenderEnum;
+    'status': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
-    'guardianName': string;
+    'sourceSystem': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
-    'guardianSurname': string;
+    'protectionType': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
-    'childName': string;
+    'dateOfEnrollment': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
-     */
-    'childSurname': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'dateOfBirth': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'address': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'city': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'school': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'mobilePhone': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
-     */
-    'email': string;
-    /**
-     * 
-     * @type {Array<StudentOnSchoolYear>}
-     * @memberof ProjectUser
-     */
-    'studentOnSchoolYear': Array<StudentOnSchoolYear>;
-    /**
-     * 
-     * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof ProjectUser
+     * @memberof ProjectUserEnrolmentResponse
+     */
+    'updatedAt': string;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectUserPage
+ */
+export interface ProjectUserPage {
+    /**
+     * 
+     * @type {Array<ProjectUserWithEnrolmentsResponse>}
+     * @memberof ProjectUserPage
+     */
+    'items': Array<ProjectUserWithEnrolmentsResponse>;
+    /**
+     * 
+     * @type {PageMeta}
+     * @memberof ProjectUserPage
+     */
+    'meta': PageMeta;
+}
+/**
+ * 
+ * @export
+ * @interface ProjectUserResponse
+ */
+export interface ProjectUserResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectUserResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'oib': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'gender': ProjectUserResponseGenderEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'guardianName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'guardianSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'childName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'childSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'dateOfBirth': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'address': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'city': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'school': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'mobilePhone': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserResponse
      */
     'updatedAt': string;
 }
 
-export const ProjectUserGenderEnum = {
+export const ProjectUserResponseGenderEnum = {
     Male: 'male',
     Female: 'female'
 } as const;
 
-export type ProjectUserGenderEnum = typeof ProjectUserGenderEnum[keyof typeof ProjectUserGenderEnum];
+export type ProjectUserResponseGenderEnum = typeof ProjectUserResponseGenderEnum[keyof typeof ProjectUserResponseGenderEnum];
 
 /**
  * 
@@ -1011,6 +1664,117 @@ export interface ProjectUserStatisticsResponse {
 /**
  * 
  * @export
+ * @interface ProjectUserWithEnrolmentsResponse
+ */
+export interface ProjectUserWithEnrolmentsResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'oib': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'gender': ProjectUserWithEnrolmentsResponseGenderEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'guardianName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'guardianSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'childName': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'childSurname': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'dateOfBirth': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'address': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'city': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'school': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'mobilePhone': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'updatedAt': string;
+    /**
+     * 
+     * @type {Array<ProjectUserEnrolmentResponse>}
+     * @memberof ProjectUserWithEnrolmentsResponse
+     */
+    'studentOnSchoolYear': Array<ProjectUserEnrolmentResponse>;
+}
+
+export const ProjectUserWithEnrolmentsResponseGenderEnum = {
+    Male: 'male',
+    Female: 'female'
+} as const;
+
+export type ProjectUserWithEnrolmentsResponseGenderEnum = typeof ProjectUserWithEnrolmentsResponseGenderEnum[keyof typeof ProjectUserWithEnrolmentsResponseGenderEnum];
+
+/**
+ * 
+ * @export
  * @interface ProtectionTypes
  */
 export interface ProtectionTypes {
@@ -1036,55 +1800,6 @@ export interface ProtectionTypes {
 /**
  * 
  * @export
- * @interface SchoolYear
- */
-export interface SchoolYear {
-    /**
-     * 
-     * @type {number}
-     * @memberof SchoolYear
-     */
-    'id': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof SchoolYear
-     */
-    'startYear': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof SchoolYear
-     */
-    'endYear': number;
-    /**
-     * 
-     * @type {Array<StudentOnSchoolYear>}
-     * @memberof SchoolYear
-     */
-    'studentOnSchoolYear': Array<StudentOnSchoolYear>;
-    /**
-     * 
-     * @type {Array<Activity>}
-     * @memberof SchoolYear
-     */
-    'activity': Array<Activity>;
-    /**
-     * 
-     * @type {string}
-     * @memberof SchoolYear
-     */
-    'createdAt': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof SchoolYear
-     */
-    'updatedAt': string;
-}
-/**
- * 
- * @export
  * @interface SchoolYearDto
  */
 export interface SchoolYearDto {
@@ -1100,6 +1815,62 @@ export interface SchoolYearDto {
      * @memberof SchoolYearDto
      */
     'endYear': number;
+}
+/**
+ * 
+ * @export
+ * @interface SchoolYearPage
+ */
+export interface SchoolYearPage {
+    /**
+     * 
+     * @type {Array<SchoolYearResponse>}
+     * @memberof SchoolYearPage
+     */
+    'items': Array<SchoolYearResponse>;
+    /**
+     * 
+     * @type {PageMeta}
+     * @memberof SchoolYearPage
+     */
+    'meta': PageMeta;
+}
+/**
+ * 
+ * @export
+ * @interface SchoolYearResponse
+ */
+export interface SchoolYearResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof SchoolYearResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof SchoolYearResponse
+     */
+    'startYear': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof SchoolYearResponse
+     */
+    'endYear': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof SchoolYearResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof SchoolYearResponse
+     */
+    'updatedAt': string;
 }
 /**
  * 
@@ -1123,197 +1894,237 @@ export interface SourceSystems {
 /**
  * 
  * @export
- * @interface StudentOnActivity
+ * @interface StudentOnActivityDetailResponse
  */
-export interface StudentOnActivity {
+export interface StudentOnActivityDetailResponse {
     /**
      * 
      * @type {number}
-     * @memberof StudentOnActivity
+     * @memberof StudentOnActivityDetailResponse
      */
     'id': number;
     /**
      * 
-     * @type {string}
-     * @memberof StudentOnActivity
-     */
-    'activityStatus': StudentOnActivityActivityStatusEnum;
-    /**
-     * 
-     * @type {StudentOnSchoolYear}
-     * @memberof StudentOnActivity
-     */
-    'studentOnSchoolYear': StudentOnSchoolYear;
-    /**
-     * 
      * @type {number}
-     * @memberof StudentOnActivity
-     */
-    'studentOnSchoolYearId': number;
-    /**
-     * 
-     * @type {string}
-     * @memberof StudentOnActivity
-     */
-    'enrollmentDate': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof StudentOnActivity
-     */
-    'unenrollmentDate': string;
-    /**
-     * 
-     * @type {Activity}
-     * @memberof StudentOnActivity
-     */
-    'activity': Activity;
-    /**
-     * 
-     * @type {number}
-     * @memberof StudentOnActivity
+     * @memberof StudentOnActivityDetailResponse
      */
     'activityId': number;
     /**
      * 
      * @type {number}
-     * @memberof StudentOnActivity
+     * @memberof StudentOnActivityDetailResponse
+     */
+    'studentOnSchoolYearId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityDetailResponse
+     */
+    'activityStatus': StudentOnActivityDetailResponseActivityStatusEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof StudentOnActivityDetailResponse
      */
     'actualActivityCost': number;
     /**
      * 
-     * @type {Array<UserRequest>}
-     * @memberof StudentOnActivity
+     * @type {string}
+     * @memberof StudentOnActivityDetailResponse
      */
-    'userRequests': Array<UserRequest>;
+    'enrollmentDate': string | null;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnActivity
+     * @memberof StudentOnActivityDetailResponse
+     */
+    'unenrollmentDate': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityDetailResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnActivity
+     * @memberof StudentOnActivityDetailResponse
      */
     'updatedAt': string;
+    /**
+     * 
+     * @type {AttendedActivityResponse}
+     * @memberof StudentOnActivityDetailResponse
+     */
+    'activity': AttendedActivityResponse;
+    /**
+     * 
+     * @type {StudentOnSchoolYearResponse}
+     * @memberof StudentOnActivityDetailResponse
+     */
+    'studentOnSchoolYear': StudentOnSchoolYearResponse;
 }
 
-export const StudentOnActivityActivityStatusEnum = {
+export const StudentOnActivityDetailResponseActivityStatusEnum = {
     Active: 'active',
     Inactive: 'inactive',
     Pending: 'pending'
 } as const;
 
-export type StudentOnActivityActivityStatusEnum = typeof StudentOnActivityActivityStatusEnum[keyof typeof StudentOnActivityActivityStatusEnum];
+export type StudentOnActivityDetailResponseActivityStatusEnum = typeof StudentOnActivityDetailResponseActivityStatusEnum[keyof typeof StudentOnActivityDetailResponseActivityStatusEnum];
 
 /**
  * 
  * @export
- * @interface StudentOnSchoolYear
+ * @interface StudentOnActivityResponse
  */
-export interface StudentOnSchoolYear {
+export interface StudentOnActivityResponse {
     /**
      * 
      * @type {number}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnActivityResponse
      */
     'id': number;
     /**
      * 
-     * @type {ProjectUser}
-     * @memberof StudentOnSchoolYear
+     * @type {number}
+     * @memberof StudentOnActivityResponse
      */
-    'user': ProjectUser;
+    'activityId': number;
     /**
      * 
      * @type {number}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnActivityResponse
+     */
+    'studentOnSchoolYearId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityResponse
+     */
+    'activityStatus': StudentOnActivityResponseActivityStatusEnum;
+    /**
+     * 
+     * @type {number}
+     * @memberof StudentOnActivityResponse
+     */
+    'actualActivityCost': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityResponse
+     */
+    'enrollmentDate': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityResponse
+     */
+    'unenrollmentDate': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof StudentOnActivityResponse
+     */
+    'updatedAt': string;
+}
+
+export const StudentOnActivityResponseActivityStatusEnum = {
+    Active: 'active',
+    Inactive: 'inactive',
+    Pending: 'pending'
+} as const;
+
+export type StudentOnActivityResponseActivityStatusEnum = typeof StudentOnActivityResponseActivityStatusEnum[keyof typeof StudentOnActivityResponseActivityStatusEnum];
+
+/**
+ * 
+ * @export
+ * @interface StudentOnSchoolYearResponse
+ */
+export interface StudentOnSchoolYearResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof StudentOnSchoolYearResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof StudentOnSchoolYearResponse
      */
     'userId': number;
     /**
      * 
-     * @type {SchoolYear}
-     * @memberof StudentOnSchoolYear
-     */
-    'schoolYear': SchoolYear;
-    /**
-     * 
      * @type {number}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
     'schoolYearId': number;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
-    'status': StudentOnSchoolYearStatusEnum;
+    'status': StudentOnSchoolYearResponseStatusEnum;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
-    'sourceSystem': StudentOnSchoolYearSourceSystemEnum;
+    'sourceSystem': StudentOnSchoolYearResponseSourceSystemEnum;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
-    'protectionType': StudentOnSchoolYearProtectionTypeEnum;
+    'protectionType': StudentOnSchoolYearResponseProtectionTypeEnum;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
     'dateOfEnrollment': string;
     /**
      * 
-     * @type {Array<StudentOnActivity>}
-     * @memberof StudentOnSchoolYear
-     */
-    'studentOnActivity': Array<StudentOnActivity>;
-    /**
-     * 
-     * @type {Array<UserRequest>}
-     * @memberof StudentOnSchoolYear
-     */
-    'userRequests': Array<UserRequest>;
-    /**
-     * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof StudentOnSchoolYear
+     * @memberof StudentOnSchoolYearResponse
      */
     'updatedAt': string;
 }
 
-export const StudentOnSchoolYearStatusEnum = {
+export const StudentOnSchoolYearResponseStatusEnum = {
     Active: 'active',
     Inactive: 'inactive',
     Pending: 'pending'
 } as const;
 
-export type StudentOnSchoolYearStatusEnum = typeof StudentOnSchoolYearStatusEnum[keyof typeof StudentOnSchoolYearStatusEnum];
-export const StudentOnSchoolYearSourceSystemEnum = {
+export type StudentOnSchoolYearResponseStatusEnum = typeof StudentOnSchoolYearResponseStatusEnum[keyof typeof StudentOnSchoolYearResponseStatusEnum];
+export const StudentOnSchoolYearResponseSourceSystemEnum = {
     Czss: 'czss',
     Obiteljskicentar: 'obiteljskicentar'
 } as const;
 
-export type StudentOnSchoolYearSourceSystemEnum = typeof StudentOnSchoolYearSourceSystemEnum[keyof typeof StudentOnSchoolYearSourceSystemEnum];
-export const StudentOnSchoolYearProtectionTypeEnum = {
+export type StudentOnSchoolYearResponseSourceSystemEnum = typeof StudentOnSchoolYearResponseSourceSystemEnum[keyof typeof StudentOnSchoolYearResponseSourceSystemEnum];
+export const StudentOnSchoolYearResponseProtectionTypeEnum = {
     Zmn: 'zmn',
     Preporuka: 'preporuka',
     Udomiteljstvo: 'udomiteljstvo'
 } as const;
 
-export type StudentOnSchoolYearProtectionTypeEnum = typeof StudentOnSchoolYearProtectionTypeEnum[keyof typeof StudentOnSchoolYearProtectionTypeEnum];
+export type StudentOnSchoolYearResponseProtectionTypeEnum = typeof StudentOnSchoolYearResponseProtectionTypeEnum[keyof typeof StudentOnSchoolYearResponseProtectionTypeEnum];
 
 /**
  * 
@@ -1326,7 +2137,7 @@ export interface UpdateActivityDto {
      * @type {number}
      * @memberof UpdateActivityDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {string}
@@ -1378,7 +2189,7 @@ export interface UpdateProjectAssociateDto {
      * @type {number}
      * @memberof UpdateProjectAssociateDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {string}
@@ -1448,79 +2259,79 @@ export interface UpdateProjectUserDto {
      * @type {number}
      * @memberof UpdateProjectUserDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {string}
      * @memberof UpdateProjectUserDto
      */
-    'oib': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'guardianName': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'guardianSurname': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'childName': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'childSurname': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'dateOfBirth': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'address': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'city': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'school': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'mobilePhone': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof UpdateProjectUserDto
-     */
-    'email': string;
+    'oib'?: string;
     /**
      * 
      * @type {string}
      * @memberof UpdateProjectUserDto
      */
     'gender'?: UpdateProjectUserDtoGenderEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'guardianName'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'guardianSurname'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'childName'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'childSurname'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'dateOfBirth'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'address'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'city'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'school'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'mobilePhone'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateProjectUserDto
+     */
+    'email'?: string;
 }
 
 export const UpdateProjectUserDtoGenderEnum = {
@@ -1541,7 +2352,7 @@ export interface UpdateStudentOnActivityDto {
      * @type {number}
      * @memberof UpdateStudentOnActivityDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {number}
@@ -1599,7 +2410,7 @@ export interface UpdateStudentOnSchoolYearDto {
      * @type {number}
      * @memberof UpdateStudentOnSchoolYearDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {number}
@@ -1670,7 +2481,7 @@ export interface UpdateUserRequestDto {
      * @type {number}
      * @memberof UpdateUserRequestDto
      */
-    'id': number;
+    'id'?: number;
     /**
      * 
      * @type {string}
@@ -1744,171 +2555,153 @@ export type UpdateUserRequestDtoUserRequestCategoryEnum = typeof UpdateUserReque
 /**
  * 
  * @export
- * @interface User
+ * @interface UserRequestResponse
  */
-export interface User {
+export interface UserRequestResponse {
     /**
      * 
      * @type {number}
-     * @memberof User
+     * @memberof UserRequestResponse
      */
     'id': number;
     /**
      * 
      * @type {string}
-     * @memberof User
+     * @memberof UserRequestResponse
      */
-    'email': string;
+    'userRequestStatus': UserRequestResponseUserRequestStatusEnum;
     /**
      * 
      * @type {string}
-     * @memberof User
+     * @memberof UserRequestResponse
      */
-    'passwordHash': string;
+    'userRequestCategory': UserRequestResponseUserRequestCategoryEnum;
     /**
      * 
      * @type {string}
-     * @memberof User
-     */
-    'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof User
-     */
-    'role': UserRoleEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof User
-     */
-    'createdAt': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof User
-     */
-    'updatedAt': string;
-}
-
-export const UserRoleEnum = {
-    Admin: 'admin',
-    StandardUser: 'standard-user'
-} as const;
-
-export type UserRoleEnum = typeof UserRoleEnum[keyof typeof UserRoleEnum];
-
-/**
- * 
- * @export
- * @interface UserRequest
- */
-export interface UserRequest {
-    /**
-     * 
-     * @type {string}
-     * @memberof UserRequest
-     */
-    'userRequestStatus': UserRequestUserRequestStatusEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserRequest
-     */
-    'userRequestCategory': UserRequestUserRequestCategoryEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'userRequestTitle': string;
     /**
      * 
      * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
-    'userRequestDescription': string;
+    'userRequestDescription': string | null;
     /**
      * 
      * @type {number}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
-    'userRequestQuantity': number;
+    'userRequestQuantity': number | null;
     /**
      * 
      * @type {number}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'userRequestCostPerUnit': number;
     /**
      * 
      * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'userRequestStoreInfo': string;
     /**
      * 
      * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'requestDate': string;
     /**
      * 
+     * @type {number}
+     * @memberof UserRequestResponse
+     */
+    'studentOnSchoolYearId': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof UserRequestResponse
+     */
+    'studentOnActivityId': number | null;
+    /**
+     * 
      * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'createdAt': string;
     /**
      * 
      * @type {string}
-     * @memberof UserRequest
+     * @memberof UserRequestResponse
      */
     'updatedAt': string;
-    /**
-     * 
-     * @type {StudentOnSchoolYear}
-     * @memberof UserRequest
-     */
-    'studentOnSchoolYear': StudentOnSchoolYear;
-    /**
-     * 
-     * @type {number}
-     * @memberof UserRequest
-     */
-    'studentOnSchoolYearId': number;
-    /**
-     * 
-     * @type {StudentOnActivity}
-     * @memberof UserRequest
-     */
-    'studentOnActivity': StudentOnActivity;
-    /**
-     * 
-     * @type {number}
-     * @memberof UserRequest
-     */
-    'studentOnActivityId': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof UserRequest
-     */
-    'id': number;
 }
 
-export const UserRequestUserRequestStatusEnum = {
+export const UserRequestResponseUserRequestStatusEnum = {
     Approved: 'approved',
     Rejected: 'rejected',
     Pending: 'pending'
 } as const;
 
-export type UserRequestUserRequestStatusEnum = typeof UserRequestUserRequestStatusEnum[keyof typeof UserRequestUserRequestStatusEnum];
-export const UserRequestUserRequestCategoryEnum = {
+export type UserRequestResponseUserRequestStatusEnum = typeof UserRequestResponseUserRequestStatusEnum[keyof typeof UserRequestResponseUserRequestStatusEnum];
+export const UserRequestResponseUserRequestCategoryEnum = {
     Sportsequipment: 'sportsequipment',
     Other: 'other'
 } as const;
 
-export type UserRequestUserRequestCategoryEnum = typeof UserRequestUserRequestCategoryEnum[keyof typeof UserRequestUserRequestCategoryEnum];
+export type UserRequestResponseUserRequestCategoryEnum = typeof UserRequestResponseUserRequestCategoryEnum[keyof typeof UserRequestResponseUserRequestCategoryEnum];
+
+/**
+ * 
+ * @export
+ * @interface UserResponse
+ */
+export interface UserResponse {
+    /**
+     * 
+     * @type {number}
+     * @memberof UserResponse
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof UserResponse
+     */
+    'email': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UserResponse
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UserResponse
+     */
+    'role': UserResponseRoleEnum;
+    /**
+     * 
+     * @type {string}
+     * @memberof UserResponse
+     */
+    'createdAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UserResponse
+     */
+    'updatedAt': string;
+}
+
+export const UserResponseRoleEnum = {
+    Admin: 'admin',
+    StandardUser: 'standard-user'
+} as const;
+
+export type UserResponseRoleEnum = typeof UserResponseRoleEnum[keyof typeof UserResponseRoleEnum];
 
 
 /**
@@ -1958,14 +2751,16 @@ export const ActivityApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {string} [query] 
-         * @param {number} [studentOnSchoolYearId] 
          * @param {number} [schoolYearId] 
+         * @param {number} [studentOnSchoolYearId] 
+         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerFindAll: async (activityStatus?: 'active' | 'inactive' | 'pending', query?: string, studentOnSchoolYearId?: number, schoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        activityControllerFindAll: async (limit?: number, cursor?: number, query?: string, schoolYearId?: number, studentOnSchoolYearId?: number, activityStatus?: 'active' | 'inactive' | 'pending', options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/activity`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -1982,20 +2777,28 @@ export const ActivityApiAxiosParamCreator = function (configuration?: Configurat
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (activityStatus !== undefined) {
-                localVarQueryParameter['activityStatus'] = activityStatus;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
             }
 
             if (query !== undefined) {
                 localVarQueryParameter['query'] = query;
             }
 
+            if (schoolYearId !== undefined) {
+                localVarQueryParameter['schoolYearId'] = schoolYearId;
+            }
+
             if (studentOnSchoolYearId !== undefined) {
                 localVarQueryParameter['studentOnSchoolYearId'] = studentOnSchoolYearId;
             }
 
-            if (schoolYearId !== undefined) {
-                localVarQueryParameter['schoolYearId'] = schoolYearId;
+            if (activityStatus !== undefined) {
+                localVarQueryParameter['activityStatus'] = activityStatus;
             }
 
 
@@ -2011,11 +2814,11 @@ export const ActivityApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        activityControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('activityControllerFindOne', 'id', id)
             const localVarPath = `/activity/{id}`
@@ -2048,11 +2851,11 @@ export const ActivityApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        activityControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('activityControllerRemove', 'id', id)
             const localVarPath = `/activity/{id}`
@@ -2085,12 +2888,12 @@ export const ActivityApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateActivityDto} updateActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerUpdate: async (id: string, updateActivityDto: UpdateActivityDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        activityControllerUpdate: async (id: number, updateActivityDto: UpdateActivityDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('activityControllerUpdate', 'id', id)
             // verify required parameter 'updateActivityDto' is not null or undefined
@@ -2142,51 +2945,53 @@ export const ActivityApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activityControllerCreate(createActivityDto: CreateActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Activity>> {
+        async activityControllerCreate(createActivityDto: CreateActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerCreate(createActivityDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {string} [query] 
-         * @param {number} [studentOnSchoolYearId] 
          * @param {number} [schoolYearId] 
+         * @param {number} [studentOnSchoolYearId] 
+         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activityControllerFindAll(activityStatus?: 'active' | 'inactive' | 'pending', query?: string, studentOnSchoolYearId?: number, schoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Activity>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerFindAll(activityStatus, query, studentOnSchoolYearId, schoolYearId, options);
+        async activityControllerFindAll(limit?: number, cursor?: number, query?: string, schoolYearId?: number, studentOnSchoolYearId?: number, activityStatus?: 'active' | 'inactive' | 'pending', options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ActivityDetailResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerFindAll(limit, cursor, query, schoolYearId, studentOnSchoolYearId, activityStatus, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activityControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Activity>> {
+        async activityControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActivityDetailResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activityControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Activity>> {
+        async activityControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActivityDetailResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateActivityDto} updateActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async activityControllerUpdate(id: string, updateActivityDto: UpdateActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Activity>> {
+        async activityControllerUpdate(id: number, updateActivityDto: UpdateActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.activityControllerUpdate(id, updateActivityDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -2206,47 +3011,49 @@ export const ActivityApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerCreate(createActivityDto: CreateActivityDto, options?: any): AxiosPromise<Activity> {
+        activityControllerCreate(createActivityDto: CreateActivityDto, options?: any): AxiosPromise<ActivityResponse> {
             return localVarFp.activityControllerCreate(createActivityDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {string} [query] 
-         * @param {number} [studentOnSchoolYearId] 
          * @param {number} [schoolYearId] 
+         * @param {number} [studentOnSchoolYearId] 
+         * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerFindAll(activityStatus?: 'active' | 'inactive' | 'pending', query?: string, studentOnSchoolYearId?: number, schoolYearId?: number, options?: any): AxiosPromise<Array<Activity>> {
-            return localVarFp.activityControllerFindAll(activityStatus, query, studentOnSchoolYearId, schoolYearId, options).then((request) => request(axios, basePath));
+        activityControllerFindAll(limit?: number, cursor?: number, query?: string, schoolYearId?: number, studentOnSchoolYearId?: number, activityStatus?: 'active' | 'inactive' | 'pending', options?: any): AxiosPromise<Array<ActivityDetailResponse>> {
+            return localVarFp.activityControllerFindAll(limit, cursor, query, schoolYearId, studentOnSchoolYearId, activityStatus, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerFindOne(id: string, options?: any): AxiosPromise<Activity> {
+        activityControllerFindOne(id: number, options?: any): AxiosPromise<ActivityDetailResponse> {
             return localVarFp.activityControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerRemove(id: string, options?: any): AxiosPromise<Activity> {
+        activityControllerRemove(id: number, options?: any): AxiosPromise<ActivityDetailResponse> {
             return localVarFp.activityControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateActivityDto} updateActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        activityControllerUpdate(id: string, updateActivityDto: UpdateActivityDto, options?: any): AxiosPromise<Activity> {
+        activityControllerUpdate(id: number, updateActivityDto: UpdateActivityDto, options?: any): AxiosPromise<ActivityResponse> {
             return localVarFp.activityControllerUpdate(id, updateActivityDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -2272,49 +3079,51 @@ export class ActivityApi extends BaseAPI {
 
     /**
      * 
-     * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {string} [query] 
-     * @param {number} [studentOnSchoolYearId] 
      * @param {number} [schoolYearId] 
+     * @param {number} [studentOnSchoolYearId] 
+     * @param {'active' | 'inactive' | 'pending'} [activityStatus] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ActivityApi
      */
-    public activityControllerFindAll(activityStatus?: 'active' | 'inactive' | 'pending', query?: string, studentOnSchoolYearId?: number, schoolYearId?: number, options?: AxiosRequestConfig) {
-        return ActivityApiFp(this.configuration).activityControllerFindAll(activityStatus, query, studentOnSchoolYearId, schoolYearId, options).then((request) => request(this.axios, this.basePath));
+    public activityControllerFindAll(limit?: number, cursor?: number, query?: string, schoolYearId?: number, studentOnSchoolYearId?: number, activityStatus?: 'active' | 'inactive' | 'pending', options?: AxiosRequestConfig) {
+        return ActivityApiFp(this.configuration).activityControllerFindAll(limit, cursor, query, schoolYearId, studentOnSchoolYearId, activityStatus, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ActivityApi
      */
-    public activityControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public activityControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return ActivityApiFp(this.configuration).activityControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ActivityApi
      */
-    public activityControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public activityControllerRemove(id: number, options?: AxiosRequestConfig) {
         return ActivityApiFp(this.configuration).activityControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateActivityDto} updateActivityDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ActivityApi
      */
-    public activityControllerUpdate(id: string, updateActivityDto: UpdateActivityDto, options?: AxiosRequestConfig) {
+    public activityControllerUpdate(id: number, updateActivityDto: UpdateActivityDto, options?: AxiosRequestConfig) {
         return ActivityApiFp(this.configuration).activityControllerUpdate(id, updateActivityDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -2326,45 +3135,6 @@ export class ActivityApi extends BaseAPI {
  */
 export const AuthApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
-        /**
-         * 
-         * @param {LoginDto} loginDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        authControllerLogin: async (loginDto: LoginDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'loginDto' is not null or undefined
-            assertParamExists('authControllerLogin', 'loginDto', loginDto)
-            const localVarPath = `/auth/login`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            localVarHeaderParameter['Content-Type'] = 'application/json';
-
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-            localVarRequestOptions.data = serializeDataIfNeeded(loginDto, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
         /**
          * 
          * @param {LoginDto} loginDto 
@@ -2386,10 +3156,6 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
             const localVarHeaderParameter = {} as any;
             const localVarQueryParameter = {} as any;
 
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
 
     
             localVarHeaderParameter['Content-Type'] = 'application/json';
@@ -2398,39 +3164,6 @@ export const AuthApiAxiosParamCreator = function (configuration?: Configuration)
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(loginDto, localVarRequestOptions, configuration)
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        authControllerLogout: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            const localVarPath = `/auth/logout`;
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-            // authentication bearer required
-            // http bearer authentication required
-            await setBearerAuthToObject(localVarHeaderParameter, configuration)
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -2453,27 +3186,8 @@ export const AuthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authControllerLogin(loginDto: LoginDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerLogin(loginDto, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {LoginDto} loginDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
         async authControllerLoginJwt(loginDto: LoginDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LoginResponseDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerLoginJwt(loginDto, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async authControllerLogout(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerLogout(options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
     }
@@ -2492,25 +3206,8 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authControllerLogin(loginDto: LoginDto, options?: any): AxiosPromise<void> {
-            return localVarFp.authControllerLogin(loginDto, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {LoginDto} loginDto 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
         authControllerLoginJwt(loginDto: LoginDto, options?: any): AxiosPromise<LoginResponseDto> {
             return localVarFp.authControllerLoginJwt(loginDto, options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        authControllerLogout(options?: any): AxiosPromise<void> {
-            return localVarFp.authControllerLogout(options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -2529,29 +3226,8 @@ export class AuthApi extends BaseAPI {
      * @throws {RequiredError}
      * @memberof AuthApi
      */
-    public authControllerLogin(loginDto: LoginDto, options?: AxiosRequestConfig) {
-        return AuthApiFp(this.configuration).authControllerLogin(loginDto, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {LoginDto} loginDto 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthApi
-     */
     public authControllerLoginJwt(loginDto: LoginDto, options?: AxiosRequestConfig) {
         return AuthApiFp(this.configuration).authControllerLoginJwt(loginDto, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof AuthApi
-     */
-    public authControllerLogout(options?: AxiosRequestConfig) {
-        return AuthApiFp(this.configuration).authControllerLogout(options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -2603,13 +3279,13 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerFindAll: async (limit?: number, page?: number, query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        categoryControllerFindAll: async (query?: string, page?: number, limit?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/category`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2626,16 +3302,16 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
+            if (query !== undefined) {
+                localVarQueryParameter['query'] = query;
             }
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -2651,11 +3327,11 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        categoryControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('categoryControllerFindOne', 'id', id)
             const localVarPath = `/category/{id}`
@@ -2688,10 +3364,12 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerGetAllCategories: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        categoryControllerGetAllCategories: async (limit?: number, cursor?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/category/all`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -2708,6 +3386,14 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
 
     
             setSearchParams(localVarUrlObj, localVarQueryParameter);
@@ -2721,11 +3407,11 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        categoryControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('categoryControllerRemove', 'id', id)
             const localVarPath = `/category/{id}`
@@ -2758,12 +3444,12 @@ export const CategoryApiAxiosParamCreator = function (configuration?: Configurat
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {CategoryDto} categoryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerUpdate: async (id: string, categoryDto: CategoryDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        categoryControllerUpdate: async (id: number, categoryDto: CategoryDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('categoryControllerUpdate', 'id', id)
             // verify required parameter 'categoryDto' is not null or undefined
@@ -2815,59 +3501,61 @@ export const CategoryApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerCreate(categoryDto: CategoryDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Category>> {
+        async categoryControllerCreate(categoryDto: CategoryDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CategoryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerCreate(categoryDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerFindAll(limit, page, query, options);
+        async categoryControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CategoryPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerFindAll(query, page, limit, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Category>> {
+        async categoryControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CategoryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerGetAllCategories(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<Category>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerGetAllCategories(options);
+        async categoryControllerGetAllCategories(limit?: number, cursor?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CategoryResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerGetAllCategories(limit, cursor, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Category>> {
+        async categoryControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CategoryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {CategoryDto} categoryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async categoryControllerUpdate(id: string, categoryDto: CategoryDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Category>> {
+        async categoryControllerUpdate(id: number, categoryDto: CategoryDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CategoryResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.categoryControllerUpdate(id, categoryDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -2887,54 +3575,56 @@ export const CategoryApiFactory = function (configuration?: Configuration, baseP
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerCreate(categoryDto: CategoryDto, options?: any): AxiosPromise<Category> {
+        categoryControllerCreate(categoryDto: CategoryDto, options?: any): AxiosPromise<CategoryResponse> {
             return localVarFp.categoryControllerCreate(categoryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerFindAll(limit?: number, page?: number, query?: string, options?: any): AxiosPromise<void> {
-            return localVarFp.categoryControllerFindAll(limit, page, query, options).then((request) => request(axios, basePath));
+        categoryControllerFindAll(query?: string, page?: number, limit?: number, options?: any): AxiosPromise<CategoryPage> {
+            return localVarFp.categoryControllerFindAll(query, page, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerFindOne(id: string, options?: any): AxiosPromise<Category> {
+        categoryControllerFindOne(id: number, options?: any): AxiosPromise<CategoryResponse> {
             return localVarFp.categoryControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerGetAllCategories(options?: any): AxiosPromise<Array<Category>> {
-            return localVarFp.categoryControllerGetAllCategories(options).then((request) => request(axios, basePath));
+        categoryControllerGetAllCategories(limit?: number, cursor?: number, options?: any): AxiosPromise<Array<CategoryResponse>> {
+            return localVarFp.categoryControllerGetAllCategories(limit, cursor, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerRemove(id: string, options?: any): AxiosPromise<Category> {
+        categoryControllerRemove(id: number, options?: any): AxiosPromise<CategoryResponse> {
             return localVarFp.categoryControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {CategoryDto} categoryDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        categoryControllerUpdate(id: string, categoryDto: CategoryDto, options?: any): AxiosPromise<Category> {
+        categoryControllerUpdate(id: number, categoryDto: CategoryDto, options?: any): AxiosPromise<CategoryResponse> {
             return localVarFp.categoryControllerUpdate(id, categoryDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -2960,58 +3650,60 @@ export class CategoryApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [limit] 
-     * @param {number} [page] 
      * @param {string} [query] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CategoryApi
      */
-    public categoryControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig) {
-        return CategoryApiFp(this.configuration).categoryControllerFindAll(limit, page, query, options).then((request) => request(this.axios, this.basePath));
+    public categoryControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig) {
+        return CategoryApiFp(this.configuration).categoryControllerFindAll(query, page, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CategoryApi
      */
-    public categoryControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public categoryControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return CategoryApiFp(this.configuration).categoryControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CategoryApi
      */
-    public categoryControllerGetAllCategories(options?: AxiosRequestConfig) {
-        return CategoryApiFp(this.configuration).categoryControllerGetAllCategories(options).then((request) => request(this.axios, this.basePath));
+    public categoryControllerGetAllCategories(limit?: number, cursor?: number, options?: AxiosRequestConfig) {
+        return CategoryApiFp(this.configuration).categoryControllerGetAllCategories(limit, cursor, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CategoryApi
      */
-    public categoryControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public categoryControllerRemove(id: number, options?: AxiosRequestConfig) {
         return CategoryApiFp(this.configuration).categoryControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {CategoryDto} categoryDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof CategoryApi
      */
-    public categoryControllerUpdate(id: string, categoryDto: CategoryDto, options?: AxiosRequestConfig) {
+    public categoryControllerUpdate(id: number, categoryDto: CategoryDto, options?: AxiosRequestConfig) {
         return CategoryApiFp(this.configuration).categoryControllerUpdate(id, categoryDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -3116,6 +3808,156 @@ export class ExportApi extends BaseAPI {
 
 
 /**
+ * HealthApi - axios parameter creator
+ * @export
+ */
+export const HealthApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        healthControllerLive: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/health/live`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        healthControllerReady: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/health/ready`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * HealthApi - functional programming interface
+ * @export
+ */
+export const HealthApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = HealthApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async healthControllerLive(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.healthControllerLive(options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async healthControllerReady(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HealthControllerReady200Response>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.healthControllerReady(options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+    }
+};
+
+/**
+ * HealthApi - factory interface
+ * @export
+ */
+export const HealthApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = HealthApiFp(configuration)
+    return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        healthControllerLive(options?: any): AxiosPromise<void> {
+            return localVarFp.healthControllerLive(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        healthControllerReady(options?: any): AxiosPromise<HealthControllerReady200Response> {
+            return localVarFp.healthControllerReady(options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * HealthApi - object-oriented interface
+ * @export
+ * @class HealthApi
+ * @extends {BaseAPI}
+ */
+export class HealthApi extends BaseAPI {
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HealthApi
+     */
+    public healthControllerLive(options?: AxiosRequestConfig) {
+        return HealthApiFp(this.configuration).healthControllerLive(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof HealthApi
+     */
+    public healthControllerReady(options?: AxiosRequestConfig) {
+        return HealthApiFp(this.configuration).healthControllerReady(options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+/**
  * ProjectAssociateApi - axios parameter creator
  * @export
  */
@@ -3162,13 +4004,13 @@ export const ProjectAssociateApiAxiosParamCreator = function (configuration?: Co
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerFindAll: async (limit?: number, page?: number, query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectAssociateControllerFindAll: async (query?: string, page?: number, limit?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/project-associate`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3185,16 +4027,16 @@ export const ProjectAssociateApiAxiosParamCreator = function (configuration?: Co
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
+            if (query !== undefined) {
+                localVarQueryParameter['query'] = query;
             }
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -3210,11 +4052,11 @@ export const ProjectAssociateApiAxiosParamCreator = function (configuration?: Co
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectAssociateControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectAssociateControllerFindOne', 'id', id)
             const localVarPath = `/project-associate/{id}`
@@ -3247,11 +4089,11 @@ export const ProjectAssociateApiAxiosParamCreator = function (configuration?: Co
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectAssociateControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectAssociateControllerRemove', 'id', id)
             const localVarPath = `/project-associate/{id}`
@@ -3284,12 +4126,12 @@ export const ProjectAssociateApiAxiosParamCreator = function (configuration?: Co
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectAssociateDto} updateProjectAssociateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerUpdate: async (id: string, updateProjectAssociateDto: UpdateProjectAssociateDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectAssociateControllerUpdate: async (id: number, updateProjectAssociateDto: UpdateProjectAssociateDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectAssociateControllerUpdate', 'id', id)
             // verify required parameter 'updateProjectAssociateDto' is not null or undefined
@@ -3341,50 +4183,50 @@ export const ProjectAssociateApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectAssociateControllerCreate(createProjectAssociateDto: CreateProjectAssociateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociate>> {
+        async projectAssociateControllerCreate(createProjectAssociateDto: CreateProjectAssociateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociateResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerCreate(createProjectAssociateDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectAssociateControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerFindAll(limit, page, query, options);
+        async projectAssociateControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociatePage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerFindAll(query, page, limit, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectAssociateControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociate>> {
+        async projectAssociateControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociateDetailResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectAssociateControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociate>> {
+        async projectAssociateControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociateDetailResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectAssociateDto} updateProjectAssociateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectAssociateControllerUpdate(id: string, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociate>> {
+        async projectAssociateControllerUpdate(id: number, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectAssociateResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectAssociateControllerUpdate(id, updateProjectAssociateDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -3404,46 +4246,46 @@ export const ProjectAssociateApiFactory = function (configuration?: Configuratio
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerCreate(createProjectAssociateDto: CreateProjectAssociateDto, options?: any): AxiosPromise<ProjectAssociate> {
+        projectAssociateControllerCreate(createProjectAssociateDto: CreateProjectAssociateDto, options?: any): AxiosPromise<ProjectAssociateResponse> {
             return localVarFp.projectAssociateControllerCreate(createProjectAssociateDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerFindAll(limit?: number, page?: number, query?: string, options?: any): AxiosPromise<void> {
-            return localVarFp.projectAssociateControllerFindAll(limit, page, query, options).then((request) => request(axios, basePath));
+        projectAssociateControllerFindAll(query?: string, page?: number, limit?: number, options?: any): AxiosPromise<ProjectAssociatePage> {
+            return localVarFp.projectAssociateControllerFindAll(query, page, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerFindOne(id: string, options?: any): AxiosPromise<ProjectAssociate> {
+        projectAssociateControllerFindOne(id: number, options?: any): AxiosPromise<ProjectAssociateDetailResponse> {
             return localVarFp.projectAssociateControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerRemove(id: string, options?: any): AxiosPromise<ProjectAssociate> {
+        projectAssociateControllerRemove(id: number, options?: any): AxiosPromise<ProjectAssociateDetailResponse> {
             return localVarFp.projectAssociateControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectAssociateDto} updateProjectAssociateDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectAssociateControllerUpdate(id: string, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: any): AxiosPromise<ProjectAssociate> {
+        projectAssociateControllerUpdate(id: number, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: any): AxiosPromise<ProjectAssociateResponse> {
             return localVarFp.projectAssociateControllerUpdate(id, updateProjectAssociateDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -3469,48 +4311,48 @@ export class ProjectAssociateApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [limit] 
-     * @param {number} [page] 
      * @param {string} [query] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectAssociateApi
      */
-    public projectAssociateControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig) {
-        return ProjectAssociateApiFp(this.configuration).projectAssociateControllerFindAll(limit, page, query, options).then((request) => request(this.axios, this.basePath));
+    public projectAssociateControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig) {
+        return ProjectAssociateApiFp(this.configuration).projectAssociateControllerFindAll(query, page, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectAssociateApi
      */
-    public projectAssociateControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public projectAssociateControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return ProjectAssociateApiFp(this.configuration).projectAssociateControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectAssociateApi
      */
-    public projectAssociateControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public projectAssociateControllerRemove(id: number, options?: AxiosRequestConfig) {
         return ProjectAssociateApiFp(this.configuration).projectAssociateControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateProjectAssociateDto} updateProjectAssociateDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectAssociateApi
      */
-    public projectAssociateControllerUpdate(id: string, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: AxiosRequestConfig) {
+    public projectAssociateControllerUpdate(id: number, updateProjectAssociateDto: UpdateProjectAssociateDto, options?: AxiosRequestConfig) {
         return ProjectAssociateApiFp(this.configuration).projectAssociateControllerUpdate(id, updateProjectAssociateDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -3563,14 +4405,14 @@ export const ProjectUserApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerFindAll: async (schoolYearId?: number, limit?: number, page?: number, query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectUserControllerFindAll: async (query?: string, page?: number, limit?: number, schoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/project-user`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3587,20 +4429,20 @@ export const ProjectUserApiAxiosParamCreator = function (configuration?: Configu
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (schoolYearId !== undefined) {
-                localVarQueryParameter['schoolYearId'] = schoolYearId;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
+            if (query !== undefined) {
+                localVarQueryParameter['query'] = query;
             }
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (schoolYearId !== undefined) {
+                localVarQueryParameter['schoolYearId'] = schoolYearId;
             }
 
 
@@ -3616,11 +4458,11 @@ export const ProjectUserApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectUserControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectUserControllerFindOne', 'id', id)
             const localVarPath = `/project-user/{id}`
@@ -3653,11 +4495,11 @@ export const ProjectUserApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectUserControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectUserControllerRemove', 'id', id)
             const localVarPath = `/project-user/{id}`
@@ -3690,12 +4532,12 @@ export const ProjectUserApiAxiosParamCreator = function (configuration?: Configu
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectUserDto} updateProjectUserDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerUpdate: async (id: string, updateProjectUserDto: UpdateProjectUserDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        projectUserControllerUpdate: async (id: number, updateProjectUserDto: UpdateProjectUserDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('projectUserControllerUpdate', 'id', id)
             // verify required parameter 'updateProjectUserDto' is not null or undefined
@@ -3747,51 +4589,51 @@ export const ProjectUserApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectUserControllerCreate(createProjectUserDto: CreateProjectUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUser>> {
+        async projectUserControllerCreate(createProjectUserDto: CreateProjectUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerCreate(createProjectUserDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectUserControllerFindAll(schoolYearId?: number, limit?: number, page?: number, query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerFindAll(schoolYearId, limit, page, query, options);
+        async projectUserControllerFindAll(query?: string, page?: number, limit?: number, schoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUserPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerFindAll(query, page, limit, schoolYearId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectUserControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUser>> {
+        async projectUserControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectUserControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUser>> {
+        async projectUserControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectUserDto} updateProjectUserDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async projectUserControllerUpdate(id: string, updateProjectUserDto: UpdateProjectUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUser>> {
+        async projectUserControllerUpdate(id: number, updateProjectUserDto: UpdateProjectUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ProjectUserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.projectUserControllerUpdate(id, updateProjectUserDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -3811,47 +4653,47 @@ export const ProjectUserApiFactory = function (configuration?: Configuration, ba
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerCreate(createProjectUserDto: CreateProjectUserDto, options?: any): AxiosPromise<ProjectUser> {
+        projectUserControllerCreate(createProjectUserDto: CreateProjectUserDto, options?: any): AxiosPromise<ProjectUserResponse> {
             return localVarFp.projectUserControllerCreate(createProjectUserDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerFindAll(schoolYearId?: number, limit?: number, page?: number, query?: string, options?: any): AxiosPromise<void> {
-            return localVarFp.projectUserControllerFindAll(schoolYearId, limit, page, query, options).then((request) => request(axios, basePath));
+        projectUserControllerFindAll(query?: string, page?: number, limit?: number, schoolYearId?: number, options?: any): AxiosPromise<ProjectUserPage> {
+            return localVarFp.projectUserControllerFindAll(query, page, limit, schoolYearId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerFindOne(id: string, options?: any): AxiosPromise<ProjectUser> {
+        projectUserControllerFindOne(id: number, options?: any): AxiosPromise<ProjectUserResponse> {
             return localVarFp.projectUserControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerRemove(id: string, options?: any): AxiosPromise<ProjectUser> {
+        projectUserControllerRemove(id: number, options?: any): AxiosPromise<ProjectUserResponse> {
             return localVarFp.projectUserControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateProjectUserDto} updateProjectUserDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        projectUserControllerUpdate(id: string, updateProjectUserDto: UpdateProjectUserDto, options?: any): AxiosPromise<ProjectUser> {
+        projectUserControllerUpdate(id: number, updateProjectUserDto: UpdateProjectUserDto, options?: any): AxiosPromise<ProjectUserResponse> {
             return localVarFp.projectUserControllerUpdate(id, updateProjectUserDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -3877,49 +4719,49 @@ export class ProjectUserApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [schoolYearId] 
-     * @param {number} [limit] 
-     * @param {number} [page] 
      * @param {string} [query] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {number} [schoolYearId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectUserApi
      */
-    public projectUserControllerFindAll(schoolYearId?: number, limit?: number, page?: number, query?: string, options?: AxiosRequestConfig) {
-        return ProjectUserApiFp(this.configuration).projectUserControllerFindAll(schoolYearId, limit, page, query, options).then((request) => request(this.axios, this.basePath));
+    public projectUserControllerFindAll(query?: string, page?: number, limit?: number, schoolYearId?: number, options?: AxiosRequestConfig) {
+        return ProjectUserApiFp(this.configuration).projectUserControllerFindAll(query, page, limit, schoolYearId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectUserApi
      */
-    public projectUserControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public projectUserControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return ProjectUserApiFp(this.configuration).projectUserControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectUserApi
      */
-    public projectUserControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public projectUserControllerRemove(id: number, options?: AxiosRequestConfig) {
         return ProjectUserApiFp(this.configuration).projectUserControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateProjectUserDto} updateProjectUserDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof ProjectUserApi
      */
-    public projectUserControllerUpdate(id: string, updateProjectUserDto: UpdateProjectUserDto, options?: AxiosRequestConfig) {
+    public projectUserControllerUpdate(id: number, updateProjectUserDto: UpdateProjectUserDto, options?: AxiosRequestConfig) {
         return ProjectUserApiFp(this.configuration).projectUserControllerUpdate(id, updateProjectUserDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -3972,13 +4814,13 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindAll: async (limit?: number, page?: number, query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        schoolYearControllerFindAll: async (query?: string, page?: number, limit?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/school-year`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -3995,16 +4837,16 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
+            if (query !== undefined) {
+                localVarQueryParameter['query'] = query;
             }
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
             }
 
 
@@ -4020,11 +4862,11 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        schoolYearControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('schoolYearControllerFindOne', 'id', id)
             const localVarPath = `/school-year/{id}`
@@ -4057,11 +4899,11 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @param {string} startYear 
+         * @param {number} startYear 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindOneByStartYear: async (startYear: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        schoolYearControllerFindOneByStartYear: async (startYear: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'startYear' is not null or undefined
             assertParamExists('schoolYearControllerFindOneByStartYear', 'startYear', startYear)
             const localVarPath = `/school-year/startYear/{startYear}`
@@ -4094,11 +4936,11 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        schoolYearControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('schoolYearControllerRemove', 'id', id)
             const localVarPath = `/school-year/{id}`
@@ -4131,12 +4973,12 @@ export const SchoolYearApiAxiosParamCreator = function (configuration?: Configur
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {SchoolYearDto} schoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerUpdate: async (id: string, schoolYearDto: SchoolYearDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        schoolYearControllerUpdate: async (id: number, schoolYearDto: SchoolYearDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('schoolYearControllerUpdate', 'id', id)
             // verify required parameter 'schoolYearDto' is not null or undefined
@@ -4188,60 +5030,60 @@ export const SchoolYearApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerCreate(schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYear>> {
+        async schoolYearControllerCreate(schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerCreate(schoolYearDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerFindAll(limit, page, query, options);
+        async schoolYearControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerFindAll(query, page, limit, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYear>> {
+        async schoolYearControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} startYear 
+         * @param {number} startYear 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerFindOneByStartYear(startYear: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYear>> {
+        async schoolYearControllerFindOneByStartYear(startYear: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerFindOneByStartYear(startYear, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYear>> {
+        async schoolYearControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {SchoolYearDto} schoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async schoolYearControllerUpdate(id: string, schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async schoolYearControllerUpdate(id: number, schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<SchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.schoolYearControllerUpdate(id, schoolYearDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -4261,55 +5103,55 @@ export const SchoolYearApiFactory = function (configuration?: Configuration, bas
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerCreate(schoolYearDto: SchoolYearDto, options?: any): AxiosPromise<SchoolYear> {
+        schoolYearControllerCreate(schoolYearDto: SchoolYearDto, options?: any): AxiosPromise<SchoolYearResponse> {
             return localVarFp.schoolYearControllerCreate(schoolYearDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [limit] 
-         * @param {number} [page] 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindAll(limit?: number, page?: number, query?: string, options?: any): AxiosPromise<void> {
-            return localVarFp.schoolYearControllerFindAll(limit, page, query, options).then((request) => request(axios, basePath));
+        schoolYearControllerFindAll(query?: string, page?: number, limit?: number, options?: any): AxiosPromise<SchoolYearPage> {
+            return localVarFp.schoolYearControllerFindAll(query, page, limit, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindOne(id: string, options?: any): AxiosPromise<SchoolYear> {
+        schoolYearControllerFindOne(id: number, options?: any): AxiosPromise<SchoolYearResponse> {
             return localVarFp.schoolYearControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} startYear 
+         * @param {number} startYear 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerFindOneByStartYear(startYear: string, options?: any): AxiosPromise<SchoolYear> {
+        schoolYearControllerFindOneByStartYear(startYear: number, options?: any): AxiosPromise<SchoolYearResponse> {
             return localVarFp.schoolYearControllerFindOneByStartYear(startYear, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerRemove(id: string, options?: any): AxiosPromise<SchoolYear> {
+        schoolYearControllerRemove(id: number, options?: any): AxiosPromise<SchoolYearResponse> {
             return localVarFp.schoolYearControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {SchoolYearDto} schoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        schoolYearControllerUpdate(id: string, schoolYearDto: SchoolYearDto, options?: any): AxiosPromise<void> {
+        schoolYearControllerUpdate(id: number, schoolYearDto: SchoolYearDto, options?: any): AxiosPromise<SchoolYearResponse> {
             return localVarFp.schoolYearControllerUpdate(id, schoolYearDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -4335,59 +5177,59 @@ export class SchoolYearApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [limit] 
-     * @param {number} [page] 
      * @param {string} [query] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchoolYearApi
      */
-    public schoolYearControllerFindAll(limit?: number, page?: number, query?: string, options?: AxiosRequestConfig) {
-        return SchoolYearApiFp(this.configuration).schoolYearControllerFindAll(limit, page, query, options).then((request) => request(this.axios, this.basePath));
+    public schoolYearControllerFindAll(query?: string, page?: number, limit?: number, options?: AxiosRequestConfig) {
+        return SchoolYearApiFp(this.configuration).schoolYearControllerFindAll(query, page, limit, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchoolYearApi
      */
-    public schoolYearControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public schoolYearControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return SchoolYearApiFp(this.configuration).schoolYearControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} startYear 
+     * @param {number} startYear 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchoolYearApi
      */
-    public schoolYearControllerFindOneByStartYear(startYear: string, options?: AxiosRequestConfig) {
+    public schoolYearControllerFindOneByStartYear(startYear: number, options?: AxiosRequestConfig) {
         return SchoolYearApiFp(this.configuration).schoolYearControllerFindOneByStartYear(startYear, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchoolYearApi
      */
-    public schoolYearControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public schoolYearControllerRemove(id: number, options?: AxiosRequestConfig) {
         return SchoolYearApiFp(this.configuration).schoolYearControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {SchoolYearDto} schoolYearDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof SchoolYearApi
      */
-    public schoolYearControllerUpdate(id: string, schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig) {
+    public schoolYearControllerUpdate(id: number, schoolYearDto: SchoolYearDto, options?: AxiosRequestConfig) {
         return SchoolYearApiFp(this.configuration).schoolYearControllerUpdate(id, schoolYearDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -4612,11 +5454,13 @@ export const StudentOnActivityApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerFindAll: async (studentOnSchoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnActivityControllerFindAll: async (limit?: number, cursor?: number, studentOnSchoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/student-on-activity`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -4632,6 +5476,14 @@ export const StudentOnActivityApiAxiosParamCreator = function (configuration?: C
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
 
             if (studentOnSchoolYearId !== undefined) {
                 localVarQueryParameter['studentOnSchoolYearId'] = studentOnSchoolYearId;
@@ -4650,11 +5502,11 @@ export const StudentOnActivityApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnActivityControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnActivityControllerFindOne', 'id', id)
             const localVarPath = `/student-on-activity/{id}`
@@ -4687,11 +5539,11 @@ export const StudentOnActivityApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnActivityControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnActivityControllerRemove', 'id', id)
             const localVarPath = `/student-on-activity/{id}`
@@ -4724,12 +5576,12 @@ export const StudentOnActivityApiAxiosParamCreator = function (configuration?: C
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnActivityDto} updateStudentOnActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerUpdate: async (id: string, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnActivityControllerUpdate: async (id: number, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnActivityControllerUpdate', 'id', id)
             // verify required parameter 'updateStudentOnActivityDto' is not null or undefined
@@ -4781,48 +5633,50 @@ export const StudentOnActivityApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnActivityControllerCreate(createStudentOnActivityDto: CreateStudentOnActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async studentOnActivityControllerCreate(createStudentOnActivityDto: CreateStudentOnActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerCreate(createStudentOnActivityDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnActivityControllerFindAll(studentOnSchoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentOnActivity>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerFindAll(studentOnSchoolYearId, options);
+        async studentOnActivityControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<StudentOnActivityDetailResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerFindAll(limit, cursor, studentOnSchoolYearId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnActivityControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivity>> {
+        async studentOnActivityControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnActivityControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivity>> {
+        async studentOnActivityControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnActivityDto} updateStudentOnActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnActivityControllerUpdate(id: string, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivity>> {
+        async studentOnActivityControllerUpdate(id: number, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnActivityResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnActivityControllerUpdate(id, updateStudentOnActivityDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -4842,44 +5696,46 @@ export const StudentOnActivityApiFactory = function (configuration?: Configurati
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerCreate(createStudentOnActivityDto: CreateStudentOnActivityDto, options?: any): AxiosPromise<object> {
+        studentOnActivityControllerCreate(createStudentOnActivityDto: CreateStudentOnActivityDto, options?: any): AxiosPromise<StudentOnActivityResponse> {
             return localVarFp.studentOnActivityControllerCreate(createStudentOnActivityDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerFindAll(studentOnSchoolYearId?: number, options?: any): AxiosPromise<Array<StudentOnActivity>> {
-            return localVarFp.studentOnActivityControllerFindAll(studentOnSchoolYearId, options).then((request) => request(axios, basePath));
+        studentOnActivityControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, options?: any): AxiosPromise<Array<StudentOnActivityDetailResponse>> {
+            return localVarFp.studentOnActivityControllerFindAll(limit, cursor, studentOnSchoolYearId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerFindOne(id: string, options?: any): AxiosPromise<StudentOnActivity> {
+        studentOnActivityControllerFindOne(id: number, options?: any): AxiosPromise<StudentOnActivityResponse> {
             return localVarFp.studentOnActivityControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerRemove(id: string, options?: any): AxiosPromise<StudentOnActivity> {
+        studentOnActivityControllerRemove(id: number, options?: any): AxiosPromise<StudentOnActivityResponse> {
             return localVarFp.studentOnActivityControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnActivityDto} updateStudentOnActivityDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnActivityControllerUpdate(id: string, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: any): AxiosPromise<StudentOnActivity> {
+        studentOnActivityControllerUpdate(id: number, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: any): AxiosPromise<StudentOnActivityResponse> {
             return localVarFp.studentOnActivityControllerUpdate(id, updateStudentOnActivityDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -4905,46 +5761,48 @@ export class StudentOnActivityApi extends BaseAPI {
 
     /**
      * 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {number} [studentOnSchoolYearId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnActivityApi
      */
-    public studentOnActivityControllerFindAll(studentOnSchoolYearId?: number, options?: AxiosRequestConfig) {
-        return StudentOnActivityApiFp(this.configuration).studentOnActivityControllerFindAll(studentOnSchoolYearId, options).then((request) => request(this.axios, this.basePath));
+    public studentOnActivityControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, options?: AxiosRequestConfig) {
+        return StudentOnActivityApiFp(this.configuration).studentOnActivityControllerFindAll(limit, cursor, studentOnSchoolYearId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnActivityApi
      */
-    public studentOnActivityControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public studentOnActivityControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return StudentOnActivityApiFp(this.configuration).studentOnActivityControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnActivityApi
      */
-    public studentOnActivityControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public studentOnActivityControllerRemove(id: number, options?: AxiosRequestConfig) {
         return StudentOnActivityApiFp(this.configuration).studentOnActivityControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateStudentOnActivityDto} updateStudentOnActivityDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnActivityApi
      */
-    public studentOnActivityControllerUpdate(id: string, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: AxiosRequestConfig) {
+    public studentOnActivityControllerUpdate(id: number, updateStudentOnActivityDto: UpdateStudentOnActivityDto, options?: AxiosRequestConfig) {
         return StudentOnActivityApiFp(this.configuration).studentOnActivityControllerUpdate(id, updateStudentOnActivityDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -4997,12 +5855,14 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [userId] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindAll: async (schoolYearId?: number, userId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnSchoolYearControllerFindAll: async (limit?: number, cursor?: number, userId?: number, schoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/student-on-school-year`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5019,12 +5879,20 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (schoolYearId !== undefined) {
-                localVarQueryParameter['schoolYearId'] = schoolYearId;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
             }
 
             if (userId !== undefined) {
                 localVarQueryParameter['userId'] = userId;
+            }
+
+            if (schoolYearId !== undefined) {
+                localVarQueryParameter['schoolYearId'] = schoolYearId;
             }
 
 
@@ -5040,11 +5908,11 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnSchoolYearControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnSchoolYearControllerFindOne', 'id', id)
             const localVarPath = `/student-on-school-year/{id}`
@@ -5077,16 +5945,16 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @param {string} schoolYearId 
-         * @param {string} [sortBy] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
-         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {number} schoolYearId 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {'dateOfEnrollment'} [sortBy] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindUsersBySchoolYear: async (schoolYearId: string, sortBy?: string, limit?: number, page?: number, status?: 'active' | 'inactive' | 'pending', query?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnSchoolYearControllerFindUsersBySchoolYear: async (schoolYearId: number, query?: string, page?: number, limit?: number, status?: 'active' | 'inactive' | 'pending', sortBy?: 'dateOfEnrollment', options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'schoolYearId' is not null or undefined
             assertParamExists('studentOnSchoolYearControllerFindUsersBySchoolYear', 'schoolYearId', schoolYearId)
             const localVarPath = `/student-on-school-year/users/{schoolYearId}`
@@ -5106,24 +5974,24 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (sortBy !== undefined) {
-                localVarQueryParameter['sortBy'] = sortBy;
-            }
-
-            if (limit !== undefined) {
-                localVarQueryParameter['limit'] = limit;
+            if (query !== undefined) {
+                localVarQueryParameter['query'] = query;
             }
 
             if (page !== undefined) {
                 localVarQueryParameter['page'] = page;
             }
 
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
             if (status !== undefined) {
                 localVarQueryParameter['status'] = status;
             }
 
-            if (query !== undefined) {
-                localVarQueryParameter['query'] = query;
+            if (sortBy !== undefined) {
+                localVarQueryParameter['sortBy'] = sortBy;
             }
 
 
@@ -5139,11 +6007,11 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnSchoolYearControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnSchoolYearControllerRemove', 'id', id)
             const localVarPath = `/student-on-school-year/{id}`
@@ -5176,12 +6044,12 @@ export const StudentOnSchoolYearApiAxiosParamCreator = function (configuration?:
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnSchoolYearDto} updateStudentOnSchoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerUpdate: async (id: string, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        studentOnSchoolYearControllerUpdate: async (id: number, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('studentOnSchoolYearControllerUpdate', 'id', id)
             // verify required parameter 'updateStudentOnSchoolYearDto' is not null or undefined
@@ -5233,64 +6101,66 @@ export const StudentOnSchoolYearApiFp = function(configuration?: Configuration) 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto: CreateStudentOnSchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto: CreateStudentOnSchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [userId] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerFindAll(schoolYearId?: number, userId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerFindAll(schoolYearId, userId, options);
+        async studentOnSchoolYearControllerFindAll(limit?: number, cursor?: number, userId?: number, schoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerFindAll(limit, cursor, userId, schoolYearId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYear>> {
+        async studentOnSchoolYearControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} schoolYearId 
-         * @param {string} [sortBy] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
-         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {number} schoolYearId 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {'dateOfEnrollment'} [sortBy] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: string, sortBy?: string, limit?: number, page?: number, status?: 'active' | 'inactive' | 'pending', query?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, sortBy, limit, page, status, query, options);
+        async studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: number, query?: string, page?: number, limit?: number, status?: 'active' | 'inactive' | 'pending', sortBy?: 'dateOfEnrollment', options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<EnrolledUsersPage>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, query, page, limit, status, sortBy, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYear>> {
+        async studentOnSchoolYearControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnSchoolYearDto} updateStudentOnSchoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async studentOnSchoolYearControllerUpdate(id: string, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYear>> {
+        async studentOnSchoolYearControllerUpdate(id: number, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<StudentOnSchoolYearResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.studentOnSchoolYearControllerUpdate(id, updateStudentOnSchoolYearDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -5310,59 +6180,61 @@ export const StudentOnSchoolYearApiFactory = function (configuration?: Configura
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto: CreateStudentOnSchoolYearDto, options?: any): AxiosPromise<object> {
+        studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto: CreateStudentOnSchoolYearDto, options?: any): AxiosPromise<StudentOnSchoolYearResponse> {
             return localVarFp.studentOnSchoolYearControllerCreate(createStudentOnSchoolYearDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [schoolYearId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [userId] 
+         * @param {number} [schoolYearId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindAll(schoolYearId?: number, userId?: number, options?: any): AxiosPromise<void> {
-            return localVarFp.studentOnSchoolYearControllerFindAll(schoolYearId, userId, options).then((request) => request(axios, basePath));
+        studentOnSchoolYearControllerFindAll(limit?: number, cursor?: number, userId?: number, schoolYearId?: number, options?: any): AxiosPromise<object> {
+            return localVarFp.studentOnSchoolYearControllerFindAll(limit, cursor, userId, schoolYearId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindOne(id: string, options?: any): AxiosPromise<StudentOnSchoolYear> {
+        studentOnSchoolYearControllerFindOne(id: number, options?: any): AxiosPromise<StudentOnSchoolYearResponse> {
             return localVarFp.studentOnSchoolYearControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} schoolYearId 
-         * @param {string} [sortBy] 
-         * @param {number} [limit] 
-         * @param {number} [page] 
-         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {number} schoolYearId 
          * @param {string} [query] 
+         * @param {number} [page] 
+         * @param {number} [limit] 
+         * @param {'active' | 'inactive' | 'pending'} [status] 
+         * @param {'dateOfEnrollment'} [sortBy] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: string, sortBy?: string, limit?: number, page?: number, status?: 'active' | 'inactive' | 'pending', query?: string, options?: any): AxiosPromise<void> {
-            return localVarFp.studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, sortBy, limit, page, status, query, options).then((request) => request(axios, basePath));
+        studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: number, query?: string, page?: number, limit?: number, status?: 'active' | 'inactive' | 'pending', sortBy?: 'dateOfEnrollment', options?: any): AxiosPromise<EnrolledUsersPage> {
+            return localVarFp.studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, query, page, limit, status, sortBy, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerRemove(id: string, options?: any): AxiosPromise<StudentOnSchoolYear> {
+        studentOnSchoolYearControllerRemove(id: number, options?: any): AxiosPromise<StudentOnSchoolYearResponse> {
             return localVarFp.studentOnSchoolYearControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateStudentOnSchoolYearDto} updateStudentOnSchoolYearDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        studentOnSchoolYearControllerUpdate(id: string, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: any): AxiosPromise<StudentOnSchoolYear> {
+        studentOnSchoolYearControllerUpdate(id: number, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: any): AxiosPromise<StudentOnSchoolYearResponse> {
             return localVarFp.studentOnSchoolYearControllerUpdate(id, updateStudentOnSchoolYearDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -5388,63 +6260,65 @@ export class StudentOnSchoolYearApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [schoolYearId] 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {number} [userId] 
+     * @param {number} [schoolYearId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnSchoolYearApi
      */
-    public studentOnSchoolYearControllerFindAll(schoolYearId?: number, userId?: number, options?: AxiosRequestConfig) {
-        return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerFindAll(schoolYearId, userId, options).then((request) => request(this.axios, this.basePath));
+    public studentOnSchoolYearControllerFindAll(limit?: number, cursor?: number, userId?: number, schoolYearId?: number, options?: AxiosRequestConfig) {
+        return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerFindAll(limit, cursor, userId, schoolYearId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnSchoolYearApi
      */
-    public studentOnSchoolYearControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public studentOnSchoolYearControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} schoolYearId 
-     * @param {string} [sortBy] 
-     * @param {number} [limit] 
-     * @param {number} [page] 
-     * @param {'active' | 'inactive' | 'pending'} [status] 
+     * @param {number} schoolYearId 
      * @param {string} [query] 
+     * @param {number} [page] 
+     * @param {number} [limit] 
+     * @param {'active' | 'inactive' | 'pending'} [status] 
+     * @param {'dateOfEnrollment'} [sortBy] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnSchoolYearApi
      */
-    public studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: string, sortBy?: string, limit?: number, page?: number, status?: 'active' | 'inactive' | 'pending', query?: string, options?: AxiosRequestConfig) {
-        return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, sortBy, limit, page, status, query, options).then((request) => request(this.axios, this.basePath));
+    public studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId: number, query?: string, page?: number, limit?: number, status?: 'active' | 'inactive' | 'pending', sortBy?: 'dateOfEnrollment', options?: AxiosRequestConfig) {
+        return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerFindUsersBySchoolYear(schoolYearId, query, page, limit, status, sortBy, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnSchoolYearApi
      */
-    public studentOnSchoolYearControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public studentOnSchoolYearControllerRemove(id: number, options?: AxiosRequestConfig) {
         return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateStudentOnSchoolYearDto} updateStudentOnSchoolYearDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof StudentOnSchoolYearApi
      */
-    public studentOnSchoolYearControllerUpdate(id: string, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: AxiosRequestConfig) {
+    public studentOnSchoolYearControllerUpdate(id: number, updateStudentOnSchoolYearDto: UpdateStudentOnSchoolYearDto, options?: AxiosRequestConfig) {
         return StudentOnSchoolYearApiFp(this.configuration).studentOnSchoolYearControllerUpdate(id, updateStudentOnSchoolYearDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -5497,12 +6371,14 @@ export const UserRequestsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @param {number} [studentOnActivityId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
+         * @param {number} [studentOnActivityId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerFindAll: async (studentOnActivityId?: number, studentOnSchoolYearId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        userRequestControllerFindAll: async (limit?: number, cursor?: number, studentOnSchoolYearId?: number, studentOnActivityId?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/user-requests`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5519,12 +6395,20 @@ export const UserRequestsApiAxiosParamCreator = function (configuration?: Config
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
 
-            if (studentOnActivityId !== undefined) {
-                localVarQueryParameter['studentOnActivityId'] = studentOnActivityId;
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
             }
 
             if (studentOnSchoolYearId !== undefined) {
                 localVarQueryParameter['studentOnSchoolYearId'] = studentOnSchoolYearId;
+            }
+
+            if (studentOnActivityId !== undefined) {
+                localVarQueryParameter['studentOnActivityId'] = studentOnActivityId;
             }
 
 
@@ -5540,11 +6424,11 @@ export const UserRequestsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerFindOne: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        userRequestControllerFindOne: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('userRequestControllerFindOne', 'id', id)
             const localVarPath = `/user-requests/{id}`
@@ -5577,11 +6461,11 @@ export const UserRequestsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerRemove: async (id: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        userRequestControllerRemove: async (id: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('userRequestControllerRemove', 'id', id)
             const localVarPath = `/user-requests/{id}`
@@ -5614,12 +6498,12 @@ export const UserRequestsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateUserRequestDto} updateUserRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerUpdate: async (id: string, updateUserRequestDto: UpdateUserRequestDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        userRequestControllerUpdate: async (id: number, updateUserRequestDto: UpdateUserRequestDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'id' is not null or undefined
             assertParamExists('userRequestControllerUpdate', 'id', id)
             // verify required parameter 'updateUserRequestDto' is not null or undefined
@@ -5671,49 +6555,51 @@ export const UserRequestsApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRequestControllerCreate(createUserRequestDto: CreateUserRequestDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequest>> {
+        async userRequestControllerCreate(createUserRequestDto: CreateUserRequestDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequestResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerCreate(createUserRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {number} [studentOnActivityId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
+         * @param {number} [studentOnActivityId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRequestControllerFindAll(studentOnActivityId?: number, studentOnSchoolYearId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<UserRequest>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerFindAll(studentOnActivityId, studentOnSchoolYearId, options);
+        async userRequestControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, studentOnActivityId?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<UserRequestResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerFindAll(limit, cursor, studentOnSchoolYearId, studentOnActivityId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRequestControllerFindOne(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequest>> {
+        async userRequestControllerFindOne(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequestResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerFindOne(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRequestControllerRemove(id: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async userRequestControllerRemove(id: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequestResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerRemove(id, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateUserRequestDto} updateUserRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async userRequestControllerUpdate(id: string, updateUserRequestDto: UpdateUserRequestDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequest>> {
+        async userRequestControllerUpdate(id: number, updateUserRequestDto: UpdateUserRequestDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserRequestResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.userRequestControllerUpdate(id, updateUserRequestDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -5733,45 +6619,47 @@ export const UserRequestsApiFactory = function (configuration?: Configuration, b
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerCreate(createUserRequestDto: CreateUserRequestDto, options?: any): AxiosPromise<UserRequest> {
+        userRequestControllerCreate(createUserRequestDto: CreateUserRequestDto, options?: any): AxiosPromise<UserRequestResponse> {
             return localVarFp.userRequestControllerCreate(createUserRequestDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {number} [studentOnActivityId] 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {number} [studentOnSchoolYearId] 
+         * @param {number} [studentOnActivityId] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerFindAll(studentOnActivityId?: number, studentOnSchoolYearId?: number, options?: any): AxiosPromise<Array<UserRequest>> {
-            return localVarFp.userRequestControllerFindAll(studentOnActivityId, studentOnSchoolYearId, options).then((request) => request(axios, basePath));
+        userRequestControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, studentOnActivityId?: number, options?: any): AxiosPromise<Array<UserRequestResponse>> {
+            return localVarFp.userRequestControllerFindAll(limit, cursor, studentOnSchoolYearId, studentOnActivityId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerFindOne(id: string, options?: any): AxiosPromise<UserRequest> {
+        userRequestControllerFindOne(id: number, options?: any): AxiosPromise<UserRequestResponse> {
             return localVarFp.userRequestControllerFindOne(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerRemove(id: string, options?: any): AxiosPromise<void> {
+        userRequestControllerRemove(id: number, options?: any): AxiosPromise<UserRequestResponse> {
             return localVarFp.userRequestControllerRemove(id, options).then((request) => request(axios, basePath));
         },
         /**
          * 
-         * @param {string} id 
+         * @param {number} id 
          * @param {UpdateUserRequestDto} updateUserRequestDto 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        userRequestControllerUpdate(id: string, updateUserRequestDto: UpdateUserRequestDto, options?: any): AxiosPromise<UserRequest> {
+        userRequestControllerUpdate(id: number, updateUserRequestDto: UpdateUserRequestDto, options?: any): AxiosPromise<UserRequestResponse> {
             return localVarFp.userRequestControllerUpdate(id, updateUserRequestDto, options).then((request) => request(axios, basePath));
         },
     };
@@ -5797,47 +6685,49 @@ export class UserRequestsApi extends BaseAPI {
 
     /**
      * 
-     * @param {number} [studentOnActivityId] 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {number} [studentOnSchoolYearId] 
+     * @param {number} [studentOnActivityId] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof UserRequestsApi
      */
-    public userRequestControllerFindAll(studentOnActivityId?: number, studentOnSchoolYearId?: number, options?: AxiosRequestConfig) {
-        return UserRequestsApiFp(this.configuration).userRequestControllerFindAll(studentOnActivityId, studentOnSchoolYearId, options).then((request) => request(this.axios, this.basePath));
+    public userRequestControllerFindAll(limit?: number, cursor?: number, studentOnSchoolYearId?: number, studentOnActivityId?: number, options?: AxiosRequestConfig) {
+        return UserRequestsApiFp(this.configuration).userRequestControllerFindAll(limit, cursor, studentOnSchoolYearId, studentOnActivityId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof UserRequestsApi
      */
-    public userRequestControllerFindOne(id: string, options?: AxiosRequestConfig) {
+    public userRequestControllerFindOne(id: number, options?: AxiosRequestConfig) {
         return UserRequestsApiFp(this.configuration).userRequestControllerFindOne(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof UserRequestsApi
      */
-    public userRequestControllerRemove(id: string, options?: AxiosRequestConfig) {
+    public userRequestControllerRemove(id: number, options?: AxiosRequestConfig) {
         return UserRequestsApiFp(this.configuration).userRequestControllerRemove(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
      * 
-     * @param {string} id 
+     * @param {number} id 
      * @param {UpdateUserRequestDto} updateUserRequestDto 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof UserRequestsApi
      */
-    public userRequestControllerUpdate(id: string, updateUserRequestDto: UpdateUserRequestDto, options?: AxiosRequestConfig) {
+    public userRequestControllerUpdate(id: number, updateUserRequestDto: UpdateUserRequestDto, options?: AxiosRequestConfig) {
         return UserRequestsApiFp(this.configuration).userRequestControllerUpdate(id, updateUserRequestDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
@@ -5890,10 +6780,12 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        usersControllerGetAll: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        usersControllerGetAll: async (limit?: number, cursor?: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/users`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5909,6 +6801,14 @@ export const UsersApiAxiosParamCreator = function (configuration?: Configuration
             // authentication bearer required
             // http bearer authentication required
             await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
 
 
     
@@ -5970,17 +6870,19 @@ export const UsersApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async usersControllerCreate(createUserDto: CreateUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<User>> {
+        async usersControllerCreate(createUserDto: CreateUserDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersControllerCreate(createUserDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async usersControllerGetAll(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<User>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.usersControllerGetAll(options);
+        async usersControllerGetAll(limit?: number, cursor?: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<UserResponse>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.usersControllerGetAll(limit, cursor, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -5988,7 +6890,7 @@ export const UsersApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async usersControllerMe(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<User>> {
+        async usersControllerMe(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UserResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.usersControllerMe(options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
@@ -6008,23 +6910,25 @@ export const UsersApiFactory = function (configuration?: Configuration, basePath
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        usersControllerCreate(createUserDto: CreateUserDto, options?: any): AxiosPromise<User> {
+        usersControllerCreate(createUserDto: CreateUserDto, options?: any): AxiosPromise<UserResponse> {
             return localVarFp.usersControllerCreate(createUserDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
+         * @param {number} [limit] 
+         * @param {number} [cursor] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        usersControllerGetAll(options?: any): AxiosPromise<Array<User>> {
-            return localVarFp.usersControllerGetAll(options).then((request) => request(axios, basePath));
+        usersControllerGetAll(limit?: number, cursor?: number, options?: any): AxiosPromise<Array<UserResponse>> {
+            return localVarFp.usersControllerGetAll(limit, cursor, options).then((request) => request(axios, basePath));
         },
         /**
          * 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        usersControllerMe(options?: any): AxiosPromise<User> {
+        usersControllerMe(options?: any): AxiosPromise<UserResponse> {
             return localVarFp.usersControllerMe(options).then((request) => request(axios, basePath));
         },
     };
@@ -6050,12 +6954,14 @@ export class UsersApi extends BaseAPI {
 
     /**
      * 
+     * @param {number} [limit] 
+     * @param {number} [cursor] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof UsersApi
      */
-    public usersControllerGetAll(options?: AxiosRequestConfig) {
-        return UsersApiFp(this.configuration).usersControllerGetAll(options).then((request) => request(this.axios, this.basePath));
+    public usersControllerGetAll(limit?: number, cursor?: number, options?: AxiosRequestConfig) {
+        return UsersApiFp(this.configuration).usersControllerGetAll(limit, cursor, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

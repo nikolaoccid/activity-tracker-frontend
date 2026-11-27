@@ -31,6 +31,11 @@ describe('toApiError', () => {
     expect(toApiError(httpError(400, '<html>')).messages).toEqual([]);
   });
 
+  it('prefers the per-field details of the current backend error body', () => {
+    const body = { code: 'VALIDATION_FAILED', message: 'Validation failed', details: ['name must not be empty'] };
+    expect(toApiError(httpError(400, body)).messages).toEqual(['name must not be empty']);
+  });
+
   it('tells network failures, timeouts and caller cancellation apart', () => {
     const noResponse = new AxiosError('x', 'ERR_NETWORK');
     expect(toApiError(noResponse).kind).toBe('network');

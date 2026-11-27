@@ -1,4 +1,4 @@
-export function croatianDateFormat(date?: string, shouldNotReturn = false) {
+export function croatianDateFormat(date?: string | null, shouldNotReturn = false) {
   if (!date && shouldNotReturn) return;
 
   const today = date && date.includes('Z') ? new Date(date) : new Date();

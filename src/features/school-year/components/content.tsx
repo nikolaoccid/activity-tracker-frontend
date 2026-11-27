@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
-import { Paginated, SchoolYear } from '../../../shared/api';
+import { SchoolYearPage } from '../../../shared/api';
 import { ChooserWidget } from './chooser-widget.tsx';
 
 const Content = styled.div`
@@ -44,7 +44,7 @@ const Center = styled.div`
 
 interface ComponentContentProps {
   header: ReactNode;
-  schoolYears: Paginated<SchoolYear>;
+  schoolYears: SchoolYearPage;
 }
 export function ComponentContent({ header, schoolYears }: ComponentContentProps) {
   return (

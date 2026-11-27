@@ -1,4 +1,4 @@
-export function frontendFormattedDate(date?: string) {
+export function frontendFormattedDate(date?: string | null) {
   const today = date && date.includes('Z') ? new Date(date) : new Date();
 
   const year = today.getUTCFullYear();

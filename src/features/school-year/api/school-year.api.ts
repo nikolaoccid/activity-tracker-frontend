@@ -1,4 +1,4 @@
-import { client, type Paginated, queryRoots, request, type SchoolYear } from '../../../shared/api';
+import { client, queryRoots, request } from '../../../shared/api';
 
 export const schoolYearKeys = {
   all: [queryRoots.schoolYear] as const,
@@ -8,14 +8,13 @@ export const schoolYearKeys = {
 };
 
 export const getSchoolYears = (page: number, query: string) =>
-  request<Paginated<SchoolYear>>(client.schoolYear.schoolYearControllerFindAll(undefined, page, query));
+  request(client.schoolYear.schoolYearControllerFindAll(query, page));
 
 export const getSchoolYear = (startYear: number) =>
-  request<SchoolYear>(client.schoolYear.schoolYearControllerFindOneByStartYear(startYear.toString()));
+  request(client.schoolYear.schoolYearControllerFindOneByStartYear(startYear));
 
 /** A school year runs from `startYear` to the next calendar year. */
 export const createSchoolYear = (startYear: number) =>
-  request<SchoolYear>(client.schoolYear.schoolYearControllerCreate({ startYear, endYear: startYear + 1 }));
+  request(client.schoolYear.schoolYearControllerCreate({ startYear, endYear: startYear + 1 }));
 
-export const deleteSchoolYear = (id: number) =>
-  request<void>(client.schoolYear.schoolYearControllerRemove(id.toString()));
+export const deleteSchoolYear = (id: number) => request(client.schoolYear.schoolYearControllerRemove(id));

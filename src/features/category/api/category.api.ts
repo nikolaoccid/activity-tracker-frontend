@@ -1,4 +1,4 @@
-import { type Category, type CategoryDto, client, type Paginated, queryRoots, request } from '../../../shared/api';
+import { type CategoryDto, client, queryRoots, request } from '../../../shared/api';
 
 export const categoryKeys = {
   all: [queryRoots.category] as const,
@@ -9,17 +9,16 @@ export const categoryKeys = {
 };
 
 export const getCategories = (page: number, query: string) =>
-  request<Paginated<Category>>(client.category.categoryControllerFindAll(undefined, page, query));
+  request(client.category.categoryControllerFindAll(query, page));
 
-/** Every category, unpaginated, for select boxes. */
-export const getCategoryOptions = () => request<Category[]>(client.category.categoryControllerGetAllCategories());
+/** Categories for select boxes (the backend caps the list at its page limit). */
+export const getCategoryOptions = () => request(client.category.categoryControllerGetAllCategories(100));
 
-export const getCategory = (id: number) => request<Category>(client.category.categoryControllerFindOne(id.toString()));
+export const getCategory = (id: number) => request(client.category.categoryControllerFindOne(id));
 
-export const createCategory = (category: CategoryDto) =>
-  request<Category>(client.category.categoryControllerCreate(category));
+export const createCategory = (category: CategoryDto) => request(client.category.categoryControllerCreate(category));
 
 export const updateCategory = (id: number, category: CategoryDto) =>
-  request<Category>(client.category.categoryControllerUpdate(id.toString(), category));
+  request(client.category.categoryControllerUpdate(id, category));
 
-export const deleteCategory = (id: number) => request<void>(client.category.categoryControllerRemove(id.toString()));
+export const deleteCategory = (id: number) => request(client.category.categoryControllerRemove(id));

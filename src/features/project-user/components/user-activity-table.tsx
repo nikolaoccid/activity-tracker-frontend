@@ -4,7 +4,7 @@ import { MdDelete } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { ClockLoader } from 'react-spinners';
 
-import { StudentOnActivity } from '../../../shared/api';
+import { StudentOnActivityDetailResponse } from '../../../shared/api';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
@@ -12,13 +12,13 @@ import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.t
 import { useRemoveActivityEnrollment } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 
-export function UserActivityTable({ activities }: { activities: StudentOnActivity[] | undefined }) {
+export function UserActivityTable({ activities }: { activities: StudentOnActivityDetailResponse[] | undefined }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { schoolYear, user: projectUser, enrollment: studentOnSchoolYear, isLoading } = useUserEnrollment();
   const { mutate: removeActivityEnrollment } = useRemoveActivityEnrollment();
 
-  const onRowClick = (activity: StudentOnActivity) => {
+  const onRowClick = (activity: StudentOnActivityDetailResponse) => {
     if (studentOnSchoolYear && studentOnSchoolYear.status !== 'inactive') {
       navigate(`/${schoolYear?.startYear}/users/${projectUser?.id}/activities/${activity.id}`);
     }

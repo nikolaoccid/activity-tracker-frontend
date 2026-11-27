@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ApiError, Paginated, SchoolYear } from '../../../shared/api';
+import { ApiError, SchoolYearPage } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
 import { getSchoolYears } from '../api/school-year.api.ts';
 import { ChooseSchoolYear } from './choose-school-year.tsx';
@@ -17,7 +17,7 @@ const page = (years: number[]) =>
   ({
     items: years.map((startYear, id) => ({ id, startYear, endYear: startYear + 1 })),
     meta: { totalItems: years.length, itemCount: years.length, itemsPerPage: 10, totalPages: 1, currentPage: 1 },
-  }) as Paginated<SchoolYear>;
+  }) as SchoolYearPage;
 
 function screenAt() {
   return renderWithProviders(

@@ -52,6 +52,7 @@ export function AddEditRequestView() {
     },
     validationSchema: validationSchema,
     onSubmit: (values) => {
+      if (!studentOnSchoolYear) return;
       const changes = {
         studentOnActivityId: Number(activityId ?? 0),
         studentOnSchoolYearId: studentOnSchoolYear?.id,

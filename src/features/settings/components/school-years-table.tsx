@@ -2,12 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 import { MdDelete } from 'react-icons/md';
 
-import { SchoolYear } from '../../../shared/api';
+import { SchoolYearResponse } from '../../../shared/api';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Icon, Table, TableContainer, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
 import { useDeleteSchoolYear } from '../../school-year';
 
-export function SchoolYearsTable({ schoolYears }: { schoolYears: SchoolYear[] }) {
+export function SchoolYearsTable({ schoolYears }: { schoolYears: SchoolYearResponse[] }) {
   const { t } = useTranslation();
   const { mutate: deleteSchoolYear } = useDeleteSchoolYear();
 

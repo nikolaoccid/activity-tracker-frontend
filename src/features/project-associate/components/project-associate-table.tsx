@@ -4,19 +4,20 @@ import { MdEdit } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';
 import { GridLoader } from 'react-spinners';
 
-import { ProjectAssociate } from '../../../shared/api';
+import { ProjectAssociateResponse } from '../../../shared/api';
 import { IconButton } from '../../../shared/ui/icon-button.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { Icon, RowLink, Table, TableContainer, TableData, TableDataLeft, TableRow } from '../../../shared/ui/table.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 
-export function ProjectAssociateTable({ associates }: { associates: ProjectAssociate[] }) {
+export function ProjectAssociateTable({ associates }: { associates: ProjectAssociateResponse[] }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: schoolYear, isLoading } = useSelectedSchoolYear();
-  const onEditClick = (club: ProjectAssociate) =>
+  const onEditClick = (club: ProjectAssociateResponse) =>
     navigate(`/${schoolYear?.startYear}/project-associates/${club.id}/edit`);
-  const onRowClick = (club: ProjectAssociate) => navigate(`/${schoolYear?.startYear}/project-associates/${club.id}`);
+  const onRowClick = (club: ProjectAssociateResponse) =>
+    navigate(`/${schoolYear?.startYear}/project-associates/${club.id}`);
 
   if (isLoading) {
     return <Spinner SpinnerComponent={GridLoader} color={'#2196f3'} />;

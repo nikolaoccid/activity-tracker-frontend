@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 
-import { Activity } from '../../../shared/api';
+import { ActivityDetailResponse } from '../../../shared/api';
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { backendFormattedDate } from '../../../shared/utils/backend-formatted-date.ts';
@@ -41,7 +41,7 @@ export const ManageStudentOnActivity = ({ query }: { query?: string }) => {
   const [enrollmentDate, setEnrollmentDate] = useState(frontendFormattedDate());
   const [actualActivityPrice, setActualActivityPrice] = useState(0);
 
-  const handleActivityClick = (activity: Activity) =>
+  const handleActivityClick = (activity: ActivityDetailResponse) =>
     studentOnSchoolYear &&
     enrollOnActivity(
       {

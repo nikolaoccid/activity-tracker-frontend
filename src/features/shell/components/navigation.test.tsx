@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { SchoolYear } from '../../../shared/api';
+import { SchoolYearResponse } from '../../../shared/api';
 import { renderWithProviders } from '../../../test/render.tsx';
 import { getSchoolYear } from '../../school-year/api/school-year.api.ts';
 import { Navigation } from './navigation.tsx';
@@ -23,7 +23,7 @@ function renderAt(path: string) {
 
 describe('Navigation', () => {
   beforeEach(() => {
-    vi.mocked(getSchoolYear).mockResolvedValue({ id: 1, startYear: 2025, endYear: 2026 } as SchoolYear);
+    vi.mocked(getSchoolYear).mockResolvedValue({ id: 1, startYear: 2025, endYear: 2026 } as SchoolYearResponse);
   });
 
   it('is a labelled navigation landmark with real links', async () => {

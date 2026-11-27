@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { GoDotFill } from 'react-icons/go';
 
-import { Activity } from '../../../shared/api';
+import { ActivityDetailResponse } from '../../../shared/api';
 import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 export function StudentOnActivityTable({
   activities,
   onActivityClick,
 }: {
-  activities: Activity[] | undefined;
-  onActivityClick: (activity: Activity) => void;
+  activities: ActivityDetailResponse[] | undefined;
+  onActivityClick: (activity: ActivityDetailResponse) => void;
 }) {
   const { t } = useTranslation();
   return (
