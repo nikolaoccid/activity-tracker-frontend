@@ -75,16 +75,23 @@ function LoginPage() {
             <DemoLogin />
             <h1>{t('Login')}</h1>
             <InputContainer>
-              <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input
+                type="email"
+                placeholder={t('Email')}
+                aria-label={t('Email')}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
               <Input
                 type="password"
-                placeholder="Password"
+                placeholder={t('Password')}
+                aria-label={t('Password')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </InputContainer>
             <Button onClick={login} disabled={email === '' || password === '' || isLoading}>
-              Login
+              {t('Log in')}
             </Button>
             {errorMessages.map((error, index) => (
               <ErrorMessage key={index}>{error}</ErrorMessage>

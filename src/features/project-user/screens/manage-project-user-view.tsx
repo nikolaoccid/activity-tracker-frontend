@@ -128,7 +128,7 @@ export const ManageProjectUserView = () => {
               </FormField>
 
               <FormField>
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">{t('Email')}</label>
                 <Input type="email" id="email" {...formik.getFieldProps('email')} />
                 {formik.touched.email && formik.errors.email ? <FormError>{formik.errors.email}</FormError> : null}
               </FormField>

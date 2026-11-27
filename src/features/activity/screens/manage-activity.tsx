@@ -67,7 +67,7 @@ export function ManageActivity() {
             </FormField>
 
             <FormField>
-              <label htmlFor="activityStatus">Status</label>
+              <label htmlFor="activityStatus">{t('Status')}</label>
               <Field as="select" id="activityStatus" {...formik.getFieldProps('activityStatus')}>
                 <option value="active">{t('Active')}</option>
                 <option value="pending">{t('Pending')}</option>

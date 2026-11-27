@@ -2,10 +2,17 @@ import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'rec
 
 export interface ActivityCounts {
   name: string;
-  [series: string]: string | number;
+  total: number;
+  active: number;
 }
 
-export const BarChartComponent = ({ data }: { data: ActivityCounts[] }) => {
+interface BarChartProps {
+  data: ActivityCounts[];
+  totalLabel: string;
+  activeLabel: string;
+}
+
+export const BarChartComponent = ({ data, totalLabel, activeLabel }: BarChartProps) => {
   return (
     <BarChart width={730} height={250} data={data}>
       <CartesianGrid strokeDasharray="3 3" />
@@ -13,8 +20,8 @@ export const BarChartComponent = ({ data }: { data: ActivityCounts[] }) => {
       <YAxis />
       <Tooltip />
       <Legend />
-      <Bar dataKey="Ukupno aktivnosti" fill="#8884d8" />
-      <Bar dataKey="Aktivnost" fill="#82ca9d" />
+      <Bar dataKey="total" name={totalLabel} fill="#8884d8" />
+      <Bar dataKey="active" name={activeLabel} fill="#82ca9d" />
     </BarChart>
   );
 };

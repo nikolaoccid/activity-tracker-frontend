@@ -1,4 +1,5 @@
 import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
 
 import { CenterContent, PageContainer } from '../../../shared/ui/common-styles.ts';
 import { useSelectedSchoolYear } from '../../school-year';
@@ -17,125 +18,91 @@ const RowCenteredWithGap = styled(RowContainer)`
   gap: 10px;
 `;
 export const Statistics = () => {
+  const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
-  const { data: associateStatistics } = useAssociateStatistics(schoolYear ? schoolYear?.id : 0);
-  const { data: projectUserStatistics } = useProjectUserStatistics(schoolYear ? schoolYear?.id : 0);
+  const { data: associateStatistics } = useAssociateStatistics(schoolYear?.id ?? 0);
+  const { data: users } = useProjectUserStatistics(schoolYear?.id ?? 0);
+  const years = `${schoolYear?.startYear ?? ''} / ${schoolYear?.endYear ?? ''}`;
 
   return (
     <PageContainer>
       <CenterContent>
         <Submenu />
         <h1>
-          Statistika korisnika {schoolYear ? schoolYear?.startYear : ''} / {schoolYear ? schoolYear?.endYear : ''}
+          {t('Users statistics')} {years}
         </h1>
-        {projectUserStatistics && (
-          <BigBanner
-            text="Procijenjena vrijednost projekta"
-            count={projectUserStatistics?.estimatedProjectValue}
-            euro={true}
-          />
-        )}
+        {users && <BigBanner text={t('Estimated project value')} count={users.estimatedProjectValue} euro />}
 
         <RowCenteredWithGap>
-          {projectUserStatistics && <SmallBanner text="Ukupno korisnika" count={projectUserStatistics?.totalUsers} />}
-          {projectUserStatistics && (
-            <SmallBanner text="Ukupno aktivnosti" count={projectUserStatistics?.totalActivities} />
-          )}
+          {users && <SmallBanner text={t('Total users')} count={users.totalUsers} />}
+          {users && <SmallBanner text={t('Total activities')} count={users.totalActivities} />}
         </RowCenteredWithGap>
-        <h2>Statistika korisnika po spolu i godinama</h2>
+        <h2>{t('Users by gender and age')}</h2>
         <RowCenteredWithGap>
-          {projectUserStatistics && (
+          {users && (
             <PieChartComponent
               data={[
-                { name: 'zensko', value: projectUserStatistics.femaleUsers },
-                { name: 'musko', value: projectUserStatistics.maleUsers },
+                { name: t('Female'), value: users.femaleUsers },
+                { name: t('Male'), value: users.maleUsers },
               ]}
             />
           )}
-
-          {projectUserStatistics && projectUserStatistics.ageGroups && (
+          {users?.ageGroups && (
             <PieChartComponent
               data={[
-                { name: '<6', value: projectUserStatistics.ageGroups.under6 },
-                { name: '7 - 12', value: projectUserStatistics.ageGroups.age7to12 },
-                { name: '13 - 18', value: projectUserStatistics.ageGroups.age13to18 },
-                { name: '19 - 24', value: projectUserStatistics.ageGroups.age19to24 },
+                { name: '<6', value: users.ageGroups.under6 },
+                { name: '7 - 12', value: users.ageGroups.age7to12 },
+                { name: '13 - 18', value: users.ageGroups.age13to18 },
+                { name: '19 - 24', value: users.ageGroups.age19to24 },
               ]}
             />
           )}
         </RowCenteredWithGap>
-        <h2>Izvorisni sustav korisnika</h2>
-        {projectUserStatistics && (
+        <h2>{t('User source system')}</h2>
+        {users && (
           <TinyBarChartsComponent
             data={[
-              {
-                name: `Korisnik sustava CZSS`,
-                sustav: projectUserStatistics.sourceSystems.czss,
-              },
-              {
-                name: `Korisnik sustava Obiteljski centar`,
-                sustav: projectUserStatistics.sourceSystems.obiteljskicentar,
-              },
+              { name: t('Social welfare'), count: users.sourceSystems.czss },
+              { name: t('Family center'), count: users.sourceSystems.obiteljskicentar },
             ]}
             color="#82ca9d"
           />
         )}
 
-        <h2>Statistika korisnika po aktivnostima</h2>
-        {projectUserStatistics && (
+        <h2>{t('Users by activities')}</h2>
+        {users && (
           <BarChartComponent
+            totalLabel={t('Total activities')}
+            activeLabel={t('Activities')}
             data={[
-              {
-                name: 'Aktivnosti koje se izvrsavaju',
-                'Ukupno aktivnosti': projectUserStatistics.totalActivities,
-                Aktivnost: projectUserStatistics.activeActivities,
-              },
-              {
-                name: 'Aktivnosti na cekanju',
-                'Ukupno aktivnosti': projectUserStatistics.totalActivities,
-                Aktivnost: projectUserStatistics.pendingActivities,
-              },
-              {
-                name: 'Aktivnosti koje su se prestale izvrsavati',
-                'Ukupno aktivnosti': projectUserStatistics.totalActivities,
-                Aktivnost: projectUserStatistics.inactiveActivities,
-              },
+              { name: t('Active activities'), total: users.totalActivities, active: users.activeActivities },
+              { name: t('Pending activities'), total: users.totalActivities, active: users.pendingActivities },
+              { name: t('Inactive activities'), total: users.totalActivities, active: users.inactiveActivities },
             ]}
           />
         )}
 
-        <h2>Statistika korisnika po pravu upisa</h2>
-        {projectUserStatistics && (
+        <h2>{t('Users by enrollment basis')}</h2>
+        {users && (
           <TinyBarChartsComponent
             data={[
-              {
-                name: `Direktni upis`,
-                sustav: projectUserStatistics.protectionTypes.zmn,
-              },
-              {
-                name: `Preporuka`,
-                sustav: projectUserStatistics.protectionTypes.preporuka,
-              },
-              {
-                name: `Udomitelji`,
-                sustav: projectUserStatistics.protectionTypes.udomiteljstvo,
-              },
+              { name: t('Direct enrollment'), count: users.protectionTypes.zmn },
+              { name: t('Recommendation'), count: users.protectionTypes.preporuka },
+              { name: t('Foster parents'), count: users.protectionTypes.udomiteljstvo },
             ]}
             color="#004279"
           />
         )}
         <h1>
-          Statistika suradnika {schoolYear ? schoolYear?.startYear : ''} / {schoolYear ? schoolYear?.endYear : ''}
+          {t('Associates statistics')} {years}
         </h1>
         <RowCenteredWithGap>
           {associateStatistics && (
-            <SmallBanner text="Ukupno suradnika" count={associateStatistics[0]?.totalAssociates} />
+            <SmallBanner text={t('Total project associates')} count={associateStatistics[0]?.totalAssociates} />
           )}
-          {projectUserStatistics && (
-            <SmallBanner text="Ukupno aktivnosti" count={projectUserStatistics?.totalActivities} />
-          )}
+          {users && <SmallBanner text={t('Total activities')} count={users.totalActivities} />}
         </RowCenteredWithGap>
-        <h2>Statistika suradnika po kategorijama</h2>
+        <h2>{t('Associates by categories')}</h2>
         {associateStatistics && <ResponsiveTableComponent data={associateStatistics} />}
       </CenterContent>
     </PageContainer>

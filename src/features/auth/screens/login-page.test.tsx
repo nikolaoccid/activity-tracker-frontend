@@ -19,7 +19,7 @@ describe('LoginPage', () => {
 
   it('keeps the button disabled until both fields are filled', async () => {
     renderWithProviders(<LoginPage />);
-    const button = screen.getByRole('button', { name: 'Login' });
+    const button = screen.getByRole('button', { name: 'Log in' });
     expect(button).toBeDisabled();
     await userEvent.type(screen.getByPlaceholderText('Email'), 'a@b.hr');
     expect(button).toBeDisabled();
@@ -32,7 +32,7 @@ describe('LoginPage', () => {
     renderWithProviders(<LoginPage />);
     await userEvent.type(screen.getByPlaceholderText('Email'), 'a@b.hr');
     await userEvent.type(screen.getByPlaceholderText('Password'), 'secret');
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     await waitFor(() => expect(readSession()?.token).toBe('jwt'));
   });
 
@@ -41,7 +41,7 @@ describe('LoginPage', () => {
     renderWithProviders(<LoginPage />);
     await userEvent.type(screen.getByPlaceholderText('Email'), 'a@b.hr');
     await userEvent.type(screen.getByPlaceholderText('Password'), 'nope');
-    await userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     expect(await screen.findByText('Bad credentials')).toBeInTheDocument();
   });
 });

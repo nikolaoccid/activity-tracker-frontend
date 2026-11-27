@@ -129,7 +129,7 @@ const ProjectAssociateView = ({ onClose }: { onClose?: () => void }) => {
             <Value>{projectAssociate?.category?.categoryName}</Value>
           </ProfileItem>
           <ProfileItem>
-            <Label>Email:</Label>
+            <Label>{t('Email')}:</Label>
             <Value>{projectAssociate?.email}</Value>
           </ProfileItem>
           <ProfileItem>

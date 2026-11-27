@@ -193,7 +193,7 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
             <Value>
               {studentOnSchoolYear && studentOnSchoolYear.status === 'active'
                 ? croatianDateFormat(studentOnSchoolYear.dateOfEnrollment)
-                : t('Not enrolles')}
+                : t('Not enrolled')}
             </Value>
           </ProfileItem>
           <ButtonContainer>
@@ -244,7 +244,7 @@ const UserView = ({ onClose }: { onClose?: () => void }) => {
             <Value>{projectUser.mobilePhone}</Value>
           </ProfileItem>
           <ProfileItem>
-            <Label>Email</Label>
+            <Label>{t('Email')}</Label>
             <Value>{projectUser.email}</Value>
           </ProfileItem>
         </Section>

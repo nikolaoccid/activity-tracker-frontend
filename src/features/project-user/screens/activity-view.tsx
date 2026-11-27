@@ -6,9 +6,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { Status } from '../../../shared/ui/status.tsx';
+import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
 import { PanelTitle } from '../../../shared/ui/typography.tsx';
 import { croatianDateFormat } from '../../../shared/utils/croatian-date-format.ts';
-import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../components/user-activity-table.tsx';
 import { useActivityEnrollments } from '../hooks/use-activity-enrollments.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { splitRequests, useDeleteUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
@@ -128,7 +128,7 @@ export function ActivityView() {
         </HeaderWithShadow>
         {activityRequests.filter((request) => request.studentOnActivityId === parseInt(activityId ?? '0')).length >
           0 && (
-          <TableContainer>
+          <TableContainer padded>
             <Table>
               <thead>
                 <TableRow>
@@ -144,15 +144,25 @@ export function ActivityView() {
                 {activityRequests
                   .filter((request) => request.studentOnActivityId === parseInt(activityId ?? '0'))
                   .map((request) => (
-                    <TableRow key={request.id}>
+                    <TableRow clickable key={request.id}>
                       <Icon onClick={() => editRequest(request.id)}>
                         <GoDotFill size={18} color={getRequestColor(request.userRequestStatus)} />
                       </Icon>
-                      <TableData onClick={() => editRequest(request.id)}>{request.userRequestTitle}</TableData>
-                      <TableData onClick={() => editRequest(request.id)}>{request.userRequestStoreInfo}</TableData>
-                      <TableData onClick={() => editRequest(request.id)}>{request.userRequestDescription}</TableData>
-                      <TableData onClick={() => editRequest(request.id)}>{request.userRequestQuantity}</TableData>
-                      <TableData onClick={() => editRequest(request.id)}>{request.userRequestCostPerUnit}</TableData>
+                      <TableData centered onClick={() => editRequest(request.id)}>
+                        {request.userRequestTitle}
+                      </TableData>
+                      <TableData centered onClick={() => editRequest(request.id)}>
+                        {request.userRequestStoreInfo}
+                      </TableData>
+                      <TableData centered onClick={() => editRequest(request.id)}>
+                        {request.userRequestDescription}
+                      </TableData>
+                      <TableData centered onClick={() => editRequest(request.id)}>
+                        {request.userRequestQuantity}
+                      </TableData>
+                      <TableData centered onClick={() => editRequest(request.id)}>
+                        {request.userRequestCostPerUnit}
+                      </TableData>
                       <Icon>
                         <MdDelete
                           size={18}

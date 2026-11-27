@@ -1,8 +1,14 @@
 import styled from '@emotion/styled';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import backBttnImg from '/back-button.png';
-const Content = styled.div`
+const Content = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
   cursor: pointer;
   display: flex;
   flex: 1;
@@ -15,15 +21,16 @@ const Img = styled.img`
 `;
 
 export function BackButton() {
+  const { t } = useTranslation();
   const navigation = useNavigate();
 
   const handleBack = () => {
     navigation(-1);
   };
   return (
-    <Content onClick={handleBack}>
-      <Img src={backBttnImg} />
-      <h3>Natrag</h3>
+    <Content type="button" onClick={handleBack}>
+      <Img src={backBttnImg} alt="" />
+      <h3>{t('Back')}</h3>
     </Content>
   );
 }

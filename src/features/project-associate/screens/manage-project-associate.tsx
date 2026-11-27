@@ -14,7 +14,7 @@ import { useSaveProjectAssociate } from '../hooks/use-save-project-associate.ts'
 const validationSchema = Yup.object().shape({
   clubName: Yup.string().required(() => i18n.t('Club name is required')),
   email: Yup.string()
-    .email('Invalid email')
+    .email(() => i18n.t('Invalid email'))
     .required(() => i18n.t('Email is required')),
   mobilePhone: Yup.string().required(() => i18n.t('Mobile phone number is required')),
   contactPerson: Yup.string().required(() => i18n.t('Contact person is required')),
@@ -62,7 +62,7 @@ export const ManageProjectAssociate = () => {
           </FormField>
 
           <FormField>
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">{t('Email')}</label>
             <input type="email" id="email" {...formik.getFieldProps('email')} />
             {formik.touched.email && formik.errors.email ? <FormError>{formik.errors.email}</FormError> : null}
           </FormField>
@@ -96,7 +96,7 @@ export const ManageProjectAssociate = () => {
 
           <FormikProvider value={formik}>
             <FormField>
-              <label htmlFor="projectAssociateStatus">Status</label>
+              <label htmlFor="projectAssociateStatus">{t('Status')}</label>
               <Field as="select" id="projectAssociateStatus" {...formik.getFieldProps('projectAssociateStatus')}>
                 <option value="active">{t('Active')}</option>
                 <option value="pending">{t('Pending')}</option>

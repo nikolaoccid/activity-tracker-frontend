@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { BounceLoader } from 'react-spinners';
 
 import { BackButton } from '../../../shared/ui/back-button.tsx';
@@ -6,6 +7,7 @@ import { useSelectedSchoolYear } from '../../school-year';
 import { Column, DashboardNavLink } from './nav-link.tsx';
 
 export function Submenu() {
+  const { t } = useTranslation();
   const { data: schoolYear, isLoading: isLoadingSchoolYear } = useSelectedSchoolYear();
   if (isLoadingSchoolYear) {
     return (
@@ -23,10 +25,10 @@ export function Submenu() {
       {schoolYear && (
         <Column>
           <DashboardNavLink to={`/${schoolYear.startYear}`}>
-            Skolska godina: {schoolYear.startYear}/{schoolYear.endYear}
+            {t('Academic year')}: {schoolYear.startYear}/{schoolYear.endYear}
           </DashboardNavLink>
 
-          <DashboardNavLink to="/school-year">PROMIJENI SKOLSKU GODINU</DashboardNavLink>
+          <DashboardNavLink to="/school-year">{t('Change the academic year')}</DashboardNavLink>
         </Column>
       )}
     </ProfileSubmenu>

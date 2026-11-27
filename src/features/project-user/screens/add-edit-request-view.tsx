@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { ErrorMessage, Field, FormikProvider, useFormik } from 'formik';
+import i18n from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { RiseLoader } from 'react-spinners';
@@ -14,12 +15,12 @@ import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { useCreateUserRequest, useUpdateUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
 const validationSchema = Yup.object({
-  userRequestTitle: Yup.string().required('Required'),
-  userRequestQuantity: Yup.number().required('Required'),
-  userRequestCostPerUnit: Yup.number().required('Required'),
-  userRequestStoreInfo: Yup.string().required('Required'),
-  userRequestStatus: Yup.string().required('Required'),
-  userRequestCategory: Yup.string().required('Required'),
+  userRequestTitle: Yup.string().required(() => i18n.t('Required')),
+  userRequestQuantity: Yup.number().required(() => i18n.t('Required')),
+  userRequestCostPerUnit: Yup.number().required(() => i18n.t('Required')),
+  userRequestStoreInfo: Yup.string().required(() => i18n.t('Required')),
+  userRequestStatus: Yup.string().required(() => i18n.t('Required')),
+  userRequestCategory: Yup.string().required(() => i18n.t('Required')),
 });
 export const Form = styled.form`
   display: flex;
@@ -120,7 +121,7 @@ export function AddEditRequestView() {
         </FormField>
 
         <FormField>
-          <label htmlFor="userRequestStatus">Status</label>
+          <label htmlFor="userRequestStatus">{t('Status')}</label>
           <Field as="select" id="userRequestStatus" {...formik.getFieldProps('userRequestStatus')}>
             <option value="approved">{t('Approved')}</option>
             <option value="pending">{t('Pending')}</option>
