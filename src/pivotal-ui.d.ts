@@ -4,6 +4,7 @@ declare module 'pivotal-ui/react/flyout' {
 
   export const Flyout: ComponentType<{
     show?: boolean;
+    ariaLabelledBy?: string;
     animationDuration?: number;
     width?: string;
     header?: ReactNode;

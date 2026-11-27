@@ -18,7 +18,7 @@ const Title = styled.span`
   font-family: Axiforma;
   font-weight: 400;
   font-size: 14px;
-  color: #696969;
+  color: #3d3d3d;
   white-space: nowrap;
 `;
 const Value = styled.span`

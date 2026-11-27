@@ -25,7 +25,7 @@ export const Statistics = () => {
   const years = `${schoolYear?.startYear ?? ''} / ${schoolYear?.endYear ?? ''}`;
 
   return (
-    <PageContainer>
+    <PageContainer as="main">
       <CenterContent>
         <Submenu />
         <h1>

@@ -31,7 +31,7 @@ const Option = styled.div<{ isActive: boolean }>`
   padding: 1vw;
   font-family: Axiforma;
   font-size: 1vw;
-  color: ${(props) => (props.isActive ? 'black' : 'gray')};
+  color: ${(props) => (props.isActive ? '#000' : '#333')};
   font-weight: ${(props) => (props.isActive ? 'bold' : 'normal')};
   transition:
     color 0.3s ease,

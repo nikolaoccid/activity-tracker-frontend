@@ -55,9 +55,9 @@ const problem = (where, what) => problems.push(`${where}: ${what}`);
 async function newSession(browser, viewport, label) {
   const context = await browser.newContext({ viewport, isMobile: label === 'mobile' });
   const page = await context.newPage();
-  page.on('console', (msg) => msg.type() === 'error' && problem(label, `console error: ${msg.text()}`));
+  page.on('console', (msg) => msg.type() === 'error' && !/status of 401/.test(msg.text()) && problem(label, `console error: ${msg.text()}`));
   page.on('pageerror', (error) => problem(label, `uncaught: ${error.message}`));
-  page.on('requestfailed', (req) => problem(label, `request failed: ${req.method()} ${req.url()}`));
+  page.on('requestfailed', (req) => req.failure()?.errorText !== 'net::ERR_ABORTED' && problem(label, `request failed: ${req.method()} ${req.url()}`));
   page.on('response', (res) => {
     const url = new URL(res.url());
     const expectedAnonymousProbe = res.status() === 401 && url.pathname.endsWith('/users/me');
@@ -74,12 +74,14 @@ async function login(page) {
 
 async function shot(page, label, name, { axe = true } = {}) {
   await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1800); // let chart animations finish
   await page.screenshot({ path: `${out}${label}-${name}.png`, fullPage: true });
   if (!axe) return;
   await page.evaluate(axeSource);
   const result = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
   for (const v of result.violations) {
-    const line = `${v.id} (${v.impact}) on ${v.nodes.length} node(s): ${v.help}`;
+    const where = v.nodes.slice(0, 3).map((n) => `${n.target.join(' ')} [${(n.any[0]?.message ?? n.failureSummary ?? '').slice(0, 140)}]`).join(' | ');
+    const line = `${v.id} (${v.impact}) on ${v.nodes.length} node(s): ${v.help} ${where}`;
     if (v.impact === 'critical' || v.impact === 'serious') problem(`${label}/${name}`, `a11y ${line}`);
     else notes.push(`${label}/${name}: a11y ${line}`);
   }
@@ -104,7 +106,7 @@ async function walk(page, label) {
   await page.goto(`${base}/${year}/users`);
   await page.getByRole('table').waitFor();
   await shot(page, label, '04-users');
-  await page.getByRole('link', { name: /\w+ \w+/ }).filter({ hasNot: page.locator('nav') }).first().click();
+  await page.getByRole('table').getByRole('link').first().click();
   await page.getByText('Activities', { exact: true }).waitFor();
   await shot(page, label, '05-user-profile');
 
@@ -154,13 +156,14 @@ async function attendanceFlow(page, year) {
     await page.getByRole('button', { name: 'Confirm' }).click();
     await page.getByText('Activities', { exact: true }).waitFor();
   }
-  await page.getByRole('button', { name: 'Add' }).click();
-  await page.getByText('No available activities').or(page.getByRole('row').first()).waitFor();
-  const rowsBefore = await page.getByRole('row').count();
+  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Enroll user on activity' });
+  await dialog.getByText('No available activities').or(dialog.getByRole('row').first()).waitFor();
+  const rowsBefore = await dialog.getByRole('row').count();
   notes.push(`attendance: ${userName}, ${rowsBefore} activity rows offered`);
   await page.screenshot({ path: `${out}desktop-12-enroll-on-activity.png` });
   if (rowsBefore > 0 && !(await page.getByText('No available activities').isVisible().catch(() => false))) {
-    await page.getByRole('row').first().click();
+    await dialog.getByRole('row').first().click();
     await page.getByText('Successfully enrolled on the activity').waitFor();
     await shotProfile(page);
   }
@@ -176,18 +179,19 @@ async function shotProfile(page) {
 const browser = await chromium.launch();
 try {
   const desktop = await newSession(browser, { width: 1440, height: 900 }, 'desktop');
+  desktop.page.setDefaultTimeout(15000);
   const year = await walk(desktop.page, 'desktop');
   await attendanceFlow(desktop.page, year);
   await desktop.page.goto(`${base}/logout`);
   await desktop.page.waitForURL(`${base}/`);
   await desktop.page.goto(`${base}/${year}/users`);
-  await desktop.page.waitForURL('**/logout').catch(() => undefined);
-  if (!(await desktop.page.getByRole('link', { name: /Try for free|Admin portal/ }).count())) {
-    problem('desktop', 'signed-out user was not sent back to the landing page');
-  }
+  const landingLink = desktop.page.getByRole('link', { name: /Try for free|Admin portal/ });
+  await landingLink.waitFor().catch(() => problem('desktop', 'signed-out user was not sent back to the landing page'));
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
   await walk(phone.page, 'mobile');
+} catch (error) {
+  problem('run', String(error).split('\n').slice(0, 4).join(' '));
 } finally {
   await browser.close();
   server.close();

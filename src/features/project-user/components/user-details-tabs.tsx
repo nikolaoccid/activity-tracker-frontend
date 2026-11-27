@@ -116,11 +116,11 @@ export function UserDetailsTabs({
         </ProfileItem>
         <ButtonContainer>
           {studentOnSchoolYear === null || studentOnSchoolYear?.status === 'inactive' ? (
-            <Button backgroundColor="#5cb85c" onClick={onEnroll}>
+            <Button backgroundColor="#2e7d32" onClick={onEnroll}>
               {t('Enroll on the academic year')}
             </Button>
           ) : (
-            <Button backgroundColor="#d9534f" onClick={onUnenroll}>
+            <Button backgroundColor="#c62828" onClick={onUnenroll}>
               {t('Withdraw enrollment on the academic year')}
             </Button>
           )}

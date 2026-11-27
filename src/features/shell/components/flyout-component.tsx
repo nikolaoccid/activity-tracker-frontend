@@ -24,11 +24,12 @@ export function FlyoutComponent({ flyoutWidth, flyoutTitle, onHide, RenderCompon
   return (
     <Flyout
       show
+      ariaLabelledBy="flyout-title"
       animationDuration={100}
-      width={flyoutWidth}
+      width={flyoutWidth && `min(100vw, max(${flyoutWidth}, 420px))`}
       header={
         <Column>
-          <PanelTitle>{flyoutTitle}</PanelTitle>
+          <PanelTitle id="flyout-title">{flyoutTitle}</PanelTitle>
           <PanelSubtitle>
             {t('Academic year')}: {schoolYear?.startYear} / {schoolYear?.endYear}
           </PanelSubtitle>

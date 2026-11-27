@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { UserBadge } from '../../auth';
 import { useSelectedSchoolYear } from '../../school-year';
 
-const Container = styled.div`
+const Container = styled.header`
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -15,7 +15,8 @@ const Container = styled.div`
   border-top-right-radius: 15px;
   font-family: Axiforma;
 `;
-const HeaderText = styled.span`
+const HeaderText = styled.h1`
+  margin: 0;
   font-weight: bold;
   font-size: 24px;
 `;

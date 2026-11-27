@@ -53,4 +53,8 @@ export const RowLink = styled(Link)`
   color: inherit;
   text-decoration: none;
   font-weight: inherit;
+  &:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
 `;

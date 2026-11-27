@@ -9,7 +9,7 @@ const Container = styled.div<{ status: StatusValue }>`
   padding: 0px 5px;
   height: 20px;
   background-color: ${(props) =>
-    props.status === 'active' ? '#5cb85c' : props.status === 'pending' ? '#3e5c74' : '#d9534f'};
+    props.status === 'active' ? '#2e7d32' : props.status === 'pending' ? '#3e5c74' : '#c62828'};
 `;
 const Text = styled.span`
   font-family: Axiforma;
