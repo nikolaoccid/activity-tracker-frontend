@@ -34,8 +34,11 @@ export function useSheetBehavior(onClose: () => void) {
     if (event.key !== 'Tab' || !panel.current) return;
     const items = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
     const [first, last] = [items[0], items[items.length - 1]];
-    if (event.shiftKey && document.activeElement === first) event.preventDefault(), last?.focus();
-    else if (!event.shiftKey && document.activeElement === last) event.preventDefault(), first?.focus();
+    // Tab on the last control wraps to the first, Shift+Tab on the first wraps to the last.
+    const [edge, opposite] = event.shiftKey ? [first, last] : [last, first];
+    if (document.activeElement !== edge) return;
+    event.preventDefault();
+    opposite?.focus();
   };
 
   return { panel, onKeyDown };
