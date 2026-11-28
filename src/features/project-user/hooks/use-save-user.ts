@@ -8,7 +8,7 @@ export const useSaveUser = () =>
     mutationFn: ({ id, user }: { id?: number; user: CreateProjectUserDto }) =>
       id === undefined ? createUser(user) : updateUser(id, { ...user, id }),
     invalidate: [projectUserKeys.all, [queryRoots.statistics]],
-    success: ({ id }) => (id === undefined ? 'User created succesfully' : "User's data updated"),
+    success: ({ id }) => (id === undefined ? 'User created successfully' : "User's data updated"),
     error: ({ id }) =>
-      id === undefined ? 'User not created succesfully, try again' : "User's data not updated, try again",
+      id === undefined ? 'User could not be created, try again' : "User's data not updated, try again",
   });

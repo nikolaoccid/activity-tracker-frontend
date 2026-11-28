@@ -47,12 +47,12 @@ export const CreateSchoolYear = ({ hideHero = false }) => {
       <Content hideHero={hideHero}>
         {!hideHero && (
           <HeaderTextWithSubtext
-            title={'Create a academic year'}
-            subtext="Choose a academic year you would like to create"
+            title={'Create an academic year'}
+            subtext="Choose an academic year you would like to create"
           />
         )}
         <Select onChange={(e: ChangeEvent<HTMLSelectElement>) => setSelectedYear(e.target.value)} value={selectedYear}>
-          <option value="choose">{t('Choose a academic year')}</option>
+          <option value="choose">{t('Choose an academic year')}</option>
           {generatedSchoolYears?.map((schoolYear) => (
             <option key={schoolYear} value={schoolYear}>
               {schoolYear} / {schoolYear + 1}

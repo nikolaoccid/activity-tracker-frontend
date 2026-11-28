@@ -41,7 +41,7 @@ export const DemoLogin = () => {
   return (
     <Container>
       <Title>{t('Demo login')}</Title>
-      <p>{t('Note: Database restores every 45 minutes')}</p>
+      <p>{t('Note: the database is restored every 45 minutes')}</p>
       <Button onClick={login}>DEMO</Button>
     </Container>
   );

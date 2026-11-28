@@ -57,7 +57,7 @@ export function menuSections({ t, startYear, yearTitle }: MenuContext): MenuSect
         { name: t('Settings'), icon: IoMdSettings, match: 'settings', href: `/${startYear}/settings` },
       ],
     },
-    { items: [{ name: t('Logout'), icon: IoLogOut, match: 'logout', href: '/logout' }] },
+    { items: [{ name: t('Log out'), icon: IoLogOut, match: 'logout', href: '/logout' }] },
   ];
 }
 

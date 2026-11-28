@@ -24,10 +24,10 @@ export function RequestTable({ requests, onEdit, onDelete }: RequestTableProps) 
           <TableRow>
             <td />
             <HeaderData>{t('Title')}</HeaderData>
-            <HeaderData>{t('Store Info')}</HeaderData>
+            <HeaderData>{t('Store info')}</HeaderData>
             <HeaderData>{t('Description')}</HeaderData>
             <HeaderData>{t('Quantity')}</HeaderData>
-            <HeaderData>{t('Cost Per Unit')}</HeaderData>
+            <HeaderData>{t('Cost per unit')}</HeaderData>
           </TableRow>
         </thead>
         <tbody>
@@ -39,7 +39,7 @@ export function RequestTable({ requests, onEdit, onDelete }: RequestTableProps) 
               <TableData centered onClick={() => onEdit(request.id)}>
                 {request.userRequestTitle}
               </TableData>
-              <TableData centered label={t('Store Info')} onClick={() => onEdit(request.id)}>
+              <TableData centered label={t('Store info')} onClick={() => onEdit(request.id)}>
                 {request.userRequestStoreInfo}
               </TableData>
               <TableData centered label={t('Description')} onClick={() => onEdit(request.id)}>
@@ -48,7 +48,7 @@ export function RequestTable({ requests, onEdit, onDelete }: RequestTableProps) 
               <TableData centered label={t('Quantity')} onClick={() => onEdit(request.id)}>
                 {request.userRequestQuantity}
               </TableData>
-              <TableData centered label={t('Cost Per Unit')} onClick={() => onEdit(request.id)}>
+              <TableData centered label={t('Cost per unit')} onClick={() => onEdit(request.id)}>
                 {request.userRequestCostPerUnit}
               </TableData>
               <Icon>

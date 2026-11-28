@@ -27,7 +27,7 @@ export const useEnrollUser = (userId: number, schoolYearId: number) =>
         ? updateEnrollment(existing.id, { id: existing.id, status: 'active', ...form })
         : createEnrollment({ userId, schoolYearId, status: 'active', ...form }),
     invalidate: STALE_WITH_ENROLLMENT,
-    success: 'Successfully enrolled on the academic year.',
+    success: 'Successfully enrolled on the academic year',
     error: 'The user was not enrolled on the academic year',
   });
 
@@ -37,6 +37,6 @@ export const useUnenrollUser = () =>
     mutationFn: (enrollment: StudentOnSchoolYearResponse) =>
       updateEnrollment(enrollment.id, { id: enrollment.id, status: 'inactive' }),
     invalidate: STALE_WITH_ENROLLMENT,
-    success: 'The user was successfully updated for the academic year.',
+    success: 'The user was successfully updated for the academic year',
     error: 'The user was not updated for the academic year',
   });

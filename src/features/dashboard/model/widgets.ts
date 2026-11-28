@@ -41,7 +41,7 @@ export function usersTabWidgets({ t, users }: Sources): WidgetSpec[] {
   return when(users, (u) => [
     { type: 'Users', title: t('Total users'), value: u.totalUsers },
     { type: 'Activity', title: t('Active users'), value: u.activeUsers },
-    { type: 'Value', title: t('User activites total'), value: u.totalActivities },
+    { type: 'Value', title: t('Total user activities'), value: u.totalActivities },
     { type: 'Associate', title: t('Enrolled activities'), value: u.activeActivities },
   ]);
 }

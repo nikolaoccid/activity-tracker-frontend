@@ -16,5 +16,5 @@ export function Logout() {
     navigate('/');
   }, [navigate, queryClient]);
 
-  return <h1>{t('Logout')}</h1>;
+  return <h1>{t('Log out')}</h1>;
 }

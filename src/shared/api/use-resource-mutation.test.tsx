@@ -41,12 +41,12 @@ describe('useResourceMutation', () => {
         useResourceMutation({
           mutationFn: async (variables: { id?: number }) => variables.id ?? 0,
           invalidate: [],
-          success: ({ id }) => (id === undefined ? 'User created succesfully' : "User's data updated"),
+          success: ({ id }) => (id === undefined ? 'User created successfully' : "User's data updated"),
         }),
       { wrapper },
     );
     await act(() => result.current.mutateAsync({}));
-    expect(toastSuccess).toHaveBeenCalledWith('User created succesfully');
+    expect(toastSuccess).toHaveBeenCalledWith('User created successfully');
   });
 
   it('toasts the default error and does not invalidate when the write fails', async () => {
