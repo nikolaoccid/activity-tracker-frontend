@@ -1,0 +1,57 @@
+import { useTranslation } from 'react-i18next';
+import { GoDotFill } from 'react-icons/go';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ClockLoader } from 'react-spinners';
+
+import { AssociateActivityResponse } from '../../../shared/api';
+import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
+import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
+import { formatPrice } from '../../../shared/utils/format-price.ts';
+import { useDeleteActivity } from '../../activity';
+
+export function ProjectAssociateActivityTable({ activities }: { activities: AssociateActivityResponse[] | undefined }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { startYear, projectAssociateId } = useParams();
+  const { mutate: deleteActivity } = useDeleteActivity();
+  const onRowClick = (activity: AssociateActivityResponse) =>
+    navigate(`/${startYear}/project-associates/${projectAssociateId}/activities/${activity?.id}/edit`);
+
+  if (!activities) {
+    return <Spinner SpinnerComponent={ClockLoader} color={colors.blue500} />;
+  }
+
+  return (
+    <TableContainer padded>
+      <Table stackOnMobile>
+        <tbody>
+          {activities.map((activity) => (
+            <TableRow clickable key={activity.id}>
+              <Icon onClick={() => onRowClick(activity)}>
+                <GoDotFill
+                  size={18}
+                  color={
+                    activity.activityStatus === 'active'
+                      ? 'green'
+                      : activity.activityStatus === 'inactive'
+                      ? 'red'
+                      : colors.dotPending
+                  }
+                />
+              </Icon>
+              <TableData onClick={() => onRowClick(activity)}>{activity?.activityName}</TableData>
+              <TableData label={t('Price')} onClick={() => onRowClick(activity)}>
+                {formatPrice(activity.activityPrice, t('Free'))}
+              </TableData>
+              <Icon>
+                <DeleteButton onClick={() => deleteActivity(activity.id)} style={{ margin: '10px' }} />
+              </Icon>
+            </TableRow>
+          ))}
+        </tbody>
+      </Table>
+    </TableContainer>
+  );
+}

@@ -1,0 +1,71 @@
+import { useFormik } from 'formik';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { PuffLoader } from 'react-spinners';
+
+import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
+import { ReadOnlyField, SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
+import { FormScreen } from '../../../shared/ui/form-screen.tsx';
+import { Spinner } from '../../../shared/ui/spinner.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
+import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
+import { type EnrollmentForm, useEnrollUser } from '../hooks/use-enrollment.ts';
+import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
+import { enrollmentSchema } from '../model/enrollment-schema.ts';
+
+export const EnrollStudentOnSchoolYear = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { schoolYear, user: projectUser, enrollment: studentOnSchoolYear, isLoading } = useUserEnrollment();
+  const { mutate: enrollUser, isLoading: isEnrolling } = useEnrollUser(projectUser?.id ?? 0, schoolYear?.id ?? 0);
+  const formik = useFormik({
+    initialValues: {
+      sourceSystem: studentOnSchoolYear?.sourceSystem ?? '',
+      protectionType: studentOnSchoolYear?.protectionType ?? '',
+      dateOfEnrollment: frontendFormattedDate(studentOnSchoolYear?.dateOfEnrollment),
+    },
+    enableReinitialize: true,
+    validationSchema: enrollmentSchema,
+    onSubmit: (form, helpers) =>
+      enrollUser(
+        { existing: studentOnSchoolYear, form: form as EnrollmentForm },
+        {
+          onSuccess: () => navigate(-1),
+          onError: (error) => applyServerErrors(helpers, Object.keys(form), error),
+        },
+      ),
+  });
+
+  if (isLoading || isEnrolling) {
+    return <Spinner SpinnerComponent={PuffLoader} color={colors.blue500} />;
+  }
+
+  return (
+    <FormScreen formik={formik} submit={<button type="submit">{t('Confirm')}</button>}>
+      <ReadOnlyField
+        id="childName"
+        label={t("Child's full name")}
+        value={`${projectUser?.childName} ${projectUser?.childSurname}`}
+      />
+
+      <SelectField name="sourceSystem" label={t('User source system')}>
+        <option defaultChecked value="">
+          {t('Choose source system')}
+        </option>
+        <option value="czss">{t('Social welfare')}</option>
+        <option value="obiteljskicentar">{t('Family center')}</option>
+      </SelectField>
+
+      <SelectField name="protectionType" label={t('Enrollment basis')}>
+        <option defaultChecked value="">
+          {t('Choose enrollment basis')}
+        </option>
+        <option value="zmn">{t('ZMN')}</option>
+        <option value="preporuka">{t('Recommendation')}</option>
+        <option value="udomiteljstvo">{t('Foster parents')}</option>
+      </SelectField>
+
+      <TextField name="dateOfEnrollment" label={t('Enrollment date')} type="date" />
+    </FormScreen>
+  );
+};

@@ -1,0 +1,135 @@
+/*
+ * Document defaults the look was built on (they used to arrive with the old UI kit's stylesheet, after our own
+ * styles). Kept as plain element rules so nothing else depends on that kit.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+body {
+  font-family: 'Source Sans Pro', SourceSansPro, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--color-text-body);
+  background-color: transparent;
+}
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* the reset above makes buttons inherit the dark text color; the default blue button needs white on blue */
+button {
+  color: var(--color-white);
+}
+button:disabled {
+  color: var(--color-text-disabled);
+}
+[role='button'] {
+  cursor: pointer;
+}
+hr {
+  margin-bottom: 20px;
+  margin-top: 20px;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+img {
+  vertical-align: middle;
+}
+p {
+  margin: 0 0 16px;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+}
+h3 {
+  font-size: 20px;
+  line-height: 32px;
+}
+h4 {
+  font-size: 18px;
+  line-height: 24px;
+}
+h5 {
+  font-size: 16px;
+  line-height: 24px;
+}
+h6 {
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.25px;
+}
+small {
+  font-size: 14px !important;
+  line-height: 20px;
+}
+
+@font-face {
+  font-family: SourceSansPro;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/SourceSansPro-normal-400.woff) format('woff');
+}
+@font-face {
+  font-family: SourceSansPro;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/SourceSansPro-italic-400.woff) format('woff');
+}
+@font-face {
+  font-family: SourceSansPro;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(./fonts/SourceSansPro-normal-600.woff) format('woff');
+}
+@font-face {
+  font-family: SourceSansPro;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./fonts/SourceSansPro-normal-700.woff) format('woff');
+}
+
+/* Narrow screens: headings shrink and break instead of taking three lines or pushing the page sideways. */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(18px, 6vw, 32px);
+  }
+  h2 {
+    font-size: clamp(16px, 5.5vw, 24px);
+    line-height: 1.3;
+  }
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+}

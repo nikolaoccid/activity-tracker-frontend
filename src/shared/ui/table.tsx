@@ -1,0 +1,117 @@
+import styled from '@emotion/styled';
+import { ComponentProps } from 'react';
+import { Link } from 'react-router-dom';
+
+import { colors, fontSize, media, radius, space } from './theme.ts';
+
+/** Scroll wrapper around a table; `padded` adds the top spacing used under a section header. */
+export const TableContainer = styled.div<{ padded?: boolean }>`
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  padding: ${({ padded }) => (padded ? '10px 25px 0 25px' : '0 25px')};
+  overflow-x: auto;
+  container-type: inline-size;
+  ${media.phone} {
+    padding-left: ${space.lg};
+    padding-right: ${space.lg};
+  }
+`;
+
+/** Width of the table's own container (sheet or page column) below which rows stack into cards. */
+const DEFAULT_STACK_BELOW = 540;
+
+/**
+ * `stackOnMobile`: when its container is narrower than `stackBelow` px (default 540, tables with few narrow columns can pass less) each row becomes a card of labelled values (give data cells a `label`).
+ * `scrollOnMobile`: opt-out with a reason, for a table that must stay a grid; keep it scrollable and focusable.
+ * One of the two is required, see `table-guard.test.ts`.
+ */
+export const Table = styled.table<{
+  fullWidth?: boolean;
+  stackOnMobile?: boolean;
+  scrollOnMobile?: string;
+  stackBelow?: number;
+}>`
+  font-family: Axiforma;
+  font-size: ${fontSize.sm};
+  color: ${colors.textMutedAlt};
+  font-weight: normal;
+  ${({ fullWidth }) => fullWidth && 'width: 100%;'}
+  ${({ stackOnMobile, stackBelow = DEFAULT_STACK_BELOW }) =>
+    stackOnMobile &&
+    `
+    @container (max-width: ${stackBelow}px) {
+      display: block;
+      thead { display: none; }
+      tbody { display: block; }
+      td[data-label]::before { content: attr(data-label) ': '; color: ${colors.textFaint}; }
+      td[data-label]:empty { display: none; }
+      tr {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        column-gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid ${colors.borderLight};
+      }
+      td { display: block; grid-column: 2 / span 3; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
+      td[data-icon]:first-of-type { grid-column: 1; grid-row: 1; }
+      td[data-icon]:first-of-type + td, td:first-of-type:not([data-icon]) { grid-column: 2; grid-row: 1; font-weight: bold; }
+      td[data-icon]:last-of-type:not(:first-of-type) { grid-column: 3; grid-row: 1; }
+    }
+  `}
+`;
+
+export const TableRow = styled.tr<{ clickable?: boolean }>`
+  &:hover {
+    background-color: ${colors.surfaceHover};
+    border-radius: ${radius.lg};
+    cursor: ${({ clickable }) => (clickable ? 'pointer' : 'default')};
+  }
+`;
+
+const Cell = styled.td<{ centered?: boolean }>`
+  padding-top: 10px;
+  ${({ centered }) => centered && 'text-align: center;'}
+`;
+
+type TableDataProps = ComponentProps<typeof Cell> & { label?: string };
+
+/** `label` names the cell on phones, where rows are stacked and the header row is hidden. */
+export function TableData({ label, ...props }: TableDataProps) {
+  return <Cell data-label={label} {...props} />;
+}
+
+export const TableDataLeft = styled.td`
+  text-align: left;
+`;
+
+const IconCell = styled.td<{ pointer?: boolean }>`
+  width: 2%;
+  padding-top: 10px;
+  padding-right: 10px;
+  white-space: nowrap;
+  ${({ pointer }) => pointer && 'cursor: pointer;'}
+`;
+
+/** Narrow leading or trailing cell that holds an icon; marked so stacked phone rows can place it. */
+export function Icon(props: ComponentProps<typeof IconCell>) {
+  return <IconCell data-icon {...props} />;
+}
+
+export const HeaderData = styled.th`
+  font-weight: bold;
+  text-wrap: normal;
+  word-wrap: break-word;
+`;
+
+/** Link inside a row's main cell: keyboard users reach the row's detail page through it. */
+export const RowLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+  font-weight: inherit;
+  &:hover {
+    color: inherit;
+    text-decoration: underline;
+  }
+`;
