@@ -408,6 +408,44 @@ async function enrolmentWizard(page, year, label) {
   notes.push(`statistics changed after the wizard: ${before !== after}`);
 }
 
+// Tablet width: stat cards sit two to a row, and the category table keeps its first column while it scrolls sideways.
+async function tabletDashboard(browser) {
+  const { context, page } = await newSession(browser, { width: 820, height: 1100 }, 'tablet');
+  await login(page);
+  await page
+    .getByRole('link', { name: /\d{4} \/ \d{4}/ })
+    .first()
+    .click();
+  await page.getByText('Estimated project value').first().waitFor();
+  const [first, second] = await Promise.all(
+    ['Estimated project value', 'Real project costs'].map((text) =>
+      page.getByText(text, { exact: true }).first().boundingBox(),
+    ),
+  );
+  if (!first || !second || Math.abs(first.y - second.y) > 2 || first.x === second.x)
+    problem('tablet/dashboard', 'the stat cards are not two to a row');
+  await page.screenshot({ path: `${out}tablet-03-dashboard.png`, fullPage: true });
+  await page.getByText('Associates statistics', { exact: true }).first().click();
+  await page.locator('th:visible').filter({ hasText: 'Associates in category' }).first().waitFor();
+  const frozen = await page.evaluate(() => {
+    const table = [...document.querySelectorAll('table')].find((t) => t.offsetParent !== null && t.querySelector('th'));
+    const box = table?.parentElement;
+    if (!table || !box) return 'no table';
+    box.scrollLeft = box.scrollWidth;
+    const cell = table.querySelector('tbody td:first-of-type');
+    const visible = cell.getBoundingClientRect().left - box.getBoundingClientRect().left;
+    return box.scrollWidth > box.clientWidth
+      ? visible < 4
+        ? 'ok'
+        : `first column scrolled away (${Math.round(visible)})`
+      : 'no overflow';
+  });
+  if (!['ok', 'no overflow'].includes(frozen)) problem('tablet/dashboard', frozen);
+  notes.push(`tablet dashboard: category table first column: ${frozen}`);
+  await page.screenshot({ path: `${out}tablet-03-dashboard-scrolled.png` });
+  await context.close();
+}
+
 const browser = await chromium.launch();
 try {
   const desktop = await newSession(browser, { width: 1440, height: 900 }, 'desktop');
@@ -423,6 +461,7 @@ try {
   await landingLink.waitFor().catch(() => problem('desktop', 'signed-out user was not sent back to the landing page'));
 
   await staleRelease(browser);
+  await tabletDashboard(browser);
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
   const phoneYear = await walk(phone.page, 'mobile');

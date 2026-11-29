@@ -25,7 +25,7 @@ const Title = styled.span`
   font-weight: 500;
   font-size: ${fontSize.sm};
   color: ${colors.textSlate};
-  white-space: nowrap;
+  text-wrap: balance;
 `;
 const Value = styled.span`
   font-family: Axiforma;

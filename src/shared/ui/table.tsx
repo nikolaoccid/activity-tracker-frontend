@@ -31,6 +31,8 @@ export const Table = styled.table<{
   stackOnMobile?: boolean;
   scrollOnMobile?: string;
   stackBelow?: number;
+  /** Wide tables that scroll sideways keep their first column (the row's name) in view. */
+  stickyFirstColumn?: boolean;
 }>`
   font-family: Axiforma;
   font-size: ${fontSize.sm};
@@ -38,6 +40,19 @@ export const Table = styled.table<{
   font-weight: normal;
   border-collapse: collapse;
   ${({ fullWidth }) => fullWidth && 'width: 100%;'}
+  ${({ stickyFirstColumn }) =>
+    stickyFirstColumn &&
+    `
+    thead tr { background-color: ${colors.surfaceAlt}; }
+    th:first-of-type, td:first-of-type {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      min-width: 130px;
+      background-color: inherit;
+      box-shadow: 1px 0 0 ${colors.border};
+    }
+  `}
   ${({ stackOnMobile, stackBelow = DEFAULT_STACK_BELOW }) =>
     stackOnMobile &&
     `
@@ -64,6 +79,7 @@ export const Table = styled.table<{
 `;
 
 export const TableRow = styled.tr<{ clickable?: boolean }>`
+  background-color: ${colors.white};
   border-bottom: 1px solid ${colors.border};
   transition: background-color 0.12s;
   &:last-of-type {
