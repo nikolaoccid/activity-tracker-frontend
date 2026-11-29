@@ -7,7 +7,8 @@ import { projectUserKeys } from '../api/project-user.api.ts';
 
 export interface Reenrolment {
   users: EnrolledUserResponse[];
-  fromSchoolYearId: number;
+  /** Previous school year, when there is one; the enrolment basis is copied from it. */
+  fromSchoolYearId?: number;
   toSchoolYearId: number;
   /** yyyy-mm-dd, as the date field gives it; used for the school-year and the activity enrolments. */
   date: string;
@@ -18,7 +19,7 @@ export interface Reenrolment {
 /** Enrols one returning child: the basis is copied from the previous year; a withdrawn enrolment is re-activated. */
 async function reenrolOne(user: EnrolledUserResponse, plan: Reenrolment) {
   const [previous, existing] = await Promise.all([
-    getEnrollment(user.id, plan.fromSchoolYearId),
+    plan.fromSchoolYearId ? getEnrollment(user.id, plan.fromSchoolYearId) : null,
     getEnrollment(user.id, plan.toSchoolYearId),
   ]);
   const form = {

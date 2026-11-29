@@ -10,6 +10,8 @@
     "Choose an academic year you would like to create": "Choose an academic year you would like to create",
     "Change the academic year": "Change the academic year",
     "Dashboard": "Dashboard",
+    "Users not yet enrolled in {{year}}.": "Users not yet enrolled in {{year}}.",
+    "Everyone is already enrolled in {{year}}.": "Everyone is already enrolled in {{year}}.",
     "Users": "Users",
     "Associates": "Associates",
     "Associate": "Associate",
@@ -280,8 +282,6 @@
     "Finish without requests": "Finish without requests",
     "Clear selection": "Clear selection",
     "Select all": "Select all",
-    "Everyone from {{previous}} is already enrolled in {{year}}.": "Everyone from {{previous}} is already enrolled in {{year}}.",
-    "There is no previous school year to re-enrol from.": "There is no previous school year to re-enrol from.",
     "Enrol selected ({{count}})": "Enrol selected ({{count}})",
     "Enrol and finish": "Enrol and finish",
     "Next: activities": "Next: activities",
@@ -324,7 +324,6 @@
     "Not every user could be enrolled, check the list and try again": "Not every user could be enrolled, check the list and try again",
     "Set when the user starts and what they actually pay for each activity.": "Set when the user starts and what they actually pay for each activity.",
     "Tick every activity the user will attend. You can skip this and add activities later.": "Tick every activity the user will attend. You can skip this and add activities later.",
-    "Users enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Users enrolled in {{previous}} who are not yet enrolled in {{year}}.",
     "Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from last year."
   }
 }

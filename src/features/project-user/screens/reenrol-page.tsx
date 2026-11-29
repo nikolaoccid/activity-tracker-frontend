@@ -17,7 +17,7 @@ import { ChildPicker } from '../components/child-picker.tsx';
 import { ActivityPicker, type Choice } from '../components/wizard/activity-picker.tsx';
 import { StepForm } from '../components/wizard/step-form.tsx';
 import { WizardFooter } from '../components/wizard/wizard-footer.tsx';
-import { useEnrolledUsers } from '../hooks/use-enrolled-users.ts';
+import { useAllUsers, useEnrolledUsers } from '../hooks/use-enrolled-users.ts';
 import { useReenrol } from '../hooks/use-reenrol.ts';
 
 const toggled = <T,>(items: Set<T>, item: T) => {
@@ -33,7 +33,7 @@ export function ReenrolPage() {
   const { data: year } = useSelectedSchoolYear();
   // isInitialLoading, not isLoading: a disabled query (no previous school year) stays "loading" forever in react-query v4
   const { data: previous, isInitialLoading: loadingPrevious } = useSchoolYear(year ? year.startYear - 1 : undefined);
-  const { data: before, isInitialLoading: loadingBefore } = useEnrolledUsers(previous?.id);
+  const { data: everyone, isInitialLoading: loadingEveryone } = useAllUsers(year?.id);
   const { data: now, isInitialLoading: loadingNow } = useEnrolledUsers(year?.id);
   const { data: activities } = useActivities({ status: 'active', schoolYearId: year?.id }, year !== undefined);
   const { mutate: reenrol, isLoading: isSaving } = useReenrol();
@@ -44,16 +44,15 @@ export function ReenrolPage() {
   useScrollToTop(stage);
 
   const enrolledNow = new Set((now ?? []).map((user) => user.id));
-  const returning = (before ?? []).filter((user) => !enrolledNow.has(user.id));
+  const returning = (everyone ?? []).filter((user) => !enrolledNow.has(user.id));
   const usersUrl = `/${year?.startYear}/users`;
   const picked = returning.filter((user) => chosen.has(user.id));
   const submit = () =>
     year &&
-    previous &&
     reenrol(
       {
         users: picked,
-        fromSchoolYearId: previous.id,
+        fromSchoolYearId: previous?.id,
         toSchoolYearId: year.id,
         date,
         activities: Object.entries(activityChoice).map(([id, { actualPrice }]) => ({
@@ -70,11 +69,10 @@ export function ReenrolPage() {
         : { ...current, [id]: { actualPrice: 0 } },
     );
 
-  if (loadingPrevious || loadingBefore || loadingNow || isSaving) {
+  if (loadingPrevious || loadingEveryone || loadingNow || isSaving) {
     return <Spinner SpinnerComponent={PuffLoader} color={colors.blue500} />;
   }
   const label = `${year?.startYear}/${year?.endYear}`;
-  const previousLabel = previous ? `${previous.startYear}/${previous.endYear}` : '';
   const choosing = stage === 'children';
   return (
     <PageFrame headerText={t('Re-enrol returning users')} bare>
@@ -82,10 +80,7 @@ export function ReenrolPage() {
         <h2>{choosing ? t('Who is coming back?') : t('Add activities?')}</h2>
         <p>
           {choosing
-            ? t('Users enrolled in {{previous}} who are not yet enrolled in {{year}}.', {
-                previous: previousLabel,
-                year: label,
-              })
+            ? t('Users not yet enrolled in {{year}}.', { year: label })
             : t(
                 'Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from last year.',
               )}
@@ -107,14 +102,7 @@ export function ReenrolPage() {
               </SecondaryButton>
             </CardHeader>
             {returning.length === 0 ? (
-              <CardBody>
-                {previous
-                  ? t('Everyone from {{previous}} is already enrolled in {{year}}.', {
-                      previous: previousLabel,
-                      year: label,
-                    })
-                  : t('There is no previous school year to re-enrol from.')}
-              </CardBody>
+              <CardBody>{t('Everyone is already enrolled in {{year}}.', { year: label })}</CardBody>
             ) : (
               <ChildPicker children={returning} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
             )}
