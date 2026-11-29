@@ -11,10 +11,7 @@ export const NavigationContainer = styled.nav`
   flex-direction: column;
   padding: 24px 20px 0px;
 
-  border-top-left-radius: 15px;
-  border-bottom-left-radius: 15px;
-
-  background-color: ${colors.navy900};
+  background: linear-gradient(180deg, ${colors.navy900} 0%, ${colors.navy950} 100%);
   color: ${colors.textOnDark};
 
   font-family: Axiforma;
@@ -40,7 +37,8 @@ export const NavigationContainer = styled.nav`
     align-self: stretch;
     height: auto;
     padding: env(safe-area-inset-top) ${space.lg} 0;
-    border-radius: 0 0 15px 15px;
+    background: ${colors.navy900};
+    border-radius: 0;
   }
 
   /* short screens (folded flip phones, landscape): the bar scrolls away instead of eating the view */
@@ -61,9 +59,9 @@ export const SectionContainer = styled.div<{ isOpen: boolean }>`
     max-height: calc(100dvh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
     overflow-y: auto;
     padding-bottom: ${space.md};
-    background-color: ${colors.navy950};
+    background-color: ${colors.navy900};
     border-radius: 0 0 ${radius.xl} ${radius.xl};
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 16px 32px rgba(5, 16, 51, 0.35);
   }
 `;
 export const MenuButton = styled.button`

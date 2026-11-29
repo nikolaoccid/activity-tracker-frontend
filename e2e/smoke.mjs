@@ -127,6 +127,12 @@ async function walk(page, label) {
     .first()
     .waitFor();
   await shot(page, label, '03-dashboard');
+  if (label === 'mobile') {
+    const menu = page.getByRole('button', { name: 'Menu' });
+    await menu.click();
+    await page.screenshot({ path: `${out}mobile-03b-menu-open.png` });
+    await menu.click();
+  }
   for (const tab of ['Users statistics', 'Associates statistics']) {
     await page.getByText(tab, { exact: true }).first().click();
     await shot(page, label, `03-dashboard-${tab.split(' ')[0].toLowerCase()}`);
