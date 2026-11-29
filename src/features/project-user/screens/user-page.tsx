@@ -34,7 +34,7 @@ export function UserPage() {
   const go = (step: Parameters<typeof stepPath>[2]) => navigate(stepPath(startYear, user.id, step));
   return (
     <PageFrame headerText={`${user.childName} ${user.childSurname}`}>
-      <UserSummary user={user} enrollment={enrollment} usersUrl={`/${startYear}/users`} onEdit={() => go('details')} />
+      <UserSummary user={user} usersUrl={`/${startYear}/users`} onEdit={() => go('details')} />
       <EnrollmentCard
         year={year}
         enrollment={enrollment}

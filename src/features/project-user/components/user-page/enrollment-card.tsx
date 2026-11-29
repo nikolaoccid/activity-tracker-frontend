@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StudentOnSchoolYearResponse } from '../../../../shared/api';
 import { Card, CardBody, CardHeader } from '../../../../shared/ui/card.tsx';
 import { Button, SecondaryButton } from '../../../../shared/ui/common-styles.ts';
+import { Pill } from '../../../../shared/ui/pill.tsx';
 import { DetailRow } from '../../../../shared/ui/profile.tsx';
 import { colors } from '../../../../shared/ui/theme.ts';
 import { croatianDateFormat } from '../../../../shared/utils/croatian-date-format.ts';
@@ -40,6 +41,8 @@ export function EnrollmentCard({
     <Card>
       <CardHeader>
         <h2>{t('Enrolment {{year}}', { year })}</h2>
+        {active && <Pill tone="success">{t('Enrolled')}</Pill>}
+        {enrollment?.status === 'inactive' && <Pill tone="danger">{t('Withdrawn')}</Pill>}
       </CardHeader>
       <CardBody>
         {active ? (

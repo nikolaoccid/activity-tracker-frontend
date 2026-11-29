@@ -294,7 +294,10 @@ async function enrolOnly(page, year, label) {
   const id = await createChild(page, year, 'EnrolOnly');
   await page.goto(`${base}/${year}/users/${id}`);
   await page.getByRole('heading', { name: 'EnrolOnly Child' }).first().waitFor();
-  await page.getByText('Not enrolled', { exact: true }).first().waitFor();
+  await page
+    .getByText(/^Not enrolled in/)
+    .first()
+    .waitFor();
   await page.screenshot({ path: `${out}${label}-15-user-not-enrolled.png`, fullPage: true });
   await page.getByRole('button', { name: /^Enrol in/ }).click();
   await page.getByRole('heading', { name: 'Enrol on the school year' }).waitFor();

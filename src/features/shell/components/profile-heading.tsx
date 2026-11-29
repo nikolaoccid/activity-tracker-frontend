@@ -51,7 +51,8 @@ export function ProfileHeading({
   backLabel: string;
   title: string;
   subtitle?: ReactNode;
-  status: ReactNode;
+  /** Optional badge for a status of the record itself (a club is active or not). */
+  status?: ReactNode;
   onEdit: () => void;
 }) {
   const { t } = useTranslation();
