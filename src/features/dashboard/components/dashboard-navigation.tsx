@@ -1,40 +1,22 @@
-import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
-import { fontSize, space } from '../../../shared/ui/theme.ts';
+import { Tabs } from '../../../shared/ui/tabs.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 import { navEnum } from '../model/dashboard-sections.ts';
 
-const HeaderTitle = styled.span<{ active: boolean }>`
-  font-family: Axiforma;
-  font-weight: bold;
-  font-size: ${fontSize.sm};
-  text-decoration: ${(props) => (props.active ? 'underline' : 'none')};
-
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-const Container = styled.div`
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  gap: ${space.sm} ${space.xl};
-`;
 export function DashboardNavigation({ nav, setNav }: { nav: string; setNav: (nav: string) => void }) {
   const { t } = useTranslation();
   const { data: schoolYear } = useSelectedSchoolYear();
   return (
-    <Container>
-      <HeaderTitle onClick={() => setNav(navEnum.overview)} active={nav === navEnum.overview}>
-        {t('Overview')} {schoolYear?.startYear}/{schoolYear?.endYear}
-      </HeaderTitle>
-      <HeaderTitle onClick={() => setNav(navEnum.users)} active={nav === navEnum.users}>
-        {t('Users statistics')}
-      </HeaderTitle>
-      <HeaderTitle onClick={() => setNav(navEnum.associates)} active={nav === navEnum.associates}>
-        {t('Associates statistics')}
-      </HeaderTitle>
-    </Container>
+    <Tabs
+      align="start"
+      current={nav}
+      onChange={setNav}
+      tabs={[
+        { id: navEnum.overview, label: `${t('Overview')} ${schoolYear?.startYear}/${schoolYear?.endYear}` },
+        { id: navEnum.users, label: t('Users statistics') },
+        { id: navEnum.associates, label: t('Associates statistics') },
+      ]}
+    />
   );
 }
