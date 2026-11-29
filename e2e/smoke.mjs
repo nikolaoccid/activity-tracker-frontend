@@ -413,6 +413,23 @@ async function enrolmentWizard(page, year, label) {
   notes.push(`statistics changed after the wizard: ${before !== after}`);
 }
 
+// Landscape phone: the side menu is shorter than the screen and must end with rounded corners.
+async function landscapePhone(browser) {
+  const { context, page } = await newSession(browser, { width: 844, height: 390 }, 'landscape');
+  await login(page);
+  await page
+    .getByRole('link', { name: /\d{4} \/ \d{4}/ })
+    .first()
+    .click();
+  await page.waitForURL('**/dashboard');
+  const radius = await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .evaluate((nav) => getComputedStyle(nav).borderBottomRightRadius);
+  await page.screenshot({ path: `${out}landscape-03-dashboard.png` });
+  if (parseInt(radius) < 8) problem('landscape/dashboard', `the menu ends square (radius ${radius})`);
+  await context.close();
+}
+
 // Tablet width: stat cards sit two to a row, and the category table keeps its first column while it scrolls sideways.
 async function tabletDashboard(browser) {
   const { context, page } = await newSession(browser, { width: 820, height: 1100 }, 'tablet');
@@ -467,6 +484,7 @@ try {
 
   await staleRelease(browser);
   await tabletDashboard(browser);
+  await landscapePhone(browser);
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
   const phoneYear = await walk(phone.page, 'mobile');

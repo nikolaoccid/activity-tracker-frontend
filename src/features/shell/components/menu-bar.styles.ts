@@ -45,6 +45,9 @@ export const NavigationContainer = styled.nav`
   @media (max-height: 500px) {
     position: relative;
     height: auto;
+    /* the menu is shorter than the screen here: round where it ends */
+    padding-bottom: ${space.lg};
+    border-radius: 0 0 ${radius.xl} 0;
   }
 `;
 export const SectionContainer = styled.div<{ isOpen: boolean }>`
