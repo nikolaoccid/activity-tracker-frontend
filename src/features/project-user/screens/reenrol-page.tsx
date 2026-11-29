@@ -40,11 +40,19 @@ export function ReenrolPage() {
   const [chosen, setChosen] = useState<Set<number>>(new Set());
   const [activityChoice, setActivityChoice] = useState<Record<number, Choice>>({});
   const [date, setDate] = useState(frontendFormattedDate());
+  const [search, setSearch] = useState('');
   const [stage, setStage] = useState<'children' | 'activities'>('children');
   useScrollToTop(stage);
 
   const enrolledNow = new Set((now ?? []).map((user) => user.id));
   const returning = (everyone ?? []).filter((user) => !enrolledNow.has(user.id));
+  const needle = search.trim().toLowerCase();
+  const visible = returning.filter((user) =>
+    `${user.childName} ${user.childSurname} ${user.guardianName} ${user.guardianSurname}`
+      .toLowerCase()
+      .includes(needle),
+  );
+  const allVisibleChosen = visible.length > 0 && visible.every((user) => chosen.has(user.id));
   const usersUrl = `/${year?.startYear}/users`;
   const picked = returning.filter((user) => chosen.has(user.id));
   const submit = () =>
@@ -93,18 +101,29 @@ export function ReenrolPage() {
               <h2>{t('Users')}</h2>
               <SecondaryButton
                 type="button"
-                disabled={returning.length === 0}
+                disabled={visible.length === 0}
                 onClick={() =>
-                  setChosen(picked.length === returning.length ? new Set() : new Set(returning.map((u) => u.id)))
+                  setChosen(allVisibleChosen ? new Set() : new Set([...chosen, ...visible.map((u) => u.id)]))
                 }
               >
-                {picked.length === returning.length && returning.length > 0 ? t('Clear selection') : t('Select all')}
+                {allVisibleChosen ? t('Clear selection') : t('Select all')}
               </SecondaryButton>
             </CardHeader>
+            {returning.length > 0 && (
+              <CardBody>
+                <Input
+                  type="search"
+                  aria-label={t('Search')}
+                  placeholder={t('Search')}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </CardBody>
+            )}
             {returning.length === 0 ? (
               <CardBody>{t('Everyone is already enrolled in {{year}}.', { year: label })}</CardBody>
             ) : (
-              <ChildPicker children={returning} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
+              <ChildPicker children={visible} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
             )}
           </Card>
         ) : (
