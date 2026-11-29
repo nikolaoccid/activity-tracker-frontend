@@ -13,13 +13,16 @@ const Container = styled.div`
   font-weight: bold;
 `;
 const Text = styled.div`
-  width: 70%;
+  flex: 1 1 auto;
+  min-width: 0;
 `;
 const Counter = styled.div`
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
-  justify-content: center;
-  width: 30%;
+  justify-content: flex-end;
+  padding-left: 10px;
+  white-space: nowrap;
   font-size: 30px;
 `;
 export const SmallBanner = ({ text, count }: { text: string; count?: number }) => {

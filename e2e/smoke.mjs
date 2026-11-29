@@ -233,6 +233,13 @@ async function walk(page, label) {
   await page.goto(`${base}/${year}/statistics`);
   await page.getByText('Users statistics').first().waitFor();
   await shot(page, label, '11-statistics-legacy');
+  // the estimated project value and its euro sign stay on one line
+  const value = await page
+    .getByText(/^\d+\s*€$/)
+    .first()
+    .boundingBox();
+  if (!value || value.height > 70)
+    problem(`${label}/11-statistics-legacy`, `the project value wraps (height ${value?.height})`);
   return year;
 }
 
