@@ -2,14 +2,13 @@ import styled from '@emotion/styled';
 import { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 
-import { colors, fontSize, media, radius, shadow, space } from './theme.ts';
+import { colors, fontSize, radius, shadow } from './theme.ts';
 
 /** Scroll wrapper around a table; `padded` adds the top spacing used under a section header. */
 export const TableContainer = styled.div<{ padded?: boolean }>`
   box-sizing: border-box;
   flex: 0 0 auto;
-  align-self: center;
-  width: calc(100% - 56px);
+  width: 100%;
   margin: ${({ padded }) => (padded ? '12px 0 0' : '0')};
   background-color: ${colors.white};
   border: 1px solid ${colors.borderSoft};
@@ -17,9 +16,6 @@ export const TableContainer = styled.div<{ padded?: boolean }>`
   box-shadow: ${shadow.sm};
   overflow-x: auto;
   container-type: inline-size;
-  ${media.phone} {
-    width: calc(100% - ${space.lg} * 2);
-  }
 `;
 
 /** Width of the table's own container (sheet or page column) below which rows stack into cards. */
@@ -55,7 +51,7 @@ export const Table = styled.table<{
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
         column-gap: 10px;
-        padding: 10px 0;
+        padding: 14px 16px;
         border-bottom: 1px solid ${colors.borderLight};
       }
       td { display: block; grid-column: 2 / span 3; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }

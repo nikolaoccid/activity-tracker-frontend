@@ -8,13 +8,20 @@ import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { ErrorState } from '../../../shared/ui/error-state.tsx';
 import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { SearchField } from '../../../shared/ui/search-field.tsx';
-import { colors } from '../../../shared/ui/theme.ts';
+import { colors, media } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { useListScreen } from '../hooks/use-list-screen.ts';
 import { DashboardHeader } from './dashboard-header.tsx';
 import { ContentContainer, DashboardContainer } from './layout.tsx';
 import { Navigation } from './navigation.tsx';
 import { Divider, HeaderTitle, RowContainer, UsersHeader } from './page-header.tsx';
+
+const ListBody = styled.div`
+  padding: 0 28px;
+  ${media.phone} {
+    padding: 0 16px;
+  }
+`;
 
 const Records = styled.span`
   font-family: Axiforma;
@@ -73,7 +80,7 @@ export function ListScreen(props: ListScreenProps) {
         {props.list.query.error ? (
           <ErrorState error={props.list.query.error} onRetry={() => props.list.query.refetch()} />
         ) : (
-          props.children
+          <ListBody>{props.children}</ListBody>
         )}
         <Pagination
           totalPages={props.list.totalPages ?? 0}

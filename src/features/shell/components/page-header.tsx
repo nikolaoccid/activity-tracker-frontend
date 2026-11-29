@@ -7,6 +7,9 @@ export const UsersHeader = styled.div`
   flex-direction: column;
   padding: 28px 28px 16px;
   gap: 20px;
+  ${media.phone} {
+    padding: 24px 16px 12px;
+  }
 `;
 
 export const HeaderTitle = styled.span`
