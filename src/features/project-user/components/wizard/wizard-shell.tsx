@@ -61,7 +61,7 @@ export function WizardShell({
 }) {
   const { t } = useTranslation();
   const labels: Record<StepId, string> = {
-    details: t('Child and guardian'),
+    details: t('User and guardian'),
     enroll: t('School year'),
     activities: t('Activities'),
     requests: t('Requests'),

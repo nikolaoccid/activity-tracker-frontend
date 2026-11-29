@@ -4,7 +4,7 @@ import { ProjectUserResponse } from '../../../../shared/api';
 import { croatianDateFormat } from '../../../../shared/utils/croatian-date-format.ts';
 import { ProfileHeading } from '../../../shell';
 
-/** Name, guardian and the edit button for the child's data. The enrolment status lives in the enrolment card. */
+/** Name, guardian and the edit button for the user's data. The enrolment status lives in the enrolment card. */
 export function UserSummary({
   user,
   onEdit,

@@ -77,13 +77,13 @@ export function WizardActivitiesStep() {
       title={details ? t('When and for how much?') : t('Choose activities')}
       lead={
         details
-          ? t('Set when the child starts and what they actually pay for each activity.')
-          : t('Tick every activity the child will attend. You can skip this and add activities later.')
+          ? t('Set when the user starts and what they actually pay for each activity.')
+          : t('Tick every activity the user will attend. You can skip this and add activities later.')
       }
     >
       {!enrollment ? (
         <Card>
-          <CardBody>{t('Enrol the child on the school year first.')}</CardBody>
+          <CardBody>{t('Enrol the user on the school year first.')}</CardBody>
         </Card>
       ) : details ? (
         <StepForm as="div">

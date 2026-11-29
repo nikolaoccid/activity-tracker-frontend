@@ -76,17 +76,17 @@ export function ReenrolPage() {
   const previousLabel = previous ? `${previous.startYear}/${previous.endYear}` : '';
   const choosing = stage === 'children';
   return (
-    <PageFrame headerText={t('Re-enrol returning children')} bare>
+    <PageFrame headerText={t('Re-enrol returning users')} bare>
       <div>
         <h2>{choosing ? t('Who is coming back?') : t('Add activities?')}</h2>
         <p>
           {choosing
-            ? t('Children enrolled in {{previous}} who are not yet enrolled in {{year}}.', {
+            ? t('Users enrolled in {{previous}} who are not yet enrolled in {{year}}.', {
                 previous: previousLabel,
                 year: label,
               })
             : t(
-                'Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.',
+                'Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from last year.',
               )}
         </p>
       </div>
@@ -94,7 +94,7 @@ export function ReenrolPage() {
         {choosing ? (
           <Card>
             <CardHeader>
-              <h2>{t('Children')}</h2>
+              <h2>{t('Users')}</h2>
               <SecondaryButton
                 type="button"
                 disabled={returning.length === 0}

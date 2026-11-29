@@ -22,10 +22,10 @@ export function UserFormFields() {
         <TextField name="mobilePhone" label={t('Phone number')} />
         <TextField name="email" label={t('Email')} type="email" />
       </CollapsibleSection>
-      <CollapsibleSection title={t("Child's details")}>
-        <TextField name="oib" label={t("Child's personal identification number (PIN)")} />
-        <TextField name="childName" label={t("Child's name")} />
-        <TextField name="childSurname" label={t("Child's surname")} />
+      <CollapsibleSection title={t("User's details")}>
+        <TextField name="oib" label={t('Personal identification number (PIN)')} />
+        <TextField name="childName" label={t('First name')} />
+        <TextField name="childSurname" label={t('Last name')} />
         <SelectField name="gender" label={t('Gender')}>
           <Option value="male">{t('Male')}</Option>
           <Option value="female">{t('Female')}</Option>

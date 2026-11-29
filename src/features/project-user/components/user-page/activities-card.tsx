@@ -55,7 +55,7 @@ export function ActivitiesCard(props: ActivitiesCardProps) {
           ))}
         </List>
       ) : (
-        <CardBody>{props.canAdd ? t('No activities yet') : t('Enrol the child on the school year first.')}</CardBody>
+        <CardBody>{props.canAdd ? t('No activities yet') : t('Enrol the user on the school year first.')}</CardBody>
       )}
     </Card>
   );

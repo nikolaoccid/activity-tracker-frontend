@@ -196,7 +196,7 @@ async function walk(page, label) {
       [
         page.locator('#user-select'),
         page.getByPlaceholder('Search'),
-        page.getByRole('button', { name: 'Re-enrol returning children' }),
+        page.getByRole('button', { name: 'Re-enrol returning users' }),
         page.getByRole('button', { name: /^Add user/ }),
       ].map(async (control) => Math.round((await control.boundingBox())?.width ?? 0)),
     );
@@ -302,13 +302,13 @@ async function reenrolment(page, year, label) {
 
 async function createChild(page, year, name) {
   await page.goto(`${base}/${year}/users/new`);
-  await page.getByRole('heading', { name: 'Who is the child?' }).waitFor();
+  await page.getByRole('heading', { name: 'Who is the user?' }).waitFor();
   await page.getByLabel('Guardian name').fill('Wizard');
   await page.getByLabel('Guardian surname').fill('Guardian');
   await page.getByLabel('Phone number').fill('091 000 0000');
-  await page.getByLabel(/personal identification number/).fill(String(Date.now()).slice(-11));
-  await page.getByLabel(/^Child.s name/).fill(name);
-  await page.getByLabel(/^Child.s surname/).fill('Child');
+  await page.getByLabel(/personal identification number/i).fill(String(Date.now()).slice(-11));
+  await page.getByLabel(/^First name/).fill(name);
+  await page.getByLabel(/^Last name/).fill('Child');
   await page.getByLabel('Gender').selectOption('female');
   await page.getByLabel('Date of birth').fill('2015-05-05');
   await page.getByLabel('Address').fill('Test street 1');
@@ -357,13 +357,13 @@ async function enrolmentWizard(page, year, label) {
   };
 
   await page.goto(`${base}/${year}/users/new`);
-  await page.getByRole('heading', { name: 'Who is the child?' }).waitFor();
+  await page.getByRole('heading', { name: 'Who is the user?' }).waitFor();
   await page.getByLabel('Guardian name').fill('Wizard');
   await page.getByLabel('Guardian surname').fill('Guardian');
   await page.getByLabel('Phone number').fill('091 000 0000');
-  await page.getByLabel(/personal identification number/).fill(String(Date.now()).slice(-11));
-  await page.getByLabel(/^Child.s name/).fill('Walkthrough');
-  await page.getByLabel(/^Child.s surname/).fill('Child');
+  await page.getByLabel(/personal identification number/i).fill(String(Date.now()).slice(-11));
+  await page.getByLabel(/^First name/).fill('Walkthrough');
+  await page.getByLabel(/^Last name/).fill('Child');
   await page.getByLabel('Gender').selectOption('female');
   await page.getByLabel('Date of birth').fill('2015-05-05');
   await page.getByLabel('Address').fill('Test street 1');

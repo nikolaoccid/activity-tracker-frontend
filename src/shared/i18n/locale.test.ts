@@ -38,4 +38,11 @@ describe('locale files', () => {
     const missing = [...usedKeys()].filter(([key]) => !(key in en.translation) || !(key in hr.translation));
     expect(missing.map(([key, file]) => `${key}  (${file.replace(SRC, 'src')})`)).toEqual([]);
   });
+
+  it('never calls the people it serves children, in either language', () => {
+    const offenders = [...Object.values(en.translation), ...Object.values(hr.translation)].filter((text) =>
+      /\bchild(ren)?\b|\bdijet|\bdjec|\bdjete/i.test(text),
+    );
+    expect(offenders).toEqual([]);
+  });
 });

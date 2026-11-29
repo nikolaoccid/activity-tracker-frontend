@@ -40,7 +40,7 @@ async function reenrolOne(user: EnrolledUserResponse, plan: Reenrolment) {
   }
 }
 
-/** Re-enrols many returning children one after another; stops at the first failure (earlier children stay enrolled). */
+/** Re-enrols many returning users one after another; stops at the first failure (earlier children stay enrolled). */
 export const useReenrol = () =>
   useResourceMutation({
     mutationFn: async (plan: Reenrolment) => {
@@ -48,6 +48,6 @@ export const useReenrol = () =>
       return plan.users.length;
     },
     invalidate: [projectUserKeys.all, enrollmentKeys.all, [queryRoots.studentOnActivity], [queryRoots.statistics]],
-    success: 'The children were enrolled on the academic year',
-    error: 'Not every child could be enrolled, check the list and try again',
+    success: 'The users were enrolled on the academic year',
+    error: 'Not every user could be enrolled, check the list and try again',
   });

@@ -39,7 +39,7 @@ export function WizardRequestsStep() {
       step="requests"
       headerText={`${user?.childName ?? ''} ${user?.childSurname ?? ''}`}
       title={t('Equipment requests')}
-      lead={t('Optional. Add what the child needs for an activity, or finish without.')}
+      lead={t('Optional. Add what the user needs for an activity, or finish without.')}
     >
       {attendances && attendances.length > 0 ? (
         <>

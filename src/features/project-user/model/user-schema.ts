@@ -16,8 +16,8 @@ export const userSchema = Yup.object({
     .required(() => i18n.t('Gender must be selected')),
   guardianName: required('Guardian name is required'),
   guardianSurname: required('Guardian surname is required'),
-  childName: required("Child's name is required"),
-  childSurname: required("Child's surname is required"),
+  childName: required('First name is required'),
+  childSurname: required('Last name is required'),
   dateOfBirth: Yup.date()
     .typeError(() => i18n.t('Date of birth is required'))
     .required(() => i18n.t('Date of birth is required')),

@@ -34,8 +34,8 @@ export function WizardDetailsStep() {
     <WizardShell
       step="details"
       headerText={t('Add user')}
-      title={t('Who is the child?')}
-      lead={t('Enter the child and the guardian. You can change this later.')}
+      title={t('Who is the user?')}
+      lead={t('Enter the user and the guardian. You can change this later.')}
     >
       <FormikProvider value={formik}>
         <StepForm onSubmit={formik.handleSubmit}>

@@ -56,7 +56,7 @@ export function WizardEnrollStep() {
       step="enroll"
       headerText={`${user?.childName ?? ''} ${user?.childSurname ?? ''}`}
       title={t('Enrol on the school year')}
-      lead={t('The child must be enrolled in {{year}} before choosing activities.', { year })}
+      lead={t('The user must be enrolled in {{year}} before choosing activities.', { year })}
     >
       <FormikProvider value={formik}>
         <StepForm onSubmit={formik.handleSubmit}>

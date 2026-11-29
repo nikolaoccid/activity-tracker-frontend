@@ -24,7 +24,7 @@ const Columns = styled.div`
   }
 `;
 
-/** The child's and the guardian's data, read-only; editing is one button away. */
+/** The user's and the guardian's data, read-only; editing is one button away. */
 export function DetailsCard({ user }: { user: ProjectUserResponse }) {
   const { t } = useTranslation();
   return (
@@ -35,10 +35,10 @@ export function DetailsCard({ user }: { user: ProjectUserResponse }) {
       <CardBody>
         <Columns>
           <div>
-            <h3>{t('Child')}</h3>
+            <h3>{t('User')}</h3>
             <DetailRow label={t('Gender')}>{user.gender === 'male' ? t('Male') : t('Female')}</DetailRow>
             <DetailRow label={t('Date of birth')}>{croatianDateFormat(user.dateOfBirth)}</DetailRow>
-            <DetailRow label={t("Child's personal identification number (PIN)")}>{user.oib}</DetailRow>
+            <DetailRow label={t('Personal identification number (PIN)')}>{user.oib}</DetailRow>
             <DetailRow label={t('Address')}>
               {user.address}, {user.city}
             </DetailRow>
