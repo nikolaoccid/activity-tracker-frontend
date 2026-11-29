@@ -26,10 +26,12 @@ interface MenuContext {
   startYear: string | undefined;
   /** "2025 / 2026", shown as the title of the year's section. */
   yearTitle: string;
+  /** The floating EN/HR switch is on. Settings only holds the language choice, so it appears only without the switch. */
+  languagePickerShown: boolean;
 }
 
 /** The side menu: where each entry goes and which URL part marks it as the current page. */
-export function menuSections({ t, startYear, yearTitle }: MenuContext): MenuSection[] {
+export function menuSections({ t, startYear, yearTitle, languagePickerShown }: MenuContext): MenuSection[] {
   return [
     {
       items: [
@@ -54,7 +56,9 @@ export function menuSections({ t, startYear, yearTitle }: MenuContext): MenuSect
       items: [
         { name: t('Categories'), icon: HiSquares2X2, match: 'categor', href: `/${startYear}/categories` },
         { name: t('Academic years'), icon: FaCalendarAlt, match: 'school-year', href: `/${startYear}/school-years` },
-        { name: t('Settings'), icon: IoMdSettings, match: 'settings', href: `/${startYear}/settings` },
+        ...(languagePickerShown
+          ? []
+          : [{ name: t('Settings'), icon: IoMdSettings, match: 'settings', href: `/${startYear}/settings` }]),
       ],
     },
     { items: [{ name: t('Log out'), icon: IoLogOut, match: 'logout', href: '/logout' }] },

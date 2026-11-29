@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import { activeMenuItem, menuSections } from './menu-sections.ts';
 
-const sections = menuSections({ t: ((key: string) => key) as never, startYear: '2025', yearTitle: '2025 / 2026' });
+const menu = (languagePickerShown: boolean) =>
+  menuSections({
+    t: ((key: string) => key) as never,
+    startYear: '2025',
+    yearTitle: '2025 / 2026',
+    languagePickerShown,
+  });
+const sections = menu(false);
 
 describe('menuSections', () => {
   it('points every year-scoped entry at the year in the URL', () => {
@@ -14,6 +21,16 @@ describe('menuSections', () => {
 
   it('titles the year section with the school year', () => {
     expect(sections[1].title).toBe('2025 / 2026');
+  });
+
+  it('leaves Settings out while the language switch is shown (Settings only changes the language)', () => {
+    const names = menu(true).flatMap((s) => s.items.map((i) => i.name));
+    expect(names).not.toContain('Settings');
+  });
+
+  it('offers Settings when the switch is hidden, so the language can still be changed', () => {
+    const names = menu(false).flatMap((s) => s.items.map((i) => i.name));
+    expect(names).toContain('Settings');
   });
 });
 

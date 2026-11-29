@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { MdClose, MdMenu } from 'react-icons/md';
 import { useLocation, useParams } from 'react-router-dom';
 
+import { config } from '../../../shared/config.ts';
 import { Wordmark } from '../../../shared/ui/wordmark.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 import { useCollapsibleMenu } from '../hooks/use-collapsible-menu.ts';
@@ -16,7 +17,12 @@ export function Navigation() {
   const { startYear } = useParams();
   const { isOpen, toggle, container } = useCollapsibleMenu();
 
-  const sections = menuSections({ t, startYear, yearTitle: `${schoolYear?.startYear} / ${schoolYear?.endYear}` });
+  const sections = menuSections({
+    t,
+    startYear,
+    yearTitle: `${schoolYear?.startYear} / ${schoolYear?.endYear}`,
+    languagePickerShown: !config.hideLanguagePicker,
+  });
   const current = activeMenuItem(sections, pathname);
 
   return (
