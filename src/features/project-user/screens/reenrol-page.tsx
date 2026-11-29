@@ -83,14 +83,14 @@ export function ReenrolPage() {
   const label = `${year?.startYear}/${year?.endYear}`;
   const choosing = stage === 'children';
   return (
-    <PageFrame headerText={t('Re-enrol returning users')} bare>
+    <PageFrame headerText={t('Enrol existing users')} bare>
       <div>
-        <h2>{choosing ? t('Who is coming back?') : t('Add activities?')}</h2>
+        <h2>{choosing ? t('Who are we enrolling?') : t('Add activities?')}</h2>
         <p>
           {choosing
-            ? t('Users not yet enrolled in {{year}}.', { year: label })
+            ? t('Users already in the database who are not yet enrolled in {{year}}.', { year: label })
             : t(
-                'Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from last year.',
+                'Optional: every user you picked joins the activities you tick. Their enrolment basis is copied from their last enrolment, if they have one.',
               )}
         </p>
       </div>
@@ -121,7 +121,7 @@ export function ReenrolPage() {
               </CardBody>
             )}
             {returning.length === 0 ? (
-              <CardBody>{t('Everyone is already enrolled in {{year}}.', { year: label })}</CardBody>
+              <CardBody>{t('Everyone in the database is already enrolled in {{year}}.', { year: label })}</CardBody>
             ) : (
               <ChildPicker children={visible} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
             )}

@@ -47,7 +47,7 @@ export function UserList() {
       clearSearch={searchText === ''}
       extraActions={
         <SecondaryButton type="button" onClick={() => navigate(`/${schoolYear?.startYear}/users/reenrol`)}>
-          {t('Re-enrol returning users')}
+          {t('Enrol existing users')}
         </SecondaryButton>
       }
       toolbar={
