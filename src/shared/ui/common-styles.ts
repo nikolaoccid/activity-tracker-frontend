@@ -17,8 +17,8 @@ export const FlexRowContainer = styled.div`
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--root-pad));
+  min-height: calc(100dvh - var(--root-pad));
   width: 100%;
   ${media.compactNav} {
     flex-direction: column;

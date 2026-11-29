@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
+  --root-pad: 0px; /* bottom clearance on touch screens; full-height pages subtract it so they do not scroll for nothing */
   font-family:
     Inter,
     system-ui,
@@ -120,8 +121,11 @@ label {
 /* Phones and other touch screens: 16px inputs (iOS zooms into smaller ones) and 44px tap targets. */
 @media (pointer: coarse), (max-width: 900px) {
   /* clears Safari's bottom toolbar and the home indicator, so the last rows and the language switch can be reached */
+  :root {
+    --root-pad: calc(80px + env(safe-area-inset-bottom));
+  }
   #root {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    padding-bottom: var(--root-pad);
   }
   input,
   select,

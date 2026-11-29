@@ -7,7 +7,7 @@
 //  - logs in with the DEMO button, walks every main screen on a desktop and a phone viewport,
 //  - runs the attendance flow (enroll a user on an activity) and checks statistics move,
 //  - fails on console errors, uncaught exceptions, failed or 4xx/5xx requests and serious axe-core violations.
-// Screenshots go to e2e/out/<viewport>-<screen>.png (git-ignored); copy the ones you want into docs/screenshots.
+// The year chooser must fit its screen without scrolling. Screenshots go to e2e/out/<viewport>-<screen>.png (git-ignored); copy the ones you want into docs/screenshots.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { chromium } from 'playwright-core';
@@ -81,13 +81,16 @@ async function login(page) {
   await page.waitForURL('**/school-year');
 }
 
-async function shot(page, label, name, { axe = true } = {}) {
+async function shot(page, label, name, { axe = true, fits = false } = {}) {
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1800); // let chart animations finish
   await page.screenshot({ path: `${out}${label}-${name}.png`, fullPage: true });
   // a page wider than the viewport means something is clipped or needs sideways scrolling
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   if (overflow > 1) problem(`${label}/${name}`, `horizontal overflow of ${overflow}px`);
+  // a short page (the year chooser) must not scroll when its content fits the screen
+  const spill = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  if (fits && spill > 1) problem(`${label}/${name}`, `scrolls ${spill}px although the content fits`);
   if (!axe) return;
   await page.evaluate(axeSource);
   const result = await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }));
@@ -108,6 +111,11 @@ async function walk(page, label) {
   await page.goto(`${base}/login`);
   await shot(page, label, '02-login');
   await login(page);
+  await page
+    .getByRole('link', { name: /\d{4} \/ \d{4}/ })
+    .first()
+    .waitFor();
+  await shot(page, label, '02b-choose-year', { fits: true });
   await page
     .getByRole('link', { name: /\d{4} \/ \d{4}/ })
     .first()
