@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
 import { media } from '../../../shared/ui/theme.ts';
-import { ContentContainer, DashboardContainer, DashboardHeader, MOBILE_BAR_HEIGHT, Navigation } from '../../shell';
+import { ContentContainer, DashboardContainer, DashboardHeader, Navigation } from '../../shell';
 
 /** Step pages carry their own bottom clearance in the footer; the shared 60px for the language switch would sit under it. */
 const StepContent = styled(ContentContainer)`
@@ -11,7 +11,11 @@ const StepContent = styled(ContentContainer)`
   }
 `;
 
-/** `filled`: at least one screen tall, so the step buttons of a short step still sit at the bottom edge. */
+/**
+ * `filled` (step pages): on desktop at least one screen tall, so the buttons of a short step sit at the bottom edge.
+ * On phones the buttons are fixed to the screen, so the page needs no height of its own (a page sized to the
+ * dynamic viewport resizes while the browser toolbars slide, which makes scrolling jerk) and only leaves room for them.
+ */
 const PageBody = styled.div<{ filled: boolean }>`
   box-sizing: border-box;
   width: 100%;
@@ -21,15 +25,12 @@ const PageBody = styled.div<{ filled: boolean }>`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  ${({ filled }) =>
-    filled &&
-    'padding-bottom: 0; min-height: calc(100vh - var(--root-pad)); min-height: calc(100dvh - var(--root-pad));'}
-  ${media.phone} {
-    padding: 20px 16px ${({ filled }) => (filled ? '0' : '32px')};
-  }
+  ${({ filled }) => filled && 'padding-bottom: 0; min-height: 100vh;'}
   ${media.compactNav} {
-    ${({ filled }) =>
-      filled && `min-height: calc(100dvh - var(--root-pad) - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));`}
+    ${({ filled }) => filled && 'min-height: 0;'}
+  }
+  ${media.phone} {
+    padding: 20px 16px ${({ filled }) => (filled ? 'calc(92px + env(safe-area-inset-bottom))' : '32px')};
   }
 `;
 

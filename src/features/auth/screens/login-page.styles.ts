@@ -10,7 +10,7 @@ export const PageContainer = styled.main`
   flex-direction: row;
   align-items: stretch;
   min-height: calc(100vh - var(--root-pad));
-  min-height: calc(100dvh - var(--root-pad));
+  min-height: calc(100svh - var(--root-pad));
   width: 100%;
   ${media.compactNav} {
     flex-direction: column;

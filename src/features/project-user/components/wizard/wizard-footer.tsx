@@ -1,12 +1,13 @@
 import styled from '@emotion/styled';
 
 import { Button, SecondaryButton } from '../../../../shared/ui/common-styles.ts';
-import { colors } from '../../../../shared/ui/theme.ts';
+import { colors, media } from '../../../../shared/ui/theme.ts';
 
+/** Desktop: pinned to the bottom of the page. Phones: fixed to the screen, so the browser toolbars sliding in and out cannot move it. */
 const Bar = styled.div`
   position: sticky;
-  bottom: var(--root-pad);
-  z-index: 5;
+  bottom: 0;
+  z-index: 30;
   display: flex;
   gap: 12px;
   margin-top: auto;
@@ -25,6 +26,14 @@ const Bar = styled.div`
   }
   button:only-child {
     flex: 1;
+  }
+  ${media.compactNav} {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   }
 `;
 
