@@ -4,6 +4,13 @@ import { ReactNode } from 'react';
 import { media } from '../../../shared/ui/theme.ts';
 import { ContentContainer, DashboardContainer, DashboardHeader, MOBILE_BAR_HEIGHT, Navigation } from '../../shell';
 
+/** Step pages carry their own bottom clearance in the footer; the shared 60px for the language switch would sit under it. */
+const StepContent = styled(ContentContainer)`
+  && {
+    padding-bottom: 0; /* beats the parent's media rule */
+  }
+`;
+
 /** `filled`: at least one screen tall, so the step buttons of a short step still sit at the bottom edge. */
 const PageBody = styled.div<{ filled: boolean }>`
   box-sizing: border-box;
@@ -40,10 +47,16 @@ export function PageFrame({
   return (
     <DashboardContainer>
       <Navigation />
-      <ContentContainer>
-        {!bare && <DashboardHeader text={headerText} />}
-        <PageBody filled={bare}>{children}</PageBody>
-      </ContentContainer>
+      {bare ? (
+        <StepContent>
+          <PageBody filled>{children}</PageBody>
+        </StepContent>
+      ) : (
+        <ContentContainer>
+          <DashboardHeader text={headerText} />
+          <PageBody filled={false}>{children}</PageBody>
+        </ContentContainer>
+      )}
     </DashboardContainer>
   );
 }
