@@ -249,9 +249,9 @@
     "Add clubs, sort them into categories and decide which activities are open and which are paid.": "Dodajte klubove, razvrstajte ih u kategorije i odlučite koje su aktivnosti otvorene, a koje plaćene.",
     "Numbers ready for your report": "Brojke spremne za izvještaj",
     "Charts and tables per category and per year, plus an Excel export for funders.": "Grafikoni i tablice po kategoriji i godini, uz Excel izvoz za financijere.",
-    "See it with fictional data": "Pogledajte s izmišljenim podacima",
-    "The demo opens in one click. The data resets every 45 minutes.": "Demo se otvara jednim klikom. Podaci se vraćaju na početno stanje svakih 45 minuta.",
-    "Open the demo": "Otvori demo",
-    "Activity Tracker, built for a Croatian non-profit.": "Activity Tracker, izrađen za hrvatsku neprofitnu organizaciju."
+    "Activity Tracker, built for a Croatian non-profit.": "Activity Tracker, izrađen za hrvatsku neprofitnu organizaciju.",
+    "See it in action": "Vidite ga na djelu",
+    "Explore a live demo with sample data. It resets every 45 minutes.": "Istražite demo uživo s primjerima podataka. Vraća se na početno stanje svakih 45 minuta.",
+    "Open the live demo": "Otvori demo uživo"
   }
 }

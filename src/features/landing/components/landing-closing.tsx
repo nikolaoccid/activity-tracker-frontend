@@ -47,9 +47,9 @@ export function LandingClosing() {
   return (
     <>
       <Band>
-        <h2>{t('See it with fictional data')}</h2>
-        <p>{t('The demo opens in one click. The data resets every 45 minutes.')}</p>
-        <Link to={user ? '/school-year' : '/login'}>{user ? t('Admin portal') : t('Open the demo')}</Link>
+        <h2>{t('See it in action')}</h2>
+        <p>{t('Explore a live demo with sample data. It resets every 45 minutes.')}</p>
+        <Link to={user ? '/school-year' : '/login'}>{user ? t('Admin portal') : t('Open the live demo')}</Link>
       </Band>
       <Footer>{t('Activity Tracker, built for a Croatian non-profit.')}</Footer>
     </>
