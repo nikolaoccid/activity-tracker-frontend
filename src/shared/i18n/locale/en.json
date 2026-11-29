@@ -252,6 +252,14 @@
     "Activity Tracker, built for a Croatian non-profit.": "Activity Tracker, built for a Croatian non-profit.",
     "See it in action": "See it in action",
     "Explore a live demo with sample data. It resets every 45 minutes.": "Explore a live demo with sample data. It resets every 45 minutes.",
-    "Open the live demo": "Open the live demo"
+    "Open the live demo": "Open the live demo",
+    "What is Activity Tracker?": "A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.",
+    "Who is it for?": "Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders.",
+    "What can I track?": "School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.",
+    "Can I export the data?": "Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year.",
+    "Is there a live demo?": "Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes.",
+    "Which languages does it support?": "Croatian and English. You can switch at any time.",
+    "Is it open source?": "Yes. The web client and the REST API are public on GitHub under the MIT licence.",
+    "Frequently asked questions": "Frequently asked questions"
   }
 }

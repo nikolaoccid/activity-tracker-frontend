@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /$
+Allow: /landing-page/
+Allow: /og-image.png
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /login
+
+Sitemap: https://demo.occidentale.eu/sitemap.xml

@@ -252,6 +252,14 @@
     "Activity Tracker, built for a Croatian non-profit.": "Activity Tracker, izrađen za hrvatsku neprofitnu organizaciju.",
     "See it in action": "Vidite ga na djelu",
     "Explore a live demo with sample data. It resets every 45 minutes.": "Istražite demo uživo s primjerima podataka. Vraća se na početno stanje svakih 45 minuta.",
-    "Open the live demo": "Otvori demo uživo"
+    "Open the live demo": "Otvori demo uživo",
+    "What is Activity Tracker?": "Web aplikacija za neprofitne organizacije. Bilježi koja su djeca upisana u koju školsku godinu, koje klupske aktivnosti pohađaju, zahtjeve za nabavu i statistiku po godini. U produkciji je od 2023. u jednoj hrvatskoj neprofitnoj organizaciji.",
+    "Who is it for?": "Koordinatori i administratori neprofitnih organizacija koje provode aktivnosti za djecu, poput sportskih klubova i radionica, a trebaju godišnje izvještaje za financijere.",
+    "What can I track?": "Školske godine, djecu i skrbnike, klubove i kategorije, aktivnosti (besplatne ili plaćene, aktivne ili neaktivne), datume upisa i ispisa, zahtjeve za nabavu koje administrator odobrava ili odbija te statistiku po kategoriji, dobnoj skupini, spolu i statusu.",
+    "Can I export the data?": "Da. Jedna Excel datoteka sadrži svako dijete, upis i pohađanje, s jednim listom po školskoj godini.",
+    "Is there a live demo?": "Da. Otvorite demo i kliknite DEMO na stranici za prijavu. Podaci su izmišljeni i vraćaju se na početno stanje svakih 45 minuta.",
+    "Which languages does it support?": "Hrvatski i engleski. Jezik možete promijeniti u bilo kojem trenutku.",
+    "Is it open source?": "Da. Web klijent i REST API javno su na GitHubu pod MIT licencom.",
+    "Frequently asked questions": "Često postavljana pitanja"
   }
 }

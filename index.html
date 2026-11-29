@@ -4,9 +4,189 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Activity Tracker</title>
+    <title>Activity Tracker: attendance and activities for non-profits</title>
+    <meta name="description" content="Activity Tracker records which children attend which club activities, school year by school year, with purchase requests, statistics and an Excel export. Built for a Croatian non-profit, open source, with a live demo." />
+    <link rel="canonical" href="https://demo.occidentale.eu/" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="theme-color" content="#051033" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://demo.occidentale.eu/" />
+    <meta property="og:site_name" content="Activity Tracker" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="hr_HR" />
+    <meta property="og:title" content="Activity Tracker: know who attends what, every school year" />
+    <meta property="og:description" content="Track children, clubs, activities and yearly statistics for your non-profit. Open source, with a live demo." />
+    <meta property="og:image" content="https://demo.occidentale.eu/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Activity Tracker dashboard with totals for project value, costs, associates, activities and users" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Activity Tracker: know who attends what, every school year" />
+    <meta name="twitter:description" content="Track children, clubs, activities and yearly statistics for your non-profit. Open source, with a live demo." />
+    <meta name="twitter:image" content="https://demo.occidentale.eu/og-image.png" />
+    <link rel="preload" as="image" href="/landing-page/dashboard.png" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://demo.occidentale.eu/#website",
+      "url": "https://demo.occidentale.eu/",
+      "name": "Activity Tracker",
+      "inLanguage": [
+        "en",
+        "hr"
+      ],
+      "publisher": {
+        "@id": "https://demo.occidentale.eu/#author"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://demo.occidentale.eu/#author",
+      "name": "Nikola Occidentale",
+      "url": "https://occidentale.eu/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://demo.occidentale.eu/#app",
+      "name": "Activity Tracker",
+      "url": "https://demo.occidentale.eu/",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Attendance and activity tracking for non-profits",
+      "operatingSystem": "Web",
+      "inLanguage": [
+        "en",
+        "hr"
+      ],
+      "description": "Activity Tracker records which children attend which club activities, school year by school year, with purchase requests, statistics and an Excel export. Built for a Croatian non-profit, open source, with a live demo.",
+      "image": "https://demo.occidentale.eu/og-image.png",
+      "license": "https://opensource.org/license/mit",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "description": "Free live demo with fictional data"
+      },
+      "author": {
+        "@id": "https://demo.occidentale.eu/#author"
+      },
+      "featureList": [
+        "School years",
+        "Children and guardians",
+        "Clubs and activities",
+        "Purchase requests",
+        "Statistics per year",
+        "Excel export"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Non-profit organisations running activities for children"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Croatia"
+      },
+      "sameAs": [
+        "https://github.com/nikolaoccid/activity-tracker-frontend",
+        "https://github.com/nikolaoccid/activity-tracker-backend"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://demo.occidentale.eu/#webpage",
+      "url": "https://demo.occidentale.eu/",
+      "name": "Activity Tracker: know who attends what, every school year",
+      "isPartOf": {
+        "@id": "https://demo.occidentale.eu/#website"
+      },
+      "about": {
+        "@id": "https://demo.occidentale.eu/#app"
+      },
+      "inLanguage": "en",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://demo.occidentale.eu/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://demo.occidentale.eu/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Activity Tracker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is it for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export the data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a live demo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages does it support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Croatian and English. You can switch at any time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The web client and the REST API are public on GitHub under the MIT licence."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
   <body>
+    <noscript>
+      <h1>Activity Tracker: know who attends what, every school year</h1>
+      <p>Activity Tracker records which children attend which club activities, school year by school year, with purchase requests, statistics and an Excel export. Built for a Croatian non-profit, open source, with a live demo.</p>
+      <p><a href="https://demo.occidentale.eu/login">Open the live demo</a> (click DEMO on the login page). Source: <a href="https://github.com/nikolaoccid/activity-tracker-frontend">web client</a> and <a href="https://github.com/nikolaoccid/activity-tracker-backend">REST API</a>.</p>
+      <h2>Frequently asked questions</h2>
+      <h3>What is Activity Tracker?</h3><p>A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.</p><h3>Who is it for?</h3><p>Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders.</p><h3>What can I track?</h3><p>School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.</p><h3>Can I export the data?</h3><p>Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year.</p><h3>Is there a live demo?</h3><p>Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes.</p><h3>Which languages does it support?</h3><p>Croatian and English. You can switch at any time.</p><h3>Is it open source?</h3><p>Yes. The web client and the REST API are public on GitHub under the MIT licence.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

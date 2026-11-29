@@ -53,3 +53,28 @@ export const showcase = [
     picture: '/landing-page/statistics.png',
   },
 ];
+
+export const faq = [
+  {
+    q: 'What is Activity Tracker?',
+    a: 'A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.',
+  },
+  {
+    q: 'Who is it for?',
+    a: 'Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders.',
+  },
+  {
+    q: 'What can I track?',
+    a: 'School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.',
+  },
+  {
+    q: 'Can I export the data?',
+    a: 'Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year.',
+  },
+  {
+    q: 'Is there a live demo?',
+    a: 'Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes.',
+  },
+  { q: 'Which languages does it support?', a: 'Croatian and English. You can switch at any time.' },
+  { q: 'Is it open source?', a: 'Yes. The web client and the REST API are public on GitHub under the MIT licence.' },
+];
