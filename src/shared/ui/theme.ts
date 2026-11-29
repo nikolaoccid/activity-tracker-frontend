@@ -38,6 +38,8 @@ export const colors = {
   slateBlue: '#3e5c74',
   orange: '#f39e21',
   amber: '#f1c40f',
+  violet400: '#8b7cf6',
+  teal300: '#5eead4',
 
   // surfaces and borders
   gray200: '#d3d3d3',
