@@ -9,6 +9,7 @@ import { touchTarget } from '../../../shared/ui/touch.ts';
 import { useLogin } from '../hooks/use-login.ts';
 
 const Container = styled.div`
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;

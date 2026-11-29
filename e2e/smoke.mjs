@@ -110,6 +110,17 @@ async function walk(page, label) {
   await shot(page, label, '01-landing');
   await page.goto(`${base}/login`);
   await shot(page, label, '02-login');
+  // the login has no global border-box: a field wider than the viewport minus its card padding means it pokes out
+  const viewportWidth = page.viewportSize().width;
+  for (const locator of [
+    page.getByRole('button', { name: 'DEMO' }),
+    page.getByPlaceholder('Email'),
+    page.getByPlaceholder('Password'),
+  ]) {
+    const box = await locator.boundingBox();
+    if (!box || box.x < 16 || box.x + box.width > viewportWidth - 16)
+      problem(`${label}/02-login`, `a login control pokes out of its card (x ${box?.x}, width ${box?.width})`);
+  }
   await login(page);
   await page
     .getByRole('link', { name: /\d{4} \/ \d{4}/ })
