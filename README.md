@@ -13,11 +13,11 @@ seed every 45 minutes, so edits do not last.
 
 | Dashboard | Users | User profile |
 |---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Users](docs/screenshots/users.png) | ![User profile](docs/screenshots/user-profile.png) |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Users](docs/screenshots/users.png) | ![Child page](docs/screenshots/user-page.png) |
 
 | Associates | Statistics | On a phone |
 |---|---|---|
-| ![Associates](docs/screenshots/associates.png) | ![Statistics](docs/screenshots/statistics.png) | ![Mobile dashboard](docs/screenshots/mobile-dashboard.png) |
+| ![Club page](docs/screenshots/associate-page.png) | ![Statistics](docs/screenshots/statistics.png) | ![Mobile dashboard](docs/screenshots/mobile-dashboard.png) |
 
 ## Features
 

@@ -55,6 +55,14 @@ const problem = (where, what) => problems.push(`${where}: ${what}`);
 async function newSession(browser, viewport, label) {
   const context = await browser.newContext({ viewport, isMobile: label === 'mobile' });
   const page = await context.newPage();
+  // screenshots end up in the README and on the landing page: keep the floating language switch out of them
+  await page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.textContent = '[title="Change language"] { visibility: hidden; }';
+      document.head.appendChild(style);
+    });
+  });
   page.on(
     'console',
     (msg) =>

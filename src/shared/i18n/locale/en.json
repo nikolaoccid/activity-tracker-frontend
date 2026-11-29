@@ -244,7 +244,6 @@
     "Excel export": "Excel export",
     "Download every child, enrolment and attendance, one sheet per school year.": "Download every child, enrolment and attendance, one sheet per school year.",
     "Every child, every year, in one place": "Every child, every year, in one place",
-    "Search the list, open a profile, enrol in a school year and in activities, and see the full history.": "Search the list, open a profile, enrol in a school year and in activities, and see the full history.",
     "Clubs and their activities": "Clubs and their activities",
     "Add clubs, sort them into categories and decide which activities are open and which are paid.": "Add clubs, sort them into categories and decide which activities are open and which are paid.",
     "Numbers ready for your report": "Numbers ready for your report",
@@ -320,6 +319,7 @@
     "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.",
     "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.",
     "Next ({{count}})": "Next ({{count}})",
-    "Back to associates": "Back to associates"
+    "Back to associates": "Back to associates",
+    "Enrol a child in four short steps, or bring last year’s children back in one go. Everything about a child sits on one page.": "Enrol a child in four short steps, or bring last year’s children back in one go. Everything about a child sits on one page."
   }
 }

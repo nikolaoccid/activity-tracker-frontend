@@ -244,7 +244,6 @@
     "Excel export": "Excel izvoz",
     "Download every child, enrolment and attendance, one sheet per school year.": "Preuzmite svako dijete, upis i pohađanje, jedan list po školskoj godini.",
     "Every child, every year, in one place": "Svako dijete, svaka godina, na jednom mjestu",
-    "Search the list, open a profile, enrol in a school year and in activities, and see the full history.": "Pretražite popis, otvorite profil, upišite u školsku godinu i aktivnosti te pogledajte cijelu povijest.",
     "Clubs and their activities": "Klubovi i njihove aktivnosti",
     "Add clubs, sort them into categories and decide which activities are open and which are paid.": "Dodajte klubove, razvrstajte ih u kategorije i odlučite koje su aktivnosti otvorene, a koje plaćene.",
     "Numbers ready for your report": "Brojke spremne za izvještaj",
@@ -320,6 +319,7 @@
     "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Djeca upisana u {{previous}} koja još nisu upisana u {{year}}.",
     "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Neobavezno: svako odabrano dijete ulazi u aktivnosti koje označite. Osnova upisa preuzima se iz prošle godine.",
     "Next ({{count}})": "Dalje ({{count}})",
-    "Back to associates": "Natrag na suradnike"
+    "Back to associates": "Natrag na suradnike",
+    "Enrol a child in four short steps, or bring last year’s children back in one go. Everything about a child sits on one page.": "Upišite dijete u četiri kratka koraka ili vratite prošlogodišnju djecu odjednom. Sve o djetetu je na jednoj stranici."
   }
 }

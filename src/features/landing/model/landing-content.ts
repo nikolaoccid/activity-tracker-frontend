@@ -39,13 +39,13 @@ export const features: { icon: IconType; title: string; text: string }[] = [
 export const showcase = [
   {
     title: 'Every child, every year, in one place',
-    text: 'Search the list, open a profile, enrol in a school year and in activities, and see the full history.',
-    picture: '/landing-page/users.png',
+    text: 'Enrol a child in four short steps, or bring last year’s children back in one go. Everything about a child sits on one page.',
+    picture: '/landing-page/user-page.png',
   },
   {
     title: 'Clubs and their activities',
     text: 'Add clubs, sort them into categories and decide which activities are open and which are paid.',
-    picture: '/landing-page/associates.png',
+    picture: '/landing-page/associate-page.png',
   },
   {
     title: 'Numbers ready for your report',
