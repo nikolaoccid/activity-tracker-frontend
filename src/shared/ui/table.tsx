@@ -50,14 +50,15 @@ export const Table = styled.table<{
       tr {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
-        column-gap: 10px;
+        column-gap: 12px;
+        align-items: center;
         padding: 14px 16px;
         border-bottom: 1px solid ${colors.borderLight};
       }
-      td { display: block; grid-column: 2 / span 3; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
-      td[data-icon]:first-of-type { grid-column: 1; grid-row: 1; }
+      td { display: block; grid-column: 2; padding: 2px 0; text-align: left; overflow-wrap: anywhere; }
+      td[data-icon]:first-of-type { grid-column: 1; grid-row: 1; align-self: center; }
       td[data-icon]:first-of-type + td, td:first-of-type:not([data-icon]) { grid-column: 2; grid-row: 1; font-weight: bold; }
-      td[data-icon]:last-of-type:not(:first-of-type) { grid-column: 3; grid-row: 1; }
+      td[data-icon]:last-of-type:not(:first-of-type) { grid-column: 3; grid-row: 1 / span 6; align-self: center; }
     }
   `}
 `;
