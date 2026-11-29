@@ -7,6 +7,12 @@ import { Button } from './common-styles.ts';
 import { space } from './theme.ts';
 
 const Container = styled.div`
+  small {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,7 +45,11 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
     <Container role="alert">
       <p>{t(key)}</p>
       {config.demo.enabled && key === 'Something went wrong' && (
-        <small>{error instanceof Error ? `${error.name}: ${error.message}` : String(error)}</small>
+        <small>
+          {error instanceof Error
+            ? [`${error.name}: ${error.message}`, ...(error.stack ?? '').split('\n').slice(1, 4)].join('\n')
+            : String(error)}
+        </small>
       )}
       {onRetry && <Button onClick={onRetry}>{t('Try again')}</Button>}
     </Container>
