@@ -173,6 +173,8 @@ async function walk(page, label) {
 
 // Re-enrolment: returning children from last year are enrolled in one go, with a shared activity.
 async function reenrolment(page, year, label) {
+  await page.goto(`${base}/${Number(year) - 1}/users/reenrol`);
+  await page.getByText('There is no previous school year to re-enrol from.').waitFor();
   await page.goto(`${base}/${year}/users/reenrol`);
   await page.getByRole('heading', { name: 'Re-enrol returning children', level: 2 }).waitFor();
   await page.waitForLoadState('networkidle');
@@ -236,7 +238,10 @@ async function enrolmentWizard(page, year, label) {
     return page.locator('body').innerText();
   };
   const before = await readTotal();
-  const step = (name) => page.screenshot({ path: `${out}${label}-12-wizard-${name}.png`, fullPage: true });
+  const step = async (name) => {
+    await page.screenshot({ path: `${out}${label}-12-wizard-${name}.png`, fullPage: true });
+    await page.screenshot({ path: `${out}${label}-12-wizard-${name}-viewport.png` });
+  };
 
   await page.goto(`${base}/${year}/users/new`);
   await page.getByRole('heading', { name: 'Who is the child?' }).waitFor();

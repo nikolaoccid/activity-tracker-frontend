@@ -5,12 +5,13 @@ import { colors } from '../../../../shared/ui/theme.ts';
 
 const Bar = styled.div`
   position: sticky;
-  bottom: 0;
+  bottom: var(--root-pad);
   z-index: 5;
   display: flex;
   gap: 12px;
   margin-top: 12px;
-  padding: 12px 0 calc(12px + var(--root-pad));
+  padding: 10px 0;
+  box-shadow: 0 -8px 14px -10px rgba(16, 24, 40, 0.3);
   background: ${colors.pageBg};
   border-top: 1px solid ${colors.borderSoft};
   button {

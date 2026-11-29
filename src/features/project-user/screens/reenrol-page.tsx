@@ -30,9 +30,10 @@ export function ReenrolPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { data: year } = useSelectedSchoolYear();
-  const { data: previous, isLoading: loadingPrevious } = useSchoolYear(year ? year.startYear - 1 : undefined);
-  const { data: before, isLoading: loadingBefore } = useEnrolledUsers(previous?.id);
-  const { data: now, isLoading: loadingNow } = useEnrolledUsers(year?.id);
+  // isInitialLoading, not isLoading: a disabled query (no previous school year) stays "loading" forever in react-query v4
+  const { data: previous, isInitialLoading: loadingPrevious } = useSchoolYear(year ? year.startYear - 1 : undefined);
+  const { data: before, isInitialLoading: loadingBefore } = useEnrolledUsers(previous?.id);
+  const { data: now, isInitialLoading: loadingNow } = useEnrolledUsers(year?.id);
   const { data: activities } = useActivities({ status: 'active', schoolYearId: year?.id }, year !== undefined);
   const { mutate: reenrol, isLoading: isSaving } = useReenrol();
   const [chosen, setChosen] = useState<Set<number>>(new Set());
