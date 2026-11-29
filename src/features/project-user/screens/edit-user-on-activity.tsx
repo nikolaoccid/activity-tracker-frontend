@@ -53,7 +53,7 @@ export function EditUserOnActivity() {
   const disableUnenrollmentDate = formik.values.activityStatus !== 'inactive';
 
   return (
-    <FormScreen formik={formik} bare>
+    <FormScreen formik={formik}>
       <ReadOnlyField id="activityInfo" label={t('Activity')} value={associateInfo} />
       <ReadOnlyField id="userInfo" label={t('User')} value={projectUserInfo} />
 

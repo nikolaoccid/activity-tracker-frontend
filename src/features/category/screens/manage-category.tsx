@@ -38,7 +38,7 @@ export function ManageCategory() {
     return <Spinner SpinnerComponent={CircleLoader} color={colors.blue500} />;
   }
   return (
-    <FormScreen formik={formik} wide submit={<button type="submit">{t('Confirm')}</button>}>
+    <FormScreen formik={formik} submit={<button type="submit">{t('Confirm')}</button>}>
       <TextField name="categoryName" label={t('Category name')} />
     </FormScreen>
   );

@@ -63,11 +63,11 @@ export const FormField = styled.div`
   flex: 1;
   gap: 10px;
 `;
-export const Form = styled.form<{ wide?: boolean }>`
+export const Form = styled.form`
   display: flex;
   flex-direction: column;
-  gap: 45px;
-  width: ${({ wide }) => (wide ? '100%' : '90%')};
+  gap: 24px;
+  width: 100%;
 `;
 
 export const FormError = styled.div`

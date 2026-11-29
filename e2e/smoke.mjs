@@ -160,6 +160,11 @@ async function walk(page, label) {
   if (shifted.length) problem(`${label}/05-user-profile`, `switching tabs scrolled sideways: ${shifted.join('; ')}`);
   await page.screenshot({ path: `${out}${label}-05b-guardian-tab.png` });
   await page.getByRole('button', { name: 'Data about the academic year' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Confirm' }).waitFor();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${out}${label}-05c-edit-user.png` });
+  await page.getByRole('button', { name: 'Close' }).first().click();
 
   await page.goto(`${base}/${year}/project-associates`);
   await page.getByRole('table').waitFor();

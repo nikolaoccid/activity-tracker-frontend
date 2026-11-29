@@ -67,7 +67,7 @@ export function AddEditRequestView() {
     return <Spinner SpinnerComponent={RiseLoader} color={colors.blue500} />;
   }
   return (
-    <FormScreen formik={formik} bare>
+    <FormScreen formik={formik}>
       <TextField name="userRequestTitle" label={t('Title')} />
 
       <TextField name="userRequestDescription" label={t('Description')} />
