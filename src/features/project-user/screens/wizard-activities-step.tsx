@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
@@ -41,6 +41,7 @@ export function WizardActivitiesStep() {
     { query, status: 'active', schoolYearId: schoolYear?.id, studentOnSchoolYearId: enrollment?.id },
     schoolYear !== undefined && enrollment !== undefined && enrollment !== null,
   );
+  useEffect(() => window.scrollTo(0, 0), [stage]);
   const userUrl = `/${startYear}/users/${user?.id}`;
   const afterActivities = stepPath(startYear, user?.id, 'requests');
   const toggle = (id: number) => {

@@ -238,7 +238,13 @@ async function enrolmentWizard(page, year, label) {
     return page.locator('body').innerText();
   };
   const before = await readTotal();
+  const footerTops = [];
   const step = async (name) => {
+    const bar = await page
+      .getByRole('button', { name: /^(Back|Cancel)$/ })
+      .first()
+      .boundingBox();
+    if (bar) footerTops.push(Math.round(bar.y));
     await page.screenshot({ path: `${out}${label}-12-wizard-${name}.png`, fullPage: true });
     await page.screenshot({ path: `${out}${label}-12-wizard-${name}-viewport.png` });
   };
@@ -288,6 +294,9 @@ async function enrolmentWizard(page, year, label) {
   await page.getByRole('button', { name: 'Add request' }).click();
   await page.getByText('Requests added').waitFor();
   await step('4-requests');
+  // the step buttons stay where the thumb expects them on every step
+  if (Math.max(...footerTops) - Math.min(...footerTops) > 1)
+    problem(`${label}/wizard`, `the footer buttons move between steps: ${footerTops.join(', ')}`);
   await page.getByRole('button', { name: 'Finish' }).click();
 
   await page.getByRole('heading', { name: 'Walkthrough Child' }).first().waitFor();

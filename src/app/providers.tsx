@@ -21,6 +21,10 @@ const queryClient = new QueryClient({
 
 function SituationalLanguagePicker() {
   const { pathname } = useLocation();
+  // A step starts at the top: otherwise the previous step's scroll position decides where its buttons land.
+  useEffect(() => {
+    if (isFocusFlow(pathname)) window.scrollTo(0, 0);
+  }, [pathname]);
   return isFocusFlow(pathname) ? null : <LanguagePicker />;
 }
 

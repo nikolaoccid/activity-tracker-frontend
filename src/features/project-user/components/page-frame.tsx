@@ -14,9 +14,11 @@ const PageBody = styled.div<{ filled: boolean }>`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  ${({ filled }) => filled && 'min-height: calc(100vh - var(--root-pad)); min-height: calc(100dvh - var(--root-pad));'}
+  ${({ filled }) =>
+    filled &&
+    'padding-bottom: 0; min-height: calc(100vh - var(--root-pad)); min-height: calc(100dvh - var(--root-pad));'}
   ${media.phone} {
-    padding: 20px 16px 32px;
+    padding: 20px 16px ${({ filled }) => (filled ? '0' : '32px')};
   }
   ${media.compactNav} {
     ${({ filled }) =>
