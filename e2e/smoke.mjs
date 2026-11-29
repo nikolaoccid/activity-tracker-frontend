@@ -168,6 +168,9 @@ async function walk(page, label) {
     .first()
     .waitFor();
   await shot(page, label, '03-dashboard');
+  // the demo shows the floating language switch, so the menu has no Settings entry (it would repeat the switch)
+  if (label === 'desktop' && (await page.getByRole('link', { name: 'Settings', exact: true }).count()) > 0)
+    problem(`${label}/03-dashboard`, 'the menu offers Settings next to the language switch');
   if (label === 'mobile') {
     const menu = page.getByRole('button', { name: 'Menu' });
     await menu.click();
