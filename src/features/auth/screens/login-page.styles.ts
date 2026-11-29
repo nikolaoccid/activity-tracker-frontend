@@ -46,6 +46,12 @@ export const Button = styled.button`
   color: ${colors.white};
   border: none;
   cursor: pointer;
+  &:disabled {
+    background: ${colors.gray200};
+    color: ${colors.textDisabled};
+    box-shadow: none;
+    cursor: not-allowed;
+  }
   ${touchTarget}
 `;
 export const ErrorMessage = styled.p`

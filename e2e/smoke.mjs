@@ -110,6 +110,24 @@ async function walk(page, label) {
   await shot(page, label, '01-landing');
   await page.goto(`${base}/login`);
   await shot(page, label, '02-login');
+  // the disabled Log in button (empty fields) must stay readable: its text against its own background
+  const contrast = await page.getByRole('button', { name: 'Log in' }).evaluate((button) => {
+    const channels = (value) =>
+      value
+        .match(/\d+(\.\d+)?/g)
+        .slice(0, 3)
+        .map(Number);
+    const luminance = ([r, g, b]) =>
+      [r, g, b]
+        .map((c) => c / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+    const style = getComputedStyle(button);
+    const [a, b] = [luminance(channels(style.color)), luminance(channels(style.backgroundColor))].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  });
+  if (contrast < 3)
+    problem(`${label}/02-login`, `the disabled Log in text is hard to read (contrast ${contrast.toFixed(1)})`);
   // the login has no global border-box: a field wider than the viewport minus its card padding means it pokes out
   const viewportWidth = page.viewportSize().width;
   for (const locator of [
