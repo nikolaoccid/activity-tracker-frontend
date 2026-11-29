@@ -1,6 +1,10 @@
 import type { IconType } from 'react-icons';
 import { PiCalendarCheck, PiChartBar, PiFileXls, PiHandCoins, PiSoccerBall, PiUsersThree } from 'react-icons/pi';
 
+import associatePage from '../assets/associate-page.png';
+import statistics from '../assets/statistics.png';
+import userPage from '../assets/user-page.png';
+
 export const facts = ['In production since 2023', 'Croatian and English', 'Excel export of every record'];
 
 export const features: { icon: IconType; title: string; text: string }[] = [
@@ -40,17 +44,17 @@ export const showcase = [
   {
     title: 'Every user, every year, in one place',
     text: 'Enrol a user in four short steps, or bring last year’s users back in one go. Everything about a user sits on one page.',
-    picture: '/landing-page/user-page.png',
+    picture: userPage,
   },
   {
     title: 'Clubs and their activities',
     text: 'Add clubs, sort them into categories and decide which activities are open and which are paid.',
-    picture: '/landing-page/associate-page.png',
+    picture: associatePage,
   },
   {
     title: 'Numbers ready for your report',
     text: 'Charts and tables per category and per year, plus an Excel export for funders.',
-    picture: '/landing-page/statistics.png',
+    picture: statistics,
   },
 ];
 

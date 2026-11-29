@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { colors, media, radius } from '../../../shared/ui/theme.ts';
 import { useAuthenticatedUser } from '../../auth';
+import dashboard from '../assets/dashboard.png';
 import { facts } from '../model/landing-content.ts';
 import { BrowserFrame } from './browser-frame.tsx';
 
@@ -115,7 +116,7 @@ export function LandingHero() {
         ))}
       </Facts>
       <Stage>
-        <BrowserFrame src="/landing-page/dashboard.png" alt={t('Dashboard')} />
+        <BrowserFrame src={dashboard} alt={t('Dashboard')} />
       </Stage>
     </Hero>
   );

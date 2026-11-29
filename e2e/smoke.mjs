@@ -118,6 +118,11 @@ async function walk(page, label) {
   await shot(page, label, '01-landing');
   // the FAQ shows its questions (not answers twice) and nothing on the landing page says "child"
   await page.getByText('What is Activity Tracker?', { exact: true }).waitFor();
+  // landing screenshots carry a content hash in their URL: cached for long, fresh after every redeploy that changes them
+  const images = await page.locator('main img').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
+  const unhashed = images.filter((src) => !/\/assets\/[\w-]+-[0-9a-f]{8}\.png$/.test(src ?? ''));
+  if (images.length === 0 || unhashed.length > 0)
+    problem(`${label}/01-landing`, `landing images without a content hash: ${unhashed.join(', ') || 'none found'}`);
   const wording = await page.locator('main').innerText();
   if (/\bchild(ren)?\b/i.test(wording)) problem(`${label}/01-landing`, 'the landing page still says "child"');
   await page.goto(`${base}/login`);
