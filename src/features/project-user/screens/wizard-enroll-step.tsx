@@ -1,9 +1,11 @@
 import { FormikProvider, useFormik } from 'formik';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
 
 import { Card, CardBody } from '../../../shared/ui/card.tsx';
+import { SecondaryButton } from '../../../shared/ui/common-styles.ts';
 import { applyServerErrors } from '../../../shared/ui/form-errors.ts';
 import { SelectField, TextField } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
@@ -26,6 +28,7 @@ export function WizardEnrollStep() {
   const { schoolYear, user, enrollment, isLoading } = useUserEnrollment();
   const { mutate: enrollUser, isLoading: isEnrolling } = useEnrollUser(user?.id ?? 0, schoolYear?.id ?? 0);
   const userUrl = `/${startYear}/users/${user?.id}`;
+  const finish = useRef(false);
   const formik = useFormik({
     initialValues: {
       sourceSystem: enrollment?.sourceSystem ?? '',
@@ -38,7 +41,10 @@ export function WizardEnrollStep() {
       enrollUser(
         { existing: enrollment, form: form as EnrollmentForm },
         {
-          onSuccess: () => navigate(search.get('done') === '1' ? userUrl : stepPath(startYear, user?.id, 'activities')),
+          onSuccess: () =>
+            navigate(
+              search.get('done') === '1' || finish.current ? userUrl : stepPath(startYear, user?.id, 'activities'),
+            ),
           onError: (error) => applyServerErrors(helpers, Object.keys(form), error),
         },
       ),
@@ -74,7 +80,17 @@ export function WizardEnrollStep() {
           </Card>
           <WizardFooter
             back={{ label: t('Back'), onClick: () => navigate(userUrl) }}
-            next={{ label: search.get('done') === '1' ? t('Save') : t('Next') }}
+            extra={
+              search.get('done') === '1' ? undefined : (
+                <SecondaryButton type="submit" onClick={() => (finish.current = true)}>
+                  {t('Enrol and finish')}
+                </SecondaryButton>
+              )
+            }
+            next={{
+              label: search.get('done') === '1' ? t('Save') : t('Next: activities'),
+              beforeSubmit: () => (finish.current = false),
+            }}
           />
         </StepForm>
       </FormikProvider>

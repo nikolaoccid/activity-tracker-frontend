@@ -94,6 +94,10 @@ input:where(:hover:not(:disabled)),
 select:where(:hover:not(:disabled)) {
   border-color: var(--color-blue-200);
 }
+input[type='date'] {
+  min-width: 0;
+  max-width: 100%;
+}
 input:focus,
 select:focus {
   outline: none;

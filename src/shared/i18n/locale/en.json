@@ -276,13 +276,10 @@
     "Enrol in {{year}}": "Enrol in {{year}}",
     "Back to users": "Back to users",
     "Edit details": "Edit details",
-    "Enrolment is not finished yet.": "Enrolment is not finished yet.",
-    "Continue enrolment": "Continue enrolment",
     "Edit activity": "Edit activity",
     "Child and guardian": "Child and guardian",
     "School year": "School year",
     "Choose activities": "Choose activities",
-    "Tick every activity the child will attend. You can add more later.": "Tick every activity the child will attend. You can add more later.",
     "Already attending": "Already attending",
     "Available activities": "Available activities",
     "No activities available to add": "No activities available to add",
@@ -311,6 +308,14 @@
     "Activities for all selected children (optional)": "Activities for all selected children (optional)",
     "The children were enrolled on the academic year": "The children were enrolled on the academic year",
     "Not every child could be enrolled, check the list and try again": "Not every child could be enrolled, check the list and try again",
-    "Enrol selected ({{count}})": "Enrol selected ({{count}})"
+    "Enrol selected ({{count}})": "Enrol selected ({{count}})",
+    "Enrol and finish": "Enrol and finish",
+    "Next: activities": "Next: activities",
+    "When and for how much?": "When and for how much?",
+    "Set when the child starts and what they actually pay for each activity.": "Set when the child starts and what they actually pay for each activity.",
+    "Tick every activity the child will attend. You can skip this and add activities later.": "Tick every activity the child will attend. You can skip this and add activities later.",
+    "Enrolled": "Enrolled",
+    "Withdrawn": "Withdrawn",
+    "Withdrawn from {{year}}": "Withdrawn from {{year}}"
   }
 }

@@ -13,7 +13,7 @@ import { useActivityEnrollments, useRemoveActivityEnrollment } from '../hooks/us
 import { useUnenrollUser } from '../hooks/use-enrollment.ts';
 import { useUserEnrollment } from '../hooks/use-user-enrollment.ts';
 import { splitRequests, useDeleteUserRequest, useUserRequests } from '../hooks/use-user-requests.ts';
-import { firstOpenStep, stepPath } from '../model/enrollment-steps.ts';
+import { stepPath } from '../model/enrollment-steps.ts';
 
 /** One page per child for the selected school year: enrolment, activities with their requests, and the details. */
 export function UserPage() {
@@ -30,19 +30,11 @@ export function UserPage() {
   const startYear = schoolYear?.startYear;
   const userUrl = `/${startYear}/users/${user.id}`;
   const enrolled = enrollment?.status === 'active';
-  const nextStep = firstOpenStep({ enrolled, activityCount: attendances?.length ?? 0 });
   const year = `${schoolYear?.startYear}/${schoolYear?.endYear}`;
   const go = (step: Parameters<typeof stepPath>[2]) => navigate(stepPath(startYear, user.id, step));
   return (
     <PageFrame headerText={`${user.childName} ${user.childSurname}`}>
-      <UserSummary
-        user={user}
-        enrollment={enrollment}
-        nextStep={nextStep}
-        usersUrl={`/${startYear}/users`}
-        onEdit={() => go('details')}
-        onContinue={() => go(nextStep ?? 'activities')}
-      />
+      <UserSummary user={user} enrollment={enrollment} usersUrl={`/${startYear}/users`} onEdit={() => go('details')} />
       <EnrollmentCard
         year={year}
         enrollment={enrollment}
@@ -50,17 +42,19 @@ export function UserPage() {
         onEdit={() => navigate(`${stepPath(startYear, user.id, 'enroll')}?done=1`)}
         onWithdraw={() => enrollment && unenroll(enrollment)}
       />
-      <ActivitiesCard
-        attendances={attendances}
-        requests={splitRequests(requests).activityRequests}
-        canAdd={enrolled}
-        onAdd={() => go('activities')}
-        onEdit={(id) => navigate(`${userUrl}/activities/${id}/edit`)}
-        onRemove={(id) => removeAttendance(id)}
-        onAddRequest={(id) => navigate(`${userUrl}/activities/${id}/request/new`)}
-        onEditRequest={(id, requestId) => navigate(`${userUrl}/activities/${id}/request/${requestId}/edit`)}
-        onDeleteRequest={(id) => deleteRequest(id)}
-      />
+      {enrollment && (
+        <ActivitiesCard
+          attendances={attendances}
+          requests={splitRequests(requests).activityRequests}
+          canAdd={enrolled}
+          onAdd={() => go('activities')}
+          onEdit={(id) => navigate(`${userUrl}/activities/${id}/edit`)}
+          onRemove={(id) => removeAttendance(id)}
+          onAddRequest={(id) => navigate(`${userUrl}/activities/${id}/request/new`)}
+          onEditRequest={(id, requestId) => navigate(`${userUrl}/activities/${id}/request/${requestId}/edit`)}
+          onDeleteRequest={(id) => deleteRequest(id)}
+        />
+      )}
       <DetailsCard user={user} />
       <UserPageFlyouts />
     </PageFrame>

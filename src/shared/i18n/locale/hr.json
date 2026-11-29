@@ -276,13 +276,10 @@
     "Enrol in {{year}}": "Upiši u {{year}}",
     "Back to users": "Natrag na korisnike",
     "Edit details": "Uredi podatke",
-    "Enrolment is not finished yet.": "Upis još nije dovršen.",
-    "Continue enrolment": "Nastavi upis",
     "Edit activity": "Uredi aktivnost",
     "Child and guardian": "Dijete i skrbnik",
     "School year": "Školska godina",
     "Choose activities": "Odaberite aktivnosti",
-    "Tick every activity the child will attend. You can add more later.": "Označite sve aktivnosti koje će dijete pohađati. Kasnije možete dodati još.",
     "Already attending": "Već pohađa",
     "Available activities": "Dostupne aktivnosti",
     "No activities available to add": "Nema aktivnosti za dodavanje",
@@ -311,6 +308,14 @@
     "Activities for all selected children (optional)": "Aktivnosti za svu odabranu djecu (neobavezno)",
     "The children were enrolled on the academic year": "Djeca su upisana u školsku godinu",
     "Not every child could be enrolled, check the list and try again": "Nisu sva djeca upisana, provjerite popis i pokušajte ponovno",
-    "Enrol selected ({{count}})": "Upiši odabrane ({{count}})"
+    "Enrol selected ({{count}})": "Upiši odabrane ({{count}})",
+    "Enrol and finish": "Upiši i završi",
+    "Next: activities": "Dalje: aktivnosti",
+    "When and for how much?": "Kada i za koliko?",
+    "Set when the child starts and what they actually pay for each activity.": "Odredite kada dijete počinje i što stvarno plaća za svaku aktivnost.",
+    "Tick every activity the child will attend. You can skip this and add activities later.": "Označite sve aktivnosti koje će dijete pohađati. Možete preskočiti i dodati aktivnosti kasnije.",
+    "Enrolled": "Upisano",
+    "Withdrawn": "Ispisano",
+    "Withdrawn from {{year}}": "Ispisano iz {{year}}"
   }
 }

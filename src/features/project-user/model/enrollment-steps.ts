@@ -12,15 +12,3 @@ export function stepPath(startYear: string | number | undefined, userId: number 
   const segment = { enroll: 'enroll', activities: 'activities/new', requests: 'requests/new' }[id];
   return `${base}/${userId}/${segment}`;
 }
-
-interface Progress {
-  enrolled: boolean;
-  activityCount: number;
-}
-
-/** Where "Continue enrolment" leads: the first step the child has not completed. Requests stay optional, so they are never "open". */
-export function firstOpenStep({ enrolled, activityCount }: Progress): StepId | null {
-  if (!enrolled) return 'enroll';
-  if (activityCount === 0) return 'activities';
-  return null;
-}

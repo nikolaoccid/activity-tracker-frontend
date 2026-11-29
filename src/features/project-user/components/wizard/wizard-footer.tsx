@@ -6,19 +6,20 @@ import { colors } from '../../../../shared/ui/theme.ts';
 
 const Bar = styled.div`
   position: sticky;
-  bottom: var(--root-pad);
+  bottom: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-top: 12px;
-  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  padding: 12px 0 calc(12px + var(--root-pad));
   background: ${colors.pageBg};
   border-top: 1px solid ${colors.borderSoft};
   button {
-    flex: 1;
+    flex: 1 1 140px;
     min-height: 48px;
-    max-width: 240px;
+    max-width: 260px;
   }
   button:only-child {
     margin-left: auto;
@@ -28,7 +29,7 @@ const Bar = styled.div`
 interface FooterProps {
   back: { label: string; onClick: () => void };
   /** `type="submit"` when the footer sits inside a form; otherwise give `onClick`. */
-  next: { label: string; onClick?: () => void; disabled?: boolean };
+  next: { label: string; onClick?: () => void; beforeSubmit?: () => void; disabled?: boolean };
   extra?: ReactNode;
 }
 
@@ -40,7 +41,11 @@ export function WizardFooter({ back, next, extra }: FooterProps) {
         {back.label}
       </SecondaryButton>
       {extra}
-      <Button type={next.onClick ? 'button' : 'submit'} onClick={next.onClick} disabled={next.disabled}>
+      <Button
+        type={next.onClick ? 'button' : 'submit'}
+        onClick={next.onClick ?? next.beforeSubmit}
+        disabled={next.disabled}
+      >
         {next.label}
       </Button>
     </Bar>

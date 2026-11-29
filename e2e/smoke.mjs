@@ -194,6 +194,40 @@ async function reenrolment(page, year, label) {
   notes.push('re-enrolment: one returning child enrolled');
 }
 
+async function createChild(page, year, name) {
+  await page.goto(`${base}/${year}/users/new`);
+  await page.getByRole('heading', { name: 'Who is the child?' }).waitFor();
+  await page.getByLabel('Guardian name').fill('Wizard');
+  await page.getByLabel('Guardian surname').fill('Guardian');
+  await page.getByLabel('Phone number').fill('091 000 0000');
+  await page.getByLabel(/personal identification number/).fill(String(Date.now()).slice(-11));
+  await page.getByLabel(/^Child.s name/).fill(name);
+  await page.getByLabel(/^Child.s surname/).fill('Child');
+  await page.getByLabel('Gender').selectOption('female');
+  await page.getByLabel('Date of birth').fill('2015-05-05');
+  await page.getByLabel('Address').fill('Test street 1');
+  await page.getByLabel('City').fill('Split');
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('heading', { name: 'Enrol on the school year' }).waitFor();
+  return new URL(page.url()).pathname.split('/')[3];
+}
+
+// Enrolling a child without any activity is a normal outcome: "Enrol and finish" ends on the child's page.
+async function enrolOnly(page, year, label) {
+  const id = await createChild(page, year, 'EnrolOnly');
+  await page.goto(`${base}/${year}/users/${id}`);
+  await page.getByRole('heading', { name: 'EnrolOnly Child' }).first().waitFor();
+  await page.getByText('Not enrolled', { exact: true }).first().waitFor();
+  await page.screenshot({ path: `${out}${label}-15-user-not-enrolled.png`, fullPage: true });
+  await page.getByRole('button', { name: /^Enrol in/ }).click();
+  await page.getByRole('heading', { name: 'Enrol on the school year' }).waitFor();
+  await page.getByLabel('User source system').selectOption({ index: 1 });
+  await page.getByLabel('Enrollment basis').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Enrol and finish' }).click();
+  await page.getByText('No activities yet').waitFor();
+  await page.screenshot({ path: `${out}${label}-16-user-enrolled-no-activities.png`, fullPage: true });
+}
+
 // The enrolment wizard: a new child goes through all four steps; statistics must move and the page must show the result.
 async function enrolmentWizard(page, year, label) {
   const readTotal = async () => {
@@ -228,6 +262,9 @@ async function enrolmentWizard(page, year, label) {
   await page.getByRole('heading', { name: 'Choose activities' }).waitFor();
   await page.getByRole('checkbox').first().check();
   await step('3-activities');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.getByRole('heading', { name: 'When and for how much?' }).waitFor();
+  await step('3b-details');
   await page.getByRole('button', { name: /^Add 1 and continue/ }).click();
 
   await page.getByRole('heading', { name: 'Equipment requests' }).waitFor();
@@ -253,6 +290,7 @@ try {
   desktop.page.setDefaultTimeout(15000);
   const year = await walk(desktop.page, 'desktop');
   await enrolmentWizard(desktop.page, year, 'desktop');
+  await enrolOnly(desktop.page, year, 'desktop');
   await reenrolment(desktop.page, year, 'desktop');
   await desktop.page.goto(`${base}/logout`);
   await desktop.page.waitForURL(`${base}/`);

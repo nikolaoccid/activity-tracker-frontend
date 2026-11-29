@@ -57,7 +57,9 @@ export function EnrollmentCard({
           </>
         ) : (
           <>
-            {t('Not enrolled in {{year}}', { year })}
+            {enrollment?.status === 'inactive'
+              ? t('Withdrawn from {{year}}', { year })
+              : t('Not enrolled in {{year}}', { year })}
             <Actions>
               <Button type="button" onClick={onEnroll}>
                 {t('Enrol in {{year}}', { year })}

@@ -41,7 +41,8 @@ export function ActivityPicker({
   activities: ActivityDetailResponse[];
   chosen: Record<number, Choice>;
   onToggle: (id: number) => void;
-  onPrice: (id: number, price: number) => void;
+  /** When given, a ticked row also asks what the child pays (the re-enrolment page); the wizard asks in a later stage. */
+  onPrice?: (id: number, price: number) => void;
 }) {
   const { t } = useTranslation();
   return (
@@ -57,7 +58,7 @@ export function ActivityPicker({
               <small>{activity.projectAssociate.clubName}</small>
             </PickName>
             <Price>{formatPrice(activity.activityPrice, t('Free'), '€')}</Price>
-            {choice && (
+            {choice && onPrice && (
               <Actual>
                 <label htmlFor={`${id}-price`}>{t('Actual activity price (EUR)')}</label>
                 <PriceInput
