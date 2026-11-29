@@ -182,6 +182,28 @@ async function walk(page, label) {
   return year;
 }
 
+// A tab opened before a deploy asks for files the new release no longer has: the app must reload itself, not show an error.
+async function staleRelease(browser) {
+  // no error listeners here: the 404 below is the point of the test
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(`${base}/login`);
+  await page.getByRole('button', { name: 'DEMO' }).waitFor();
+  let dropped = false;
+  await page.route(/\/assets\/.*\.js$/, (route) => {
+    if (dropped) return route.continue();
+    dropped = true;
+    return route.fulfill({ status: 404, body: 'gone' });
+  });
+  await page.getByRole('button', { name: 'DEMO' }).click();
+  await page
+    .getByRole('link', { name: /\d{4} \/ \d{4}/ })
+    .first()
+    .waitFor();
+  if (!dropped) problem('stale', 'the test did not drop a chunk');
+  await context.close();
+}
+
 // Re-enrolment: returning children from last year are enrolled in one go, with a shared activity.
 async function reenrolment(page, year, label) {
   await page.goto(`${base}/${Number(year) - 1}/users/reenrol`);
@@ -330,6 +352,8 @@ try {
   await desktop.page.goto(`${base}/${year}/users`);
   const landingLink = desktop.page.getByRole('link', { name: /Try for free|Admin portal/ });
   await landingLink.waitFor().catch(() => problem('desktop', 'signed-out user was not sent back to the landing page'));
+
+  await staleRelease(browser);
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
   const phoneYear = await walk(phone.page, 'mobile');

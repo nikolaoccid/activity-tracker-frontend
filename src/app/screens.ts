@@ -1,10 +1,12 @@
 import { ComponentType, lazy } from 'react';
 
+import { reloadOnStaleRelease } from '../shared/utils/stale-release.ts';
+
 /**
  * Each screen is its own chunk, so the landing page does not download the charts library or the admin forms.
  */
 const lazyScreen = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) =>
-  lazy(async () => ({ default: (await load())[name] }));
+  lazy(async () => ({ default: (await load().catch(reloadOnStaleRelease))[name] }));
 
 export const LandingPage = lazyScreen(() => import('../features/landing'), 'LandingPage');
 export const LoginPage = lazyScreen(() => import('../features/auth'), 'LoginPage');
