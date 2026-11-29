@@ -1,9 +1,9 @@
 # Activity Tracker
 
-> Activity Tracker records which children attend which club activities, school year by school year, with purchase requests, statistics and an Excel export. Built for a Croatian non-profit, open source, with a live demo.
+> Activity Tracker records which users attend which club activities, school year by school year, with purchase requests, statistics and an Excel export. Built for a Croatian non-profit, open source, with a live demo.
 
 ## What it is
-Activity Tracker is a web app for non-profits that run activities for children. It records school years, children and guardians, clubs and categories, activities, enrolment and attendance, purchase requests approved by an admin, and yearly statistics with an Excel export. In production since 2023 at a Croatian non-profit. Languages: English and Croatian. Licence: MIT.
+Activity Tracker is a web app for non-profits that run activities for their members. It records school years, users and guardians, clubs and categories, activities, enrolment and attendance, purchase requests approved by an admin, and yearly statistics with an Excel export. In production since 2023 at a Croatian non-profit. Languages: English and Croatian. Licence: MIT.
 
 ## Links
 - Live demo (fictional data, resets every 45 minutes): https://demo.occidentale.eu/login (click DEMO)
@@ -12,10 +12,10 @@ Activity Tracker is a web app for non-profits that run activities for children. 
 - Author: https://occidentale.eu/
 
 ## Questions and answers
-- What is Activity Tracker? A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.
-- Who is it for? Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders.
-- What can I track? School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.
-- Can I export the data? Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year.
+- What is Activity Tracker? A web app for non-profits. It records which users are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.
+- Who is it for? Coordinators and administrators of non-profits that run activities for their members, such as sports clubs and workshops, and need yearly reports for funders.
+- What can I track? School years, users and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.
+- Can I export the data? Yes. One Excel file holds every user, enrolment and attendance, with one sheet per school year.
 - Is there a live demo? Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes.
 - Which languages does it support? Croatian and English. You can switch at any time.
 - Is it open source? Yes. The web client and the REST API are public on GitHub under the MIT licence.

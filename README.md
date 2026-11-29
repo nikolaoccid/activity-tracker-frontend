@@ -1,6 +1,6 @@
 # Activity Tracker (web client)
 
-Attendance and activity tracking for programmes run by non-profits: which child is enrolled in which school year, which
+Attendance and activity tracking for programmes run by non-profits: which user is enrolled in which school year, which
 club activities they attend, what those activities cost, and statistics per year. Built for a Croatian NGO, in
 production since 2023. This repository is the single-page client; the REST API is `activity-tracker-backend`.
 
@@ -13,7 +13,7 @@ seed every 45 minutes, so edits do not last.
 
 | Dashboard | Users | User profile |
 |---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Users](docs/screenshots/users.png) | ![Child page](docs/screenshots/user-page.png) |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Users](docs/screenshots/users.png) | ![User page](docs/screenshots/user-page.png) |
 
 | Associates | Statistics | On a phone |
 |---|---|---|
@@ -22,7 +22,7 @@ seed every 45 minutes, so edits do not last.
 ## Features
 
 - School years: pick, create and delete academic years; everything else is scoped to the selected year.
-- Users (children and guardians): list with search and paging, profile, enrol in a school year, enrol in activities,
+- Users and their guardians: list with search and paging, profile, enrol in a school year, enrol in activities,
   record purchase requests per activity.
 - Associates (clubs) with categories and their activities, free or paid, active or inactive.
 - Dashboard with totals, estimated and real project cost, and per-category tables and charts (Recharts).

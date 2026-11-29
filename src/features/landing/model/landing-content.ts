@@ -11,8 +11,8 @@ export const features: { icon: IconType; title: string; text: string }[] = [
   },
   {
     icon: PiUsersThree,
-    title: 'Children and guardians',
-    text: 'Enrol a child in a year, then in activities. Keep enrolment and withdrawal dates.',
+    title: 'Users and guardians',
+    text: 'Enrol a user in a year, then in activities. Keep enrolment and withdrawal dates.',
   },
   {
     icon: PiSoccerBall,
@@ -22,7 +22,7 @@ export const features: { icon: IconType; title: string; text: string }[] = [
   {
     icon: PiHandCoins,
     title: 'Purchase requests',
-    text: 'Record what a child needs per activity. An admin approves or rejects it.',
+    text: 'Record what a user needs per activity. An admin approves or rejects it.',
   },
   {
     icon: PiChartBar,
@@ -32,14 +32,14 @@ export const features: { icon: IconType; title: string; text: string }[] = [
   {
     icon: PiFileXls,
     title: 'Excel export',
-    text: 'Download every child, enrolment and attendance, one sheet per school year.',
+    text: 'Download every user, enrolment and attendance, one sheet per school year.',
   },
 ];
 
 export const showcase = [
   {
-    title: 'Every child, every year, in one place',
-    text: 'Enrol a child in four short steps, or bring last year’s children back in one go. Everything about a child sits on one page.',
+    title: 'Every user, every year, in one place',
+    text: 'Enrol a user in four short steps, or bring last year’s users back in one go. Everything about a user sits on one page.',
     picture: '/landing-page/user-page.png',
   },
   {
@@ -57,19 +57,19 @@ export const showcase = [
 export const faq = [
   {
     q: 'What is Activity Tracker?',
-    a: 'A web app for non-profits. It records which children are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.',
+    a: 'A web app for non-profits. It records which users are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.',
   },
   {
     q: 'Who is it for?',
-    a: 'Coordinators and administrators of non-profits that run activities for children, such as sports clubs and workshops, and need yearly reports for funders.',
+    a: 'Coordinators and administrators of non-profits that run activities for their members, such as sports clubs and workshops, and need yearly reports for funders.',
   },
   {
     q: 'What can I track?',
-    a: 'School years, children and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.',
+    a: 'School years, users and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.',
   },
   {
     q: 'Can I export the data?',
-    a: 'Yes. One Excel file holds every child, enrolment and attendance, with one sheet per school year.',
+    a: 'Yes. One Excel file holds every user, enrolment and attendance, with one sheet per school year.',
   },
   {
     q: 'Is there a live demo?',
