@@ -33,25 +33,15 @@ const visuallyHidden: CSSProperties = {
   padding: 0,
 };
 
-const shuffleArray = <T,>(array: T[]) => {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [array[i], array[j]] = [array[j], array[i]];
-  }
-  return array;
-};
-
 export const PieChartComponent: React.FC<Props> = ({ data }) => {
-  const defaultColors = [
+  const sliceColors = [
+    colors.chartBlue,
     colors.chartPurple,
     colors.chartGreen,
     colors.chartYellow,
-    colors.chartBlue,
     colors.chartPink,
     colors.chartOrange,
   ];
-
-  const sliceColors = shuffleArray([...defaultColors]);
 
   return (
     <>

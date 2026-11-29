@@ -52,7 +52,8 @@ const ProfileImage = styled.div`
     width: 34px;
     height: 34px;
   }
-  background-color: ${colors.amber};
+  background: linear-gradient(135deg, ${colors.blue500}, ${colors.violet400});
+  color: ${colors.white};
   border-radius: ${radius.round};
   display: flex;
   align-items: center;

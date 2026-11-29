@@ -7,9 +7,9 @@ import { touchTarget } from './touch.ts';
 
 const Button = styled.button<{ maxWidth: string }>`
   font-family: Axiforma;
-  font-weight: 400;
+  font-weight: 500;
   font-size: ${fontSize.sm};
-  background-color: ${colors.blue600};
+  background: linear-gradient(135deg, ${colors.blue600}, ${colors.blue700});
   color: ${colors.white};
   border-radius: ${radius.md};
 
@@ -22,7 +22,7 @@ const Button = styled.button<{ maxWidth: string }>`
   max-width: ${(props) => props.maxWidth};
 
   &:disabled {
-    background-color: ${colors.gray200};
+    background: ${colors.gray200};
     color: ${colors.white};
   }
   ${touchTarget}

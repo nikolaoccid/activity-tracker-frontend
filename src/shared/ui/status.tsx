@@ -1,23 +1,35 @@
 import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
-import { colors, fontSize, radius } from './theme.ts';
+import { colors, radius } from './theme.ts';
 
 const Container = styled.div<{ status: StatusValue }>`
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: ${radius.md};
-  padding: 0px 5px;
-  min-height: 22px;
+  gap: 6px;
+  width: fit-content;
+  border-radius: 999px;
+  padding: 2px 10px;
+  min-height: 24px;
   background-color: ${(props) =>
-    props.status === 'active' ? colors.success : props.status === 'pending' ? colors.slateBlue : colors.danger};
+    props.status === 'active' ? colors.successSoft : props.status === 'pending' ? colors.slateSoft : colors.dangerSoft};
+  color: ${(props) =>
+    props.status === 'active' ? colors.successText : props.status === 'pending' ? colors.slateText : colors.dangerText};
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: ${radius.round};
+    background-color: currentColor;
+  }
 `;
 const Text = styled.span`
   font-family: Axiforma;
-  font-weight: bold;
-  font-size: ${fontSize.xs};
-  color: ${colors.white};
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: inherit;
 `;
 export type StatusValue = 'active' | 'pending' | 'inactive';
 export const Status = ({ status }: { status: StatusValue }) => {

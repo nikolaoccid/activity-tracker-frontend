@@ -4,9 +4,10 @@ import { GoDotFill } from 'react-icons/go';
 import { UserRequestResponse } from '../../../shared/api';
 import { DeleteButton } from '../../../shared/ui/row-actions.tsx';
 import { HeaderData, Icon, Table, TableContainer, TableData, TableRow } from '../../../shared/ui/table.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 
 const statusColor = (status: UserRequestResponse['userRequestStatus']) =>
-  status === 'approved' ? 'green' : status === 'rejected' ? 'red' : 'yellow';
+  status === 'approved' ? colors.dotGreen : status === 'rejected' ? colors.dotRed : colors.dotYellow;
 
 interface RequestTableProps {
   requests: UserRequestResponse[];

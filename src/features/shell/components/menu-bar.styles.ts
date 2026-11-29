@@ -2,14 +2,14 @@ import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 
 import { buttonReset } from '../../../shared/ui/button-reset.ts';
-import { colors, media, space } from '../../../shared/ui/theme.ts';
+import { colors, media, radius, space } from '../../../shared/ui/theme.ts';
 import { MOBILE_BAR_HEIGHT, TABLET_SIDEBAR } from './layout.tsx';
 
 /** On phones this is the dark top bar: it sticks to the top, the menu opens as a panel under it. */
 export const NavigationContainer = styled.nav`
   display: flex;
   flex-direction: column;
-  padding: 20px 20px 0px;
+  padding: 24px 20px 0px;
 
   border-top-left-radius: 15px;
   border-bottom-left-radius: 15px;
@@ -61,8 +61,8 @@ export const SectionContainer = styled.div<{ isOpen: boolean }>`
     max-height: calc(100dvh - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));
     overflow-y: auto;
     padding-bottom: ${space.md};
-    background-color: ${colors.navy900};
-    border-radius: 0 0 15px 15px;
+    background-color: ${colors.navy950};
+    border-radius: 0 0 ${radius.xl} ${radius.xl};
     box-shadow: 0 8px 12px rgba(0, 0, 0, 0.3);
   }
 `;
@@ -94,19 +94,11 @@ export const LogoSection = styled.div`
   }
 `;
 export const Logo = styled(Link)`
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
-  font-family: 'Mr Dafoe', cursive;
-  line-height: 1.5;
-  font-weight: 400;
-  font-style: normal;
-  font-size: 1.5em;
-  transform: rotate(-4deg);
-  color: ${colors.white};
   ${media.compactNav} {
     justify-self: center;
-    display: inline-flex;
-    align-items: center;
     min-height: 44px;
-    font-size: 1.4em;
   }
 `;

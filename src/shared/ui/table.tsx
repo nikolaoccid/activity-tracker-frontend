@@ -2,20 +2,23 @@ import styled from '@emotion/styled';
 import { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 
-import { colors, fontSize, media, radius, space } from './theme.ts';
+import { colors, fontSize, media, radius, shadow, space } from './theme.ts';
 
 /** Scroll wrapper around a table; `padded` adds the top spacing used under a section header. */
 export const TableContainer = styled.div<{ padded?: boolean }>`
   box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  padding: ${({ padded }) => (padded ? '10px 25px 0 25px' : '0 25px')};
+  flex: 0 0 auto;
+  align-self: center;
+  width: calc(100% - 56px);
+  margin: ${({ padded }) => (padded ? '12px 0 0' : '0')};
+  background-color: ${colors.white};
+  border: 1px solid ${colors.borderSoft};
+  border-radius: ${radius.lg};
+  box-shadow: ${shadow.sm};
   overflow-x: auto;
   container-type: inline-size;
   ${media.phone} {
-    padding-left: ${space.lg};
-    padding-right: ${space.lg};
+    width: calc(100% - ${space.lg} * 2);
   }
 `;
 
@@ -35,8 +38,9 @@ export const Table = styled.table<{
 }>`
   font-family: Axiforma;
   font-size: ${fontSize.sm};
-  color: ${colors.textMutedAlt};
+  color: ${colors.textBody};
   font-weight: normal;
+  border-collapse: collapse;
   ${({ fullWidth }) => fullWidth && 'width: 100%;'}
   ${({ stackOnMobile, stackBelow = DEFAULT_STACK_BELOW }) =>
     stackOnMobile &&
@@ -63,15 +67,19 @@ export const Table = styled.table<{
 `;
 
 export const TableRow = styled.tr<{ clickable?: boolean }>`
+  border-bottom: 1px solid ${colors.border};
+  transition: background-color 0.12s;
+  &:last-of-type {
+    border-bottom: 0;
+  }
   &:hover {
-    background-color: ${colors.surfaceHover};
-    border-radius: ${radius.lg};
+    background-color: ${colors.blue50};
     cursor: ${({ clickable }) => (clickable ? 'pointer' : 'default')};
   }
 `;
 
 const Cell = styled.td<{ centered?: boolean }>`
-  padding-top: 10px;
+  padding: 14px 16px;
   ${({ centered }) => centered && 'text-align: center;'}
 `;
 
@@ -83,13 +91,13 @@ export function TableData({ label, ...props }: TableDataProps) {
 }
 
 export const TableDataLeft = styled.td`
+  padding: 14px 16px;
   text-align: left;
 `;
 
 const IconCell = styled.td<{ pointer?: boolean }>`
   width: 2%;
-  padding-top: 10px;
-  padding-right: 10px;
+  padding: 14px 12px 14px 16px;
   white-space: nowrap;
   ${({ pointer }) => pointer && 'cursor: pointer;'}
 `;
@@ -100,7 +108,16 @@ export function Icon(props: ComponentProps<typeof IconCell>) {
 }
 
 export const HeaderData = styled.th`
-  font-weight: bold;
+  padding: 12px 16px;
+  text-align: left;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: ${fontSize.xs};
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: ${colors.textSlate};
+  background-color: ${colors.surfaceAlt};
+  border-bottom: 1px solid ${colors.border};
   text-wrap: normal;
   word-wrap: break-word;
 `;

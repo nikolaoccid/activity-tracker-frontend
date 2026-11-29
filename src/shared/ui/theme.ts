@@ -38,6 +38,15 @@ export const colors = {
   slateBlue: '#3e5c74',
   orange: '#f39e21',
   amber: '#f1c40f',
+  pageBg: '#f4f6fb',
+  borderSoft: '#e6eaf2',
+  blue50: '#eef3ff',
+  successSoft: '#e3f6e8',
+  successText: '#1b6b34',
+  dangerSoft: '#fde8e8',
+  dangerText: '#a12626',
+  slateSoft: '#e8edf3',
+  slateText: '#475569',
   violet400: '#8b7cf6',
   teal300: '#5eead4',
 
@@ -57,9 +66,9 @@ export const colors = {
   success: '#2e7d32',
   danger: '#c62828',
   error: '#c0392b',
-  dotGreen: 'green',
-  dotRed: 'red',
-  dotYellow: 'yellow',
+  dotGreen: '#22a559',
+  dotRed: '#e5484d',
+  dotYellow: '#f5b301',
   dotPending: '#ece61b',
 
   // dashboard widgets and school-year cards
@@ -75,12 +84,12 @@ export const colors = {
   mint900: '#005f31',
 
   // charts
-  chartPurple: '#8884d8',
-  chartGreen: '#82ca9d',
-  chartYellow: '#ffc658',
-  chartOrange: '#ff8042',
-  chartPink: '#ff63e3',
-  chartBlue: '#0088fe',
+  chartPurple: '#7c6cf0',
+  chartGreen: '#2fbf9b',
+  chartYellow: '#fbbf24',
+  chartOrange: '#ff8a5b',
+  chartPink: '#e667c9',
+  chartBlue: '#2f6bff',
 } as const;
 
 /** Layout breakpoints (px). Phones stack and use cards; tablets lose the wide table layouts; `wide` is the toolbar wrap. */
@@ -99,7 +108,13 @@ export const media = {
 
 export const fontSize = { xs: '12px', sm: '14px', md: '16px', lg: '18px', xl: '24px' } as const;
 
-export const radius = { sm: '4px', md: '5px', lg: '10px', xl: '15px', round: '50%' } as const;
+export const radius = { sm: '6px', md: '10px', lg: '14px', xl: '18px', round: '50%' } as const;
+
+export const shadow = {
+  sm: '0 1px 2px rgba(16, 24, 40, 0.05)',
+  md: '0 4px 16px rgba(16, 24, 40, 0.07)',
+  lg: '0 20px 50px rgba(16, 24, 40, 0.14)',
+} as const;
 
 export const space = { xs: '4px', sm: '8px', md: '12px', lg: '16px', xl: '24px' } as const;
 

@@ -13,7 +13,8 @@ export const Backdrop = styled.div`
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(37, 54, 64, 0.8);
+  background: rgba(5, 16, 51, 0.55);
+  backdrop-filter: blur(3px);
 `;
 
 /** Side panel on desktop, full-screen sheet on phones. Height follows the visible viewport (dvh), never the page. */
@@ -28,7 +29,9 @@ export const Panel = styled.div<{ width?: string }>`
   height: 100vh;
   height: 100dvh;
   background: ${colors.white};
-  box-shadow: -2px 0 12px rgba(0, 0, 0, 0.25);
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  box-shadow: -12px 0 40px rgba(5, 16, 51, 0.25);
   animation: ${slideIn} 120ms ease-out;
   outline: none;
   ${media.phone} {
@@ -41,7 +44,7 @@ export const Header = styled.div`
   flex: none;
   padding: ${space.lg} 56px;
   padding-top: max(${space.lg}, env(safe-area-inset-top));
-  border-bottom: 3px solid ${colors.border};
+  border-bottom: 1px solid ${colors.borderSoft};
   text-align: center;
 `;
 

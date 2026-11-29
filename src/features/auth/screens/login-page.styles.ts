@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 
-import { colors, media, space } from '../../../shared/ui/theme.ts';
+import { colors, media, radius, shadow, space } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { touchTarget } from '../../../shared/ui/touch.ts';
 
@@ -26,16 +26,18 @@ export const FormContainer = styled.div`
   box-sizing: border-box;
   padding: 1rem;
   gap: 30px;
+  background-color: ${colors.pageBg};
 `;
 export const Input = styled.input`
-  width: 90%;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
   ${touchInput}
 `;
 export const Button = styled.button`
-  padding: 0.5rem 1rem;
-  background-color: ${colors.textDarkest};
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, ${colors.blue600}, ${colors.blue700});
   color: ${colors.white};
   border: none;
   cursor: pointer;
@@ -51,7 +53,14 @@ export const Content = styled.div`
   gap: 20px;
   justify-content: center;
   align-items: center;
-  width: 80%;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px;
+  border-radius: ${radius.xl};
+  background-color: ${colors.white};
+  border: 1px solid ${colors.borderSoft};
+  box-shadow: ${shadow.md};
+  box-sizing: border-box;
   ${media.compactNav} {
     width: 100%;
     padding: ${space.sm} 0 80px;

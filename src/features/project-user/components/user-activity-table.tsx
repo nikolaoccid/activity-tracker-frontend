@@ -52,7 +52,7 @@ export function UserActivityTable({ activities }: { activities: StudentOnActivit
             activities.map((activity) => (
               <TableRow clickable key={activity.id}>
                 <Icon onClick={() => onRowClick(activity)}>
-                  <GoDotFill size={18} color={activity.activityStatus === 'active' ? 'green' : 'red'} />
+                  <GoDotFill size={18} color={activity.activityStatus === 'active' ? colors.dotGreen : colors.dotRed} />
                 </Icon>
                 <TableData centered onClick={() => onRowClick(activity)}>
                   {activity?.activity?.activityName}

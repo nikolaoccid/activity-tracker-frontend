@@ -11,28 +11,36 @@ const PaginationContainer = styled.div`
   justify-content: center;
   align-items: center;
   gap: ${space.sm};
-  padding-bottom: 20px;
+  margin-top: auto;
+  padding: 24px 0;
 `;
 const PageButton = styled.button<{ active: boolean }>`
-  border: 1px solid ${colors.blue100};
+  border: 1px solid ${colors.borderSoft};
   padding: 5px 10px;
+  font-weight: 500;
   color: ${colors.navy900};
+  box-shadow: none;
   ${touchMinWidth}
   ${touchTarget}
   border-radius: ${radius.md};
-  background-color: ${colors.blue100};
-
+  background-color: ${colors.white};
   @media (hover: hover) {
-    &:hover {
-      background-color: ${colors.navy900};
-      color: ${colors.white};
+    &:hover:not(:disabled) {
+      background-color: ${colors.blue50};
+      color: ${colors.blue700};
+      box-shadow: none;
     }
   }
   ${({ active }) =>
     active &&
     `
-    background-color: ${colors.navy900};
+    background: linear-gradient(135deg, ${colors.blue600}, ${colors.blue700});
+    border-color: transparent;
     color: ${colors.white};
+    &:hover:not(:disabled) {
+      background: linear-gradient(135deg, ${colors.blue600}, ${colors.blue700});
+      color: ${colors.white};
+    }
   `}
 `;
 export function Pagination({

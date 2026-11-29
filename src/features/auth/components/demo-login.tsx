@@ -12,12 +12,12 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  border: 1px solid ${colors.textDarkest};
-  border-radius: ${radius.md};
-  padding: 1vw;
-  margin: 2vw;
+  border: 1px solid ${colors.blue200};
+  border-radius: ${radius.lg};
+  padding: 20px 24px;
+  margin: 0;
   width: 100%;
-  background-color: ${colors.surfaceAlt};
+  background: linear-gradient(135deg, ${colors.blue50}, ${colors.white});
 `;
 
 const Title = styled.h3`

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { MdClose, MdMenu } from 'react-icons/md';
 import { useLocation, useParams } from 'react-router-dom';
 
+import { Wordmark } from '../../../shared/ui/wordmark.tsx';
 import { useSelectedSchoolYear } from '../../school-year';
 import { useCollapsibleMenu } from '../hooks/use-collapsible-menu.ts';
 import { activeMenuItem, menuSections } from '../model/menu-sections.ts';
@@ -30,7 +31,9 @@ export function Navigation() {
         >
           {isOpen ? <MdClose size={28} aria-hidden /> : <MdMenu size={28} aria-hidden />}
         </MenuButton>
-        <Logo to={startYear ? `/${startYear}/dashboard` : '/school-year'}>{t('Activity Tracker')}</Logo>
+        <Logo to={startYear ? `/${startYear}/dashboard` : '/school-year'}>
+          <Wordmark size={18} />
+        </Logo>
         <span aria-hidden />
       </LogoSection>
 

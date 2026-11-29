@@ -14,17 +14,22 @@ const Container = styled.header`
   flex-wrap: wrap; /* at 280px the user badge drops under the title instead of squeezing it */
   flex-shrink: 0; /* the page column is a flex box: without this the header shrinks under its own text */
   min-height: 65px;
-  padding: ${space.md} 25px;
+  padding: ${space.md} 28px;
   gap: ${space.md};
-  box-shadow: 0 1px 5px -1px ${colors.gray};
-  border-top-right-radius: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(244, 246, 251, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid ${colors.borderSoft};
   font-family: Axiforma;
   ${media.compactNav} {
     /* sticks below the navigation bar; opaque so rows scroll under it */
     position: sticky;
     top: calc(${MOBILE_BAR_HEIGHT}px + env(safe-area-inset-top));
     z-index: 40;
-    background: ${colors.white};
+    background: ${colors.pageBg};
     min-height: 76px;
     box-sizing: border-box;
     padding: 14px ${space.lg};
@@ -38,6 +43,8 @@ const HeaderText = styled.h1`
   margin: 0;
   font-weight: bold;
   font-size: clamp(${fontSize.lg}, 3vw, ${fontSize.xl});
+  letter-spacing: -0.01em;
+  color: ${colors.navy950};
   text-wrap: balance;
   overflow-wrap: anywhere;
   ${media.compactNav} {

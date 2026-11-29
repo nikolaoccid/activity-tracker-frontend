@@ -16,7 +16,7 @@ export const DashboardContainer = styled.div`
   flex-direction: row;
   width: 100%;
   height: 100%;
-  background-color: ${colors.white};
+  background-color: ${colors.pageBg};
 
   ${media.compactNav} {
     flex-direction: column;

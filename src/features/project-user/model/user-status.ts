@@ -16,7 +16,7 @@ export function enrollmentStatus(user: UserListItem, schoolYearId: number | unde
 
 /** Dot color in the user list. */
 export function statusColor(status: EnrollmentStatus | null): string {
-  if (status === 'active') return 'green';
-  if (status === 'inactive') return 'red';
+  if (status === 'active') return colors.dotGreen;
+  if (status === 'inactive') return colors.dotRed;
   return colors.navy800;
 }

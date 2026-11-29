@@ -34,9 +34,9 @@ export function ProjectAssociateActivityTable({ activities }: { activities: Asso
                   size={18}
                   color={
                     activity.activityStatus === 'active'
-                      ? 'green'
+                      ? colors.dotGreen
                       : activity.activityStatus === 'inactive'
-                      ? 'red'
+                      ? colors.dotRed
                       : colors.dotPending
                   }
                 />

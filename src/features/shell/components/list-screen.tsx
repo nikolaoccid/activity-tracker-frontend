@@ -8,6 +8,7 @@ import { AddNewButton } from '../../../shared/ui/add-new-button.tsx';
 import { ErrorState } from '../../../shared/ui/error-state.tsx';
 import { Pagination } from '../../../shared/ui/pagination.tsx';
 import { SearchField } from '../../../shared/ui/search-field.tsx';
+import { colors } from '../../../shared/ui/theme.ts';
 import { useSelectedSchoolYear } from '../../school-year';
 import { useListScreen } from '../hooks/use-list-screen.ts';
 import { DashboardHeader } from './dashboard-header.tsx';
@@ -17,8 +18,9 @@ import { Divider, HeaderTitle, RowContainer, UsersHeader } from './page-header.t
 
 const Records = styled.span`
   font-family: Axiforma;
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
+  color: ${colors.textSlate};
 `;
 
 type ListState = ReturnType<typeof useListScreen>['list'];

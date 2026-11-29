@@ -29,17 +29,17 @@ export const Select = styled.select`
   font-family: Axiforma, sans-serif;
   width: 100%;
   font-size: 1em;
-  padding: 15px 20px;
+  padding: 12px 16px;
   ${touchInput}
 `;
 
 export const Button = styled.button<{ backgroundColor?: string }>`
   background-color: ${(props) => props.backgroundColor ?? colors.blue600};
-  font-weight: normal;
+  font-weight: 500;
   font-family: Axiforma, sans-serif;
-  font-size: ${fontSize.xs};
+  font-size: ${fontSize.sm};
   border-radius: ${radius.md};
-  padding: 5px 15px;
+  padding: 8px 18px;
   color: ${colors.white};
   &:disabled {
     background-color: ${colors.gray200};

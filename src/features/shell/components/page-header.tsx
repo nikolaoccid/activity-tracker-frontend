@@ -5,20 +5,22 @@ import { colors, media } from '../../../shared/ui/theme.ts';
 export const UsersHeader = styled.div`
   display: flex;
   flex-direction: column;
-  padding: 25px 25px 10px;
-  gap: 25px;
+  padding: 28px 28px 16px;
+  gap: 20px;
 `;
 
 export const HeaderTitle = styled.span`
   font-family: Axiforma;
   font-weight: bold;
-  font-style: 20px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  color: ${colors.navy950};
 `;
 
 export const Divider = styled.hr`
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid ${colors.borderLight};
+  border: 0;
   margin: 0;
 `;
 

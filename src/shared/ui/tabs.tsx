@@ -23,8 +23,8 @@ const Tab = styled.button<{ current: boolean }>`
   color: ${colors.textStrong};
   -webkit-text-fill-color: ${colors.textStrong};
   background: transparent;
-  font-weight: ${(props) => (props.current ? 'bold' : 'normal')};
-  border-bottom: 3px solid ${(props) => (props.current ? colors.blue700 : 'transparent')};
+  font-weight: ${(props) => (props.current ? '600' : '500')};
+  border-bottom: 3px solid ${(props) => (props.current ? colors.blue600 : 'transparent')};
   @media (hover: hover) {
     &:hover {
       border-bottom-color: ${colors.blue200};

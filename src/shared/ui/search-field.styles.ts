@@ -24,12 +24,12 @@ export const Input = styled.input`
   }
   padding-left: 36px;
   padding-right: 48px;
-  border-radius: ${radius.xl};
-  border-width: 0;
+  border-radius: ${radius.md};
+  border: 1px solid ${colors.borderStrong};
   font-family: Axiforma;
   font-style: normal;
   font-size: ${fontSize.md};
-  background-color: ${colors.surfaceInput};
+  background-color: ${colors.white};
   color: ${colors.textBody};
   ${touchInput}
   &::-webkit-search-cancel-button {

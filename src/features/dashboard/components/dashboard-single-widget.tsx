@@ -2,15 +2,17 @@ import styled from '@emotion/styled';
 import { FaChartLine, FaUsers } from 'react-icons/fa';
 import { MdOutlineSportsMartialArts, MdOutlineSportsSoccer, MdOutlineSsidChart } from 'react-icons/md';
 
-import { colors, fontSize, media, radius } from '../../../shared/ui/theme.ts';
+import { colors, fontSize, media, radius, shadow } from '../../../shared/ui/theme.ts';
 
-const Container = styled.div<{ backgroundColor: string }>`
+const Container = styled.div`
   display: flex;
   border-radius: ${radius.xl};
   align-items: flex-start;
   gap: 10px;
   flex-direction: column;
-  background-color: ${(props) => props.backgroundColor};
+  background-color: ${colors.white};
+  border: 1px solid ${colors.borderSoft};
+  box-shadow: ${shadow.sm};
   padding: 20px;
   ${media.tablet} {
     width: 100%;
@@ -20,9 +22,9 @@ const Container = styled.div<{ backgroundColor: string }>`
 `;
 const Title = styled.span`
   font-family: Axiforma;
-  font-weight: 400;
+  font-weight: 500;
   font-size: ${fontSize.sm};
-  color: ${colors.textDark};
+  color: ${colors.textSlate};
   white-space: nowrap;
 `;
 const Value = styled.span`
@@ -31,14 +33,14 @@ const Value = styled.span`
   font-size: ${fontSize.xl};
   color: ${colors.textStrong};
 `;
-const IconCircle = styled.div`
+const IconCircle = styled.div<{ backgroundColor: string }>`
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: ${colors.black};
-  border-radius: ${radius.round};
-  width: 30px;
-  height: 30px;
+  background-color: ${(props) => props.backgroundColor};
+  border-radius: ${radius.md};
+  width: 40px;
+  height: 40px;
 `;
 const Content = styled.div`
   display: flex;
@@ -69,9 +71,9 @@ export function DashboardSingleWidget({
 }) {
   const Icon = widgetType[type].icon;
   return (
-    <Container backgroundColor={widgetType[type].backgroundColor}>
-      <IconCircle>
-        <Icon color={colors.white} size={20} />
+    <Container>
+      <IconCircle backgroundColor={widgetType[type].backgroundColor}>
+        <Icon color={colors.navy900} size={20} />
       </IconCircle>
 
       <Content>

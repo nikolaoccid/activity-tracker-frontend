@@ -9,6 +9,7 @@ export const buttonReset = `
   background: transparent;
   border: 0;
   border-radius: 0;
+  box-shadow: none;
   margin: 0;
   padding: 0;
   font: inherit;

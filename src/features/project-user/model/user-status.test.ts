@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ProjectUserWithEnrolmentsResponse } from '../../../shared/api';
+import { colors } from '../../../shared/ui/theme.ts';
 import { UserListItem } from '../api/project-user.api.ts';
 import { enrollmentStatus, statusColor } from './user-status.ts';
 
@@ -30,8 +31,8 @@ describe('enrollmentStatus', () => {
 
 describe('statusColor', () => {
   it.each([
-    ['active', 'green'],
-    ['inactive', 'red'],
+    ['active', colors.dotGreen],
+    ['inactive', colors.dotRed],
     ['pending', '#00193f'],
     [null, '#00193f'],
   ] as const)('%s is %s', (status, color) => {

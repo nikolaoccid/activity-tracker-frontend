@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PiGlobeLight } from 'react-icons/pi';
 
 import { config } from '../config.ts';
-import { colors, fontSize, media } from './theme.ts';
+import { colors, fontSize, media, shadow } from './theme.ts';
 
 /** Fixed bottom-right switch; keeps clear of the iOS home indicator. */
 const Container = styled.button`
@@ -22,9 +22,13 @@ const Container = styled.button`
   }
   padding: 0;
   overflow: hidden;
-  background-color: ${colors.gray300};
-  color: ${colors.textDarkest};
-  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid ${colors.borderSoft};
+  box-shadow: ${shadow.md};
+  color: ${colors.textSlate};
+  border-radius: 999px;
   cursor: pointer;
 `;
 
@@ -33,8 +37,8 @@ const Option = styled.span<{ isActive: boolean }>`
   text-align: center;
   font-family: Axiforma;
   font-size: ${fontSize.sm};
-  color: ${(props) => (props.isActive ? colors.black : colors.textDarkest)};
-  font-weight: ${(props) => (props.isActive ? 'bold' : 'normal')};
+  color: ${(props) => (props.isActive ? colors.blue700 : colors.textSlate)};
+  font-weight: ${(props) => (props.isActive ? '700' : '500')};
 `;
 
 export function LanguagePicker() {
