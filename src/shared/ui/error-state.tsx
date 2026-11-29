@@ -2,6 +2,7 @@ import styled from '@emotion/styled';
 import { useTranslation } from 'react-i18next';
 
 import { ApiErrorKind, isApiError } from '../api';
+import { config } from '../config.ts';
 import { Button } from './common-styles.ts';
 import { space } from './theme.ts';
 
@@ -37,6 +38,9 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
   return (
     <Container role="alert">
       <p>{t(key)}</p>
+      {config.demo.enabled && key === 'Something went wrong' && (
+        <small>{error instanceof Error ? `${error.name}: ${error.message}` : String(error)}</small>
+      )}
       {onRetry && <Button onClick={onRetry}>{t('Try again')}</Button>}
     </Container>
   );
