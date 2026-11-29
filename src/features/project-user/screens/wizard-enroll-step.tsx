@@ -78,15 +78,13 @@ export function WizardEnrollStep() {
               </StepForm>
             </CardBody>
           </Card>
+          {search.get('done') !== '1' && (
+            <SecondaryButton type="submit" onClick={() => (finish.current = true)}>
+              {t('Enrol and finish')}
+            </SecondaryButton>
+          )}
           <WizardFooter
             back={{ label: t('Back'), onClick: () => navigate(userUrl) }}
-            extra={
-              search.get('done') === '1' ? undefined : (
-                <SecondaryButton type="submit" onClick={() => (finish.current = true)}>
-                  {t('Enrol and finish')}
-                </SecondaryButton>
-              )
-            }
             next={{
               label: search.get('done') === '1' ? t('Save') : t('Next: activities'),
               beforeSubmit: () => (finish.current = false),

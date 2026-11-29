@@ -97,6 +97,10 @@ select:where(:hover:not(:disabled)) {
 input[type='date'] {
   min-width: 0;
   max-width: 100%;
+  text-align: left;
+}
+input[type='date']::-webkit-date-and-time-value {
+  text-align: left;
 }
 input:focus,
 select:focus {
