@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
@@ -11,6 +11,7 @@ import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { colors } from '../../../shared/ui/theme.ts';
 import { backendFormattedDate } from '../../../shared/utils/backend-formatted-date.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
+import { useScrollToTop } from '../../../shared/utils/use-scroll-to-top.ts';
 import { useActivities } from '../../activity';
 import { ActivityPicker, type Choice } from '../components/wizard/activity-picker.tsx';
 import { ChosenActivities } from '../components/wizard/chosen-activities.tsx';
@@ -41,7 +42,7 @@ export function WizardActivitiesStep() {
     { query, status: 'active', schoolYearId: schoolYear?.id, studentOnSchoolYearId: enrollment?.id },
     schoolYear !== undefined && enrollment !== undefined && enrollment !== null,
   );
-  useEffect(() => window.scrollTo(0, 0), [stage]);
+  useScrollToTop(stage);
   const userUrl = `/${startYear}/users/${user?.id}`;
   const afterActivities = stepPath(startYear, user?.id, 'requests');
   const toggle = (id: number) => {

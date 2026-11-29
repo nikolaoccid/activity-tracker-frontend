@@ -413,6 +413,30 @@ async function enrolmentWizard(page, year, label) {
   notes.push(`statistics changed after the wizard: ${before !== after}`);
 }
 
+// Some browsers and extensions make window.scrollTo return a value; an effect that returned it crashed the activities step.
+async function scrollToReturnsValue(browser, year) {
+  const { context, page } = await newSession(browser, { width: 1280, height: 900 }, 'patched-scroll');
+  await page.addInitScript(() => {
+    const original = window.scrollTo.bind(window);
+    window.scrollTo = (...args) => {
+      original(...args);
+      return Promise.resolve();
+    };
+  });
+  await login(page);
+  await createChild(page, year, 'PatchedScroll');
+  await page.getByLabel('User source system').selectOption({ index: 1 });
+  await page.getByLabel('Enrollment basis').selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Next: activities' }).click();
+  await page.getByRole('heading', { name: 'Choose activities' }).waitFor();
+  await page.getByRole('checkbox').first().check();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.waitForTimeout(800);
+  if ((await page.getByText('Something went wrong').count()) > 0)
+    problem('patched-scroll/wizard', 'the page crashed when scrollTo returns a value');
+  await context.close();
+}
+
 // Landscape phone: the side menu is shorter than the screen and must end with rounded corners.
 async function landscapePhone(browser) {
   const { context, page } = await newSession(browser, { width: 844, height: 390 }, 'landscape');
@@ -485,6 +509,7 @@ try {
   await staleRelease(browser);
   await tabletDashboard(browser);
   await landscapePhone(browser);
+  await scrollToReturnsValue(browser, year);
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
   const phoneYear = await walk(phone.page, 'mobile');

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
@@ -9,6 +9,7 @@ import { Input } from '../../../shared/ui/form-fields.tsx';
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { colors } from '../../../shared/ui/theme.ts';
 import { frontendFormattedDate } from '../../../shared/utils/frontend-formatted-date.ts';
+import { useScrollToTop } from '../../../shared/utils/use-scroll-to-top.ts';
 import { useActivities } from '../../activity';
 import { useSchoolYear, useSelectedSchoolYear } from '../../school-year';
 import { PageFrame } from '../../shell';
@@ -40,7 +41,7 @@ export function ReenrolPage() {
   const [activityChoice, setActivityChoice] = useState<Record<number, Choice>>({});
   const [date, setDate] = useState(frontendFormattedDate());
   const [stage, setStage] = useState<'children' | 'activities'>('children');
-  useEffect(() => window.scrollTo(0, 0), [stage]);
+  useScrollToTop(stage);
 
   const enrolledNow = new Set((now ?? []).map((user) => user.id));
   const returning = (before ?? []).filter((user) => !enrolledNow.has(user.id));

@@ -6,6 +6,7 @@ import { ToastContainer } from 'react-toastify';
 import { onSessionExpired } from '../shared/api';
 import { ErrorBoundary } from '../shared/ui/error-boundary.tsx';
 import { LanguagePicker } from '../shared/ui/language-picker.tsx';
+import { useScrollToTop } from '../shared/utils/use-scroll-to-top.ts';
 import { isFocusFlow } from './focus-flow.ts';
 
 /**
@@ -22,9 +23,7 @@ const queryClient = new QueryClient({
 function SituationalLanguagePicker() {
   const { pathname } = useLocation();
   // A step starts at the top: otherwise the previous step's scroll position decides where its buttons land.
-  useEffect(() => {
-    if (isFocusFlow(pathname)) window.scrollTo(0, 0);
-  }, [pathname]);
+  useScrollToTop(isFocusFlow(pathname) ? pathname : null);
   return isFocusFlow(pathname) ? null : <LanguagePicker />;
 }
 
