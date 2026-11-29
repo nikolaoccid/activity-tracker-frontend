@@ -144,6 +144,22 @@ async function walk(page, label) {
   await page.getByRole('table').getByRole('link').first().click();
   await page.getByText('Activities', { exact: true }).waitFor();
   await shot(page, label, '05-user-profile');
+  // switching to the last tab must not scroll the sheet or page sideways (the strip scrolls alone)
+  await page.getByRole('button', { name: "Guardian's details" }).click();
+  await page.waitForTimeout(600);
+  const shifted = await page.evaluate(() =>
+    [...document.querySelectorAll('*')]
+      .filter((el) => el.scrollLeft > 0 && !el.hasAttribute('data-tab-strip'))
+      .map(
+        (el) =>
+          `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 24)} left ${el.scrollLeft} (${el.scrollWidth}>${
+            el.clientWidth
+          })`,
+      ),
+  );
+  if (shifted.length) problem(`${label}/05-user-profile`, `switching tabs scrolled sideways: ${shifted.join('; ')}`);
+  await page.screenshot({ path: `${out}${label}-05b-guardian-tab.png` });
+  await page.getByRole('button', { name: 'Data about the academic year' }).click();
 
   await page.goto(`${base}/${year}/project-associates`);
   await page.getByRole('table').waitFor();

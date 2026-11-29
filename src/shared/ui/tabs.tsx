@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { MouseEvent } from 'react';
+import { MouseEvent, useRef } from 'react';
 
 import { buttonReset } from './button-reset.ts';
 import { colors, fontSize, radius, shadow } from './theme.ts';
@@ -7,13 +7,19 @@ import { touchTarget } from './touch.ts';
 
 const Bar = styled.div<{ align: 'start' | 'center' }>`
   display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   justify-content: ${({ align }) => (align === 'center' ? 'center' : 'flex-start')};
   padding: 5px 0;
 `;
 
 /** Segmented control: a soft track with a raised thumb under the current tab; scrolls sideways when the labels do not fit. */
 const Track = styled.div`
+  position: relative;
   display: inline-flex;
+  min-width: 0;
   gap: 2px;
   max-width: 100%;
   padding: 4px;
@@ -65,13 +71,19 @@ interface TabsProps<Id extends string> {
 
 /** A row of toggle buttons that switches between panels. Every label is a real button, reachable by keyboard. */
 export function Tabs<Id extends string>({ tabs, current, onChange, align = 'center' }: TabsProps<Id>) {
+  const track = useRef<HTMLDivElement>(null);
+  // Centre the chosen tab inside the strip only; scrollIntoView would also scroll the page or sheet around it.
   const select = (id: Id) => (event: MouseEvent<HTMLButtonElement>) => {
     onChange(id);
-    event.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    const tab = event.currentTarget;
+    track.current?.scrollTo({
+      left: tab.offsetLeft - (track.current.clientWidth - tab.offsetWidth) / 2,
+      behavior: 'smooth',
+    });
   };
   return (
     <Bar align={align}>
-      <Track>
+      <Track ref={track} data-tab-strip>
         {tabs.map(({ id, label }) => (
           <Tab key={id} type="button" current={current === id} aria-pressed={current === id} onClick={select(id)}>
             {label}
