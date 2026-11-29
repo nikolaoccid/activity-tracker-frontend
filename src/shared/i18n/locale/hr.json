@@ -247,13 +247,13 @@
     "See it in action": "Vidite ga na djelu",
     "Explore a live demo with sample data. It resets every 45 minutes.": "Istražite demo uživo s primjerima podataka. Vraća se na početno stanje svakih 45 minuta.",
     "Open the live demo": "Otvori demo uživo",
-    "What is Activity Tracker?": "Web aplikacija za neprofitne organizacije. Bilježi koja su djeca upisana u koju školsku godinu, koje klupske aktivnosti pohađaju, zahtjeve za nabavu i statistiku po godini. U produkciji je od 2023. u jednoj hrvatskoj neprofitnoj organizaciji.",
-    "Who is it for?": "Koordinatori i administratori neprofitnih organizacija koje provode aktivnosti za djecu, poput sportskih klubova i radionica, a trebaju godišnje izvještaje za financijere.",
-    "What can I track?": "Školske godine, djecu i skrbnike, klubove i kategorije, aktivnosti (besplatne ili plaćene, aktivne ili neaktivne), datume upisa i ispisa, zahtjeve za nabavu koje administrator odobrava ili odbija te statistiku po kategoriji, dobnoj skupini, spolu i statusu.",
-    "Can I export the data?": "Da. Jedna Excel datoteka sadrži svako dijete, upis i pohađanje, s jednim listom po školskoj godini.",
-    "Is there a live demo?": "Da. Otvorite demo i kliknite DEMO na stranici za prijavu. Podaci su izmišljeni i vraćaju se na početno stanje svakih 45 minuta.",
-    "Which languages does it support?": "Hrvatski i engleski. Jezik možete promijeniti u bilo kojem trenutku.",
-    "Is it open source?": "Da. Web klijent i REST API javno su na GitHubu pod MIT licencom.",
+    "What is Activity Tracker?": "Što je Activity Tracker?",
+    "Who is it for?": "Za koga je namijenjen?",
+    "What can I track?": "Što mogu pratiti?",
+    "Can I export the data?": "Mogu li izvesti podatke?",
+    "Is there a live demo?": "Postoji li demo uživo?",
+    "Which languages does it support?": "Koje jezike podržava?",
+    "Is it open source?": "Je li otvorenog koda?",
     "Frequently asked questions": "Često postavljana pitanja",
     "Add activity": "Dodaj aktivnost",
     "No activities yet": "Još nema aktivnosti",
@@ -324,6 +324,9 @@
     "A web app for non-profits. It records which users are enrolled in which school year, which club activities they attend, purchase requests and statistics per year. It has been in production since 2023 at a Croatian non-profit.": "Web aplikacija za neprofitne organizacije. Bilježi koji su korisnici upisani u koju školsku godinu, koje klupske aktivnosti pohađaju, zahtjeve za nabavu i statistiku po godini. U produkciji je od 2023. u jednoj hrvatskoj neprofitnoj organizaciji.",
     "Coordinators and administrators of non-profits that run activities for their members, such as sports clubs and workshops, and need yearly reports for funders.": "Koordinatori i administratori neprofitnih organizacija koje provode aktivnosti za svoje članove, poput sportskih klubova i radionica, a trebaju godišnje izvještaje za financijere.",
     "School years, users and guardians, clubs and categories, activities (free or paid, active or inactive), enrolment and withdrawal dates, purchase requests that an admin approves or rejects, and statistics by category, age group, gender and status.": "Školske godine, korisnike i skrbnike, klubove i kategorije, aktivnosti (besplatne ili plaćene, aktivne ili neaktivne), datume upisa i ispisa, zahtjeve za nabavu koje administrator odobrava ili odbija te statistiku po kategoriji, dobnoj skupini, spolu i statusu.",
-    "Yes. One Excel file holds every user, enrolment and attendance, with one sheet per school year.": "Da. Jedna Excel datoteka sadrži svakog korisnika, upis i pohađanje, s jednim listom po školskoj godini."
+    "Yes. One Excel file holds every user, enrolment and attendance, with one sheet per school year.": "Da. Jedna Excel datoteka sadrži svakog korisnika, upis i pohađanje, s jednim listom po školskoj godini.",
+    "Yes. Open the demo and click DEMO on the login page. The data is fictional and resets every 45 minutes.": "Da. Otvorite demo i kliknite DEMO na stranici za prijavu. Podaci su izmišljeni i vraćaju se na početno stanje svakih 45 minuta.",
+    "Croatian and English. You can switch at any time.": "Hrvatski i engleski. Jezik možete promijeniti u bilo kojem trenutku.",
+    "Yes. The web client and the REST API are public on GitHub under the MIT licence.": "Da. Web klijent i REST API javno su na GitHubu pod MIT licencom."
   }
 }

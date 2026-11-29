@@ -116,6 +116,10 @@ async function shot(page, label, name, { axe = true, fits = false } = {}) {
 async function walk(page, label) {
   await page.goto(base);
   await shot(page, label, '01-landing');
+  // the FAQ shows its questions (not answers twice) and nothing on the landing page says "child"
+  await page.getByText('What is Activity Tracker?', { exact: true }).waitFor();
+  const wording = await page.locator('main').innerText();
+  if (/\bchild(ren)?\b/i.test(wording)) problem(`${label}/01-landing`, 'the landing page still says "child"');
   await page.goto(`${base}/login`);
   await shot(page, label, '02-login');
   // the disabled Log in button (empty fields) must stay readable: its text against its own background
@@ -194,6 +198,8 @@ async function walk(page, label) {
   await page.getByRole('table').getByRole('link').first().click();
   await page.getByRole('heading', { name: /^Activities/ }).waitFor();
   await shot(page, label, '05-user-page');
+  // the landing page uses this one: the screen's top, above the Details card
+  await page.screenshot({ path: `${out}${label}-05-user-page-top.png` });
   await page.getByRole('button', { name: 'Edit details' }).click();
   await page.getByRole('button', { name: 'Confirm' }).waitFor();
   await page.waitForTimeout(400);
