@@ -1,3 +1,4 @@
+import styled from '@emotion/styled';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -19,6 +20,11 @@ import { StepForm } from '../components/wizard/step-form.tsx';
 import { WizardFooter } from '../components/wizard/wizard-footer.tsx';
 import { useAllUsers, useEnrolledUsers } from '../hooks/use-enrolled-users.ts';
 import { useReenrol } from '../hooks/use-reenrol.ts';
+
+const SearchInput = styled(Input)`
+  box-sizing: border-box;
+  width: 100%;
+`;
 
 const toggled = <T,>(items: Set<T>, item: T) => {
   const next = new Set(items);
@@ -111,7 +117,7 @@ export function ReenrolPage() {
             </CardHeader>
             {returning.length > 0 && (
               <CardBody>
-                <Input
+                <SearchInput
                   type="search"
                   aria-label={t('Search')}
                   placeholder={t('Search')}
