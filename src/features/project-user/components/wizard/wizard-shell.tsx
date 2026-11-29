@@ -7,7 +7,7 @@ import { colors } from '../../../../shared/ui/theme.ts';
 import { type StepId, stepIds, stepIndex } from '../../model/enrollment-steps.ts';
 import { PageFrame } from '../page-frame.tsx';
 
-const Title = styled.h1`
+const Title = styled.h2`
   margin: 8px 0 0;
   font-family: Axiforma;
   font-size: 24px;

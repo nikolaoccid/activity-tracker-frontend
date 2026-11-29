@@ -171,6 +171,29 @@ async function walk(page, label) {
   return year;
 }
 
+// Re-enrolment: returning children from last year are enrolled in one go, with a shared activity.
+async function reenrolment(page, year, label) {
+  await page.goto(`${base}/${year}/users/reenrol`);
+  await page.getByRole('heading', { name: 'Re-enrol returning children', level: 2 }).waitFor();
+  await page.waitForLoadState('networkidle');
+  const boxes = page.getByRole('checkbox');
+  if ((await boxes.count()) === 0) {
+    notes.push('re-enrolment: nobody left to re-enrol on the demo data');
+    return;
+  }
+  await boxes.first().check();
+  await page.getByRole('heading', { name: /^Activities for all selected children/ }).waitFor();
+  await page
+    .getByRole('checkbox')
+    .nth((await boxes.count()) - 1)
+    .check()
+    .catch(() => undefined);
+  await page.screenshot({ path: `${out}${label}-14-reenrol.png`, fullPage: true });
+  await page.getByRole('button', { name: /^Enrol selected \(1\)/ }).click();
+  await page.waitForURL(`${base}/${year}/users`);
+  notes.push('re-enrolment: one returning child enrolled');
+}
+
 // The enrolment wizard: a new child goes through all four steps; statistics must move and the page must show the result.
 async function enrolmentWizard(page, year, label) {
   const readTotal = async () => {
@@ -217,7 +240,7 @@ async function enrolmentWizard(page, year, label) {
   await step('4-requests');
   await page.getByRole('button', { name: 'Finish' }).click();
 
-  await page.getByRole('heading', { name: 'Walkthrough Child' }).waitFor();
+  await page.getByRole('heading', { name: 'Walkthrough Child' }).first().waitFor();
   await page.getByText('Football boots').waitFor();
   await page.screenshot({ path: `${out}${label}-13-user-page-after-wizard.png`, fullPage: true });
   const after = await readTotal();
@@ -230,6 +253,7 @@ try {
   desktop.page.setDefaultTimeout(15000);
   const year = await walk(desktop.page, 'desktop');
   await enrolmentWizard(desktop.page, year, 'desktop');
+  await reenrolment(desktop.page, year, 'desktop');
   await desktop.page.goto(`${base}/logout`);
   await desktop.page.waitForURL(`${base}/`);
   await desktop.page.goto(`${base}/${year}/users`);

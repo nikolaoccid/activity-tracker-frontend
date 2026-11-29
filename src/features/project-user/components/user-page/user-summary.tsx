@@ -29,7 +29,7 @@ const Top = styled.div`
   gap: 12px;
 `;
 
-const Name = styled.h1`
+const Name = styled.h2`
   margin: 0;
   font-family: Axiforma;
   font-size: 28px;

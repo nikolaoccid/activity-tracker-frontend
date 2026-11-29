@@ -25,16 +25,18 @@ export interface UserListFilter {
   /** `all`: every user. `enrolled`: only users enrolled (active) on `schoolYearId`. */
   scope: 'all' | 'enrolled';
   schoolYearId: number;
+  /** Rows per page; the backend allows at most 100 (default 10). */
+  limit?: number;
 }
 
-export function getUsers({ page, query, scope, schoolYearId }: UserListFilter, signal?: AbortSignal) {
+export function getUsers({ page, query, scope, schoolYearId, limit }: UserListFilter, signal?: AbortSignal) {
   if (scope === 'enrolled') {
     return request<{ items: UserListItem[]; meta: PageMeta }>(
       client.studentOnSchoolYear.studentOnSchoolYearControllerFindUsersBySchoolYear(
         schoolYearId,
         query,
         page,
-        undefined,
+        limit,
         'active',
         'dateOfEnrollment',
         { signal },
@@ -42,7 +44,7 @@ export function getUsers({ page, query, scope, schoolYearId }: UserListFilter, s
     );
   }
   return request<{ items: UserListItem[]; meta: PageMeta }>(
-    client.projectUser.projectUserControllerFindAll(query, page, undefined, schoolYearId, { signal }),
+    client.projectUser.projectUserControllerFindAll(query, page, limit, schoolYearId, { signal }),
   );
 }
 

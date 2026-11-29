@@ -5,46 +5,7 @@ import { ActivityDetailResponse } from '../../../../shared/api';
 import { Input } from '../../../../shared/ui/form-fields.tsx';
 import { colors, radius } from '../../../../shared/ui/theme.ts';
 import { formatPrice } from '../../../../shared/utils/format-price.ts';
-
-const List = styled.ul`
-  margin: 0;
-  padding: 0;
-  list-style: none;
-`;
-
-const Row = styled.li<{ checked: boolean }>`
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 4px 14px;
-  padding: 14px 20px;
-  border-bottom: 1px solid ${colors.border};
-  background-color: ${({ checked }) => (checked ? colors.blue50 : 'transparent')};
-  &:last-of-type {
-    border-bottom: 0;
-  }
-`;
-
-const Check = styled.input`
-  width: 22px;
-  height: 22px;
-  min-height: 0;
-  padding: 0;
-  accent-color: ${colors.blue600};
-`;
-
-const Name = styled.label`
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  cursor: pointer;
-  font-size: 16px;
-  color: ${colors.navy950};
-  small {
-    font-size: 13px !important;
-    color: ${colors.textSlate};
-  }
-`;
+import { PickCheck, PickList, PickName, PickRow } from './pick-list.tsx';
 
 const PriceInput = styled(Input)`
   width: 120px;
@@ -84,17 +45,17 @@ export function ActivityPicker({
 }) {
   const { t } = useTranslation();
   return (
-    <List>
+    <PickList>
       {activities.map((activity) => {
         const choice = chosen[activity.id];
         const id = `activity-${activity.id}`;
         return (
-          <Row key={activity.id} checked={choice !== undefined}>
-            <Check id={id} type="checkbox" checked={choice !== undefined} onChange={() => onToggle(activity.id)} />
-            <Name htmlFor={id}>
+          <PickRow key={activity.id} checked={choice !== undefined}>
+            <PickCheck id={id} type="checkbox" checked={choice !== undefined} onChange={() => onToggle(activity.id)} />
+            <PickName htmlFor={id}>
               {activity.activityName}
               <small>{activity.projectAssociate.clubName}</small>
-            </Name>
+            </PickName>
             <Price>{formatPrice(activity.activityPrice, t('Free'), '€')}</Price>
             {choice && (
               <Actual>
@@ -108,9 +69,9 @@ export function ActivityPicker({
                 />
               </Actual>
             )}
-          </Row>
+          </PickRow>
         );
       })}
-    </List>
+    </PickList>
   );
 }

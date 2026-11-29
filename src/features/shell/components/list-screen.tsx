@@ -16,6 +16,18 @@ import { ContentContainer, DashboardContainer } from './layout.tsx';
 import { Navigation } from './navigation.tsx';
 import { Divider, HeaderTitle, RowContainer, UsersHeader } from './page-header.tsx';
 
+const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  ${media.phone} {
+    flex-direction: column;
+    > * {
+      max-width: none;
+    }
+  }
+`;
+
 const ListBody = styled.div`
   padding: 0 28px;
   ${media.phone} {
@@ -47,6 +59,8 @@ interface ListScreenProps {
   clearSearch?: boolean;
   /** Extra controls rendered before the search box, e.g. a filter select. */
   toolbar?: ReactNode;
+  /** Secondary buttons next to the add button, e.g. a bulk action. */
+  extraActions?: ReactNode;
   /** The table or list itself. */
   children: ReactNode;
 }
@@ -66,11 +80,14 @@ export function ListScreen(props: ListScreenProps) {
           <RowContainer>
             {props.toolbar}
             <SearchField onSearch={props.list.onSearch} clearSearch={props.clearSearch} />
-            <AddNewButton
-              text={props.addLabel}
-              onClick={() => navigate(`/${schoolYear?.startYear}/${props.addTo}`)}
-              Icon={props.addIcon}
-            />
+            <Actions>
+              {props.extraActions}
+              <AddNewButton
+                text={props.addLabel}
+                onClick={() => navigate(`/${schoolYear?.startYear}/${props.addTo}`)}
+                Icon={props.addIcon}
+              />
+            </Actions>
           </RowContainer>
           <Records>
             {props.list.totalItems} {t('records found')}

@@ -9,6 +9,7 @@ import {
   LoginPage,
   Logout,
   ProjectAssociateListViewWrapper,
+  ReenrolPage,
   SchoolYearsContainer,
   Settings,
   Statistics,
@@ -49,6 +50,7 @@ export const appRoutes: AppRoute[] = [
   // Users: the list, the enrolment wizard (one URL per step), and one page per child. Edit sheets open over the page.
   { path: `${user}/`, element: <UserList /> },
   { path: `${user}/new`, element: <WizardDetailsStep /> },
+  { path: `${user}/reenrol`, element: <ReenrolPage /> },
   { path: `${user}/:userId/enroll`, element: <WizardEnrollStep /> },
   { path: `${user}/:userId/activities/new`, element: <WizardActivitiesStep /> },
   { path: `${user}/:userId/requests/new`, element: <WizardRequestsStep /> },

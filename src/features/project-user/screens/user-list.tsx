@@ -1,7 +1,9 @@
 import styled from '@emotion/styled';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
 
+import { SecondaryButton } from '../../../shared/ui/common-styles.ts';
 import { colors } from '../../../shared/ui/theme.ts';
 import { touchInput } from '../../../shared/ui/touch.ts';
 import { useSelectedSchoolYear } from '../../school-year';
@@ -28,6 +30,7 @@ const Select = styled.select`
 /** The users list with its "all users / enrolled in this year" filter. */
 export function UserList() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { data: schoolYear } = useSelectedSchoolYear();
   const [scope, setScope] = useState<'all' | 'enrolled'>('all');
   const useUsersOfScope = (page: number, query: string) =>
@@ -42,6 +45,11 @@ export function UserList() {
       addTo="users/new"
       list={list}
       clearSearch={searchText === ''}
+      extraActions={
+        <SecondaryButton type="button" onClick={() => navigate(`/${schoolYear?.startYear}/users/reenrol`)}>
+          {t('Re-enrol returning children')}
+        </SecondaryButton>
+      }
       toolbar={
         <Select
           name="users"

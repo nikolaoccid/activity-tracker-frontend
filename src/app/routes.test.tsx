@@ -14,6 +14,7 @@ const EXPECTED_PATHS = [
   '/:startYear/settings',
   '/:startYear/users/',
   '/:startYear/users/new',
+  '/:startYear/users/reenrol',
   '/:startYear/users/:userId/edit',
   '/:startYear/users/:userId',
   '/:startYear/users/:userId/enroll',

@@ -300,6 +300,17 @@
     "Requests added": "Requests added",
     "Add an activity first to request equipment for it.": "Add an activity first to request equipment for it.",
     "Finish": "Finish",
-    "Finish without requests": "Finish without requests"
+    "Finish without requests": "Finish without requests",
+    "Re-enrol returning children": "Re-enrol returning children",
+    "Children enrolled in {{previous}} who are not yet enrolled in {{year}}. Their enrolment basis is copied from last year.": "Children enrolled in {{previous}} who are not yet enrolled in {{year}}. Their enrolment basis is copied from last year.",
+    "Children": "Children",
+    "Clear selection": "Clear selection",
+    "Select all": "Select all",
+    "Everyone from {{previous}} is already enrolled in {{year}}.": "Everyone from {{previous}} is already enrolled in {{year}}.",
+    "There is no previous school year to re-enrol from.": "There is no previous school year to re-enrol from.",
+    "Activities for all selected children (optional)": "Activities for all selected children (optional)",
+    "The children were enrolled on the academic year": "The children were enrolled on the academic year",
+    "Not every child could be enrolled, check the list and try again": "Not every child could be enrolled, check the list and try again",
+    "Enrol selected ({{count}})": "Enrol selected ({{count}})"
   }
 }

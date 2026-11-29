@@ -16,6 +16,7 @@ export const Statistics = lazyScreen(() => import('../features/dashboard'), 'Sta
 export const Settings = lazyScreen(() => import('../features/settings'), 'Settings');
 export const SchoolYearsContainer = lazyScreen(() => import('../features/settings'), 'SchoolYearsContainer');
 export const UserList = lazyScreen(() => import('../features/project-user'), 'UserList');
+export const ReenrolPage = lazyScreen(() => import('../features/project-user'), 'ReenrolPage');
 export const UserPage = lazyScreen(() => import('../features/project-user'), 'UserPage');
 export const WizardDetailsStep = lazyScreen(() => import('../features/project-user'), 'WizardDetailsStep');
 export const WizardEnrollStep = lazyScreen(() => import('../features/project-user'), 'WizardEnrollStep');
