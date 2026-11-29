@@ -3,9 +3,35 @@ import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Stepper } from '../../../../shared/ui/stepper.tsx';
-import { colors } from '../../../../shared/ui/theme.ts';
+import { colors, media } from '../../../../shared/ui/theme.ts';
+import { MOBILE_BAR_HEIGHT } from '../../../shell';
 import { type StepId, stepIds, stepIndex } from '../../model/enrollment-steps.ts';
 import { PageFrame } from '../page-frame.tsx';
+
+/** Progress stays in view while the step scrolls; on phones it sits right under the navigation bar. */
+const StickyProgress = styled.div`
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: 0 -28px;
+  padding: 12px 28px 10px;
+  background: ${colors.pageBg};
+  border-bottom: 1px solid ${colors.borderSoft};
+  ${media.phone} {
+    margin: 0 -16px;
+    padding: 8px 16px;
+  }
+  ${media.compactNav} {
+    top: calc(${MOBILE_BAR_HEIGHT}px + env(safe-area-inset-top));
+  }
+`;
+
+const Who = styled.p`
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: ${colors.textSlate};
+`;
 
 const Title = styled.h2`
   margin: 8px 0 0;
@@ -42,9 +68,12 @@ export function WizardShell({
     requests: t('Requests'),
   };
   return (
-    <PageFrame headerText={headerText}>
-      <Stepper steps={stepIds.map((id) => labels[id])} current={stepIndex(step)} />
+    <PageFrame headerText={headerText} bare>
+      <StickyProgress>
+        <Stepper steps={stepIds.map((id) => labels[id])} current={stepIndex(step)} />
+      </StickyProgress>
       <div>
+        <Who>{headerText}</Who>
         <Title>{title}</Title>
         <Lead>{lead}</Lead>
       </div>

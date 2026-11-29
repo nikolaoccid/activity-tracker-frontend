@@ -251,6 +251,8 @@ async function enrolmentWizard(page, year, label) {
   await page.getByLabel('Address').fill('Test street 1');
   await page.getByLabel('City').fill('Split');
   await step('1-details');
+  if ((await page.getByTitle('Change language').count()) > 0)
+    problem(`${label}/wizard`, 'the language switch floats over the step flow');
   await page.getByRole('button', { name: 'Next' }).click();
 
   await page.getByRole('heading', { name: 'Enrol on the school year' }).waitFor();
@@ -262,6 +264,12 @@ async function enrolmentWizard(page, year, label) {
   await page.getByRole('heading', { name: 'Choose activities' }).waitFor();
   await page.getByRole('checkbox').first().check();
   await step('3-activities');
+  // the progress stays pinned near the top while the long list scrolls
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(300);
+  const progress = await page.getByRole('list', { name: 'Activities' }).first().boundingBox();
+  if (!progress || progress.y < -1 || progress.y > 200)
+    problem(`${label}/wizard`, 'the step progress scrolled out of view');
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByRole('heading', { name: 'When and for how much?' }).waitFor();
   await step('3b-details');

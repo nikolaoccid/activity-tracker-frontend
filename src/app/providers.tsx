@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useEffect } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 
 import { onSessionExpired } from '../shared/api';
 import { ErrorBoundary } from '../shared/ui/error-boundary.tsx';
 import { LanguagePicker } from '../shared/ui/language-picker.tsx';
+import { isFocusFlow } from './focus-flow.ts';
 
 /**
  * Global query defaults. HTTP-level retry (idempotent GETs only) lives in the API module, so React Query
@@ -18,6 +19,11 @@ const queryClient = new QueryClient({
   },
 });
 
+function SituationalLanguagePicker() {
+  const { pathname } = useLocation();
+  return isFocusFlow(pathname) ? null : <LanguagePicker />;
+}
+
 export function Providers({ children }: { children: ReactNode }) {
   // The server rejected our token: drop everything cached for that user; the route guard then sends them to sign in.
   useEffect(() => onSessionExpired(() => queryClient.clear()), []);
@@ -28,7 +34,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <BrowserRouter>
           {children}
           <ToastContainer />
-          <LanguagePicker />
+          <SituationalLanguagePicker />
         </BrowserRouter>
       </QueryClientProvider>
     </ErrorBoundary>

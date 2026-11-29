@@ -72,7 +72,7 @@ export function ReenrolPage() {
   const label = `${year?.startYear}/${year?.endYear}`;
   const previousLabel = previous ? `${previous.startYear}/${previous.endYear}` : '';
   return (
-    <PageFrame headerText={t('Re-enrol returning children')}>
+    <PageFrame headerText={t('Re-enrol returning children')} bare>
       <div>
         <h2>{t('Re-enrol returning children')}</h2>
         <p>

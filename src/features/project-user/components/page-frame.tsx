@@ -19,12 +19,21 @@ const PageBody = styled.div`
 `;
 
 /** The signed-in frame (navigation, top bar) around a full page of the user flow. */
-export function PageFrame({ headerText, children }: { headerText: string; children: ReactNode }) {
+export function PageFrame({
+  headerText,
+  bare = false,
+  children,
+}: {
+  headerText: string;
+  /** No top bar: step flows give the space to the form. */
+  bare?: boolean;
+  children: ReactNode;
+}) {
   return (
     <DashboardContainer>
       <Navigation />
       <ContentContainer>
-        <DashboardHeader text={headerText} />
+        {!bare && <DashboardHeader text={headerText} />}
         <PageBody>{children}</PageBody>
       </ContentContainer>
     </DashboardContainer>
