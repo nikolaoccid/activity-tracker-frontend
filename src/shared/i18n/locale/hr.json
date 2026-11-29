@@ -319,6 +319,7 @@
     "Add activities?": "Dodati aktivnosti?",
     "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Djeca upisana u {{previous}} koja još nisu upisana u {{year}}.",
     "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Neobavezno: svako odabrano dijete ulazi u aktivnosti koje označite. Osnova upisa preuzima se iz prošle godine.",
-    "Next ({{count}})": "Dalje ({{count}})"
+    "Next ({{count}})": "Dalje ({{count}})",
+    "Back to associates": "Natrag na suradnike"
   }
 }

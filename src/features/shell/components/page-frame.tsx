@@ -2,7 +2,9 @@ import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
 import { media } from '../../../shared/ui/theme.ts';
-import { ContentContainer, DashboardContainer, DashboardHeader, Navigation } from '../../shell';
+import { DashboardHeader } from './dashboard-header.tsx';
+import { ContentContainer, DashboardContainer } from './layout.tsx';
+import { Navigation } from './navigation.tsx';
 
 /** Step pages carry their own bottom clearance in the footer; the shared 60px for the language switch would sit under it. */
 const StepContent = styled(ContentContainer)`

@@ -3,7 +3,7 @@ import { PuffLoader } from 'react-spinners';
 
 import { Spinner } from '../../../shared/ui/spinner.tsx';
 import { colors } from '../../../shared/ui/theme.ts';
-import { PageFrame } from '../components/page-frame.tsx';
+import { PageFrame } from '../../shell';
 import { ActivitiesCard } from '../components/user-page/activities-card.tsx';
 import { DetailsCard } from '../components/user-page/details-card.tsx';
 import { EnrollmentCard } from '../components/user-page/enrollment-card.tsx';

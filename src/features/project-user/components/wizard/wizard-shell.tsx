@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Stepper } from '../../../../shared/ui/stepper.tsx';
 import { colors, media } from '../../../../shared/ui/theme.ts';
-import { MOBILE_BAR_HEIGHT } from '../../../shell';
+import { MOBILE_BAR_HEIGHT, PageFrame } from '../../../shell';
 import { type StepId, stepIds, stepIndex } from '../../model/enrollment-steps.ts';
-import { PageFrame } from '../page-frame.tsx';
 
 /** Progress stays in view while the step scrolls; on phones it sits right under the navigation bar. */
 const StickyProgress = styled.div`

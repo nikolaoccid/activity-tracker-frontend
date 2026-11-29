@@ -1,6 +1,7 @@
 import { ReactElement } from 'react';
 
 import {
+  AssociatePage,
   CategoriesContainer,
   ChooseSchoolYear,
   CreateSchoolYear,
@@ -63,14 +64,14 @@ export const appRoutes: AppRoute[] = [
     '/:userId/activities/:activityId/request/new',
   ].map((suffix) => ({ path: `${user}${suffix}`, element: <UserPage /> })),
 
+  // Associates: the list (with the add form as a sheet) and one page per club; its edit sheets open over the page.
+  ...['', '/new'].map((suffix) => ({ path: `${associate}${suffix}`, element: associateList })),
   ...[
-    '',
-    '/new',
     '/:projectAssociateId',
     '/:projectAssociateId/edit',
     '/:projectAssociateId/activities/new',
     '/:projectAssociateId/activities/:activityId/edit',
-  ].map((suffix) => ({ path: `${associate}${suffix}`, element: associateList })),
+  ].map((suffix) => ({ path: `${associate}${suffix}`, element: <AssociatePage /> })),
 
   ...['/categories', '/categories/new', '/categories/:categoryId/edit'].map((suffix) => ({
     path: `/:startYear${suffix}`,

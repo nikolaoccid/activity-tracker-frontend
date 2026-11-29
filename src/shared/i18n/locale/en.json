@@ -319,6 +319,7 @@
     "Add activities?": "Add activities?",
     "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.",
     "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.",
-    "Next ({{count}})": "Next ({{count}})"
+    "Next ({{count}})": "Next ({{count}})",
+    "Back to associates": "Back to associates"
   }
 }

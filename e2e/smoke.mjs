@@ -196,8 +196,17 @@ async function walk(page, label) {
   await page.getByRole('table').waitFor();
   await shot(page, label, '06-associates');
   await page.getByRole('table').getByRole('link').first().click();
-  await page.getByText('Activities', { exact: true }).waitFor();
+  await page.getByRole('heading', { name: /^Activities/ }).waitFor();
   await shot(page, label, '07-associate-profile');
+  for (const [button, sheet] of [
+    ['Edit details', 'Confirm'],
+    ['Add activity', 'Confirm'],
+  ]) {
+    await page.getByRole('button', { name: button }).click();
+    await page.getByRole('button', { name: sheet }).waitFor();
+    await page.getByRole('button', { name: 'Close' }).first().click();
+    await page.getByRole('heading', { name: /^Activities/ }).waitFor();
+  }
 
   await page.goto(`${base}/${year}/categories`);
   await page.getByRole('table').waitFor();

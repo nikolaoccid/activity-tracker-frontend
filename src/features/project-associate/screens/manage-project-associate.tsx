@@ -18,7 +18,7 @@ import { associateSchema } from '../model/associate-schema.ts';
 export function ManageProjectAssociate() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { projectAssociateId } = useParams();
+  const { startYear, projectAssociateId } = useParams();
   const { data: projectAssociate } = useProjectAssociate(projectAssociateId ? Number(projectAssociateId) : undefined);
   const { mutate: saveAssociate, isLoading: isSaving } = useSaveProjectAssociate();
   const { data: categories } = useCategoryOptions();
@@ -39,7 +39,11 @@ export function ManageProjectAssociate() {
       saveAssociate(
         { id: projectAssociate?.id, associate },
         {
-          onSuccess: () => navigate(-1),
+          // a new club opens on its own page; an edit closes back to where it was opened
+          onSuccess: (saved) => {
+            if (projectAssociate) navigate(-1);
+            else navigate(`/${startYear}/project-associates/${saved.id}`);
+          },
           onError: (error) => applyServerErrors(helpers, Object.keys(associate), error),
         },
       ),

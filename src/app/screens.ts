@@ -28,4 +28,5 @@ export const ProjectAssociateListViewWrapper = lazyScreen(
   () => import('../features/project-associate'),
   'ProjectAssociateListViewWrapper',
 );
+export const AssociatePage = lazyScreen(() => import('../features/project-associate'), 'AssociatePage');
 export const CategoriesContainer = lazyScreen(() => import('../features/category'), 'CategoriesContainer');
