@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { PuffLoader } from 'react-spinners';
@@ -39,6 +39,8 @@ export function ReenrolPage() {
   const [chosen, setChosen] = useState<Set<number>>(new Set());
   const [activityChoice, setActivityChoice] = useState<Record<number, Choice>>({});
   const [date, setDate] = useState(frontendFormattedDate());
+  const [stage, setStage] = useState<'children' | 'activities'>('children');
+  useEffect(() => window.scrollTo(0, 0), [stage]);
 
   const enrolledNow = new Set((now ?? []).map((user) => user.id));
   const returning = (before ?? []).filter((user) => !enrolledNow.has(user.id));
@@ -72,60 +74,55 @@ export function ReenrolPage() {
   }
   const label = `${year?.startYear}/${year?.endYear}`;
   const previousLabel = previous ? `${previous.startYear}/${previous.endYear}` : '';
+  const choosing = stage === 'children';
   return (
     <PageFrame headerText={t('Re-enrol returning children')} bare>
       <div>
-        <h2>{t('Re-enrol returning children')}</h2>
+        <h2>{choosing ? t('Who is coming back?') : t('Add activities?')}</h2>
         <p>
-          {t(
-            'Children enrolled in {{previous}} who are not yet enrolled in {{year}}. Their enrolment basis is copied from last year.',
-            {
-              previous: previousLabel,
-              year: label,
-            },
-          )}
+          {choosing
+            ? t('Children enrolled in {{previous}} who are not yet enrolled in {{year}}.', {
+                previous: previousLabel,
+                year: label,
+              })
+            : t(
+                'Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.',
+              )}
         </p>
       </div>
       <StepForm as="div">
-        <Card>
-          <CardHeader>
-            <h2>
-              {t('Children')} ({picked.length}/{returning.length})
-            </h2>
-            <SecondaryButton
-              type="button"
-              disabled={returning.length === 0}
-              onClick={() =>
-                setChosen(picked.length === returning.length ? new Set() : new Set(returning.map((u) => u.id)))
-              }
-            >
-              {picked.length === returning.length && returning.length > 0 ? t('Clear selection') : t('Select all')}
-            </SecondaryButton>
-          </CardHeader>
-          {returning.length === 0 ? (
-            <CardBody>
-              {previous
-                ? t('Everyone from {{previous}} is already enrolled in {{year}}.', {
-                    previous: previousLabel,
-                    year: label,
-                  })
-                : t('There is no previous school year to re-enrol from.')}
-            </CardBody>
-          ) : (
-            <ChildPicker children={returning} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
-          )}
-        </Card>
-        {picked.length > 0 && (
+        {choosing ? (
+          <Card>
+            <CardHeader>
+              <h2>{t('Children')}</h2>
+              <SecondaryButton
+                type="button"
+                disabled={returning.length === 0}
+                onClick={() =>
+                  setChosen(picked.length === returning.length ? new Set() : new Set(returning.map((u) => u.id)))
+                }
+              >
+                {picked.length === returning.length && returning.length > 0 ? t('Clear selection') : t('Select all')}
+              </SecondaryButton>
+            </CardHeader>
+            {returning.length === 0 ? (
+              <CardBody>
+                {previous
+                  ? t('Everyone from {{previous}} is already enrolled in {{year}}.', {
+                      previous: previousLabel,
+                      year: label,
+                    })
+                  : t('There is no previous school year to re-enrol from.')}
+              </CardBody>
+            ) : (
+              <ChildPicker children={returning} chosen={chosen} onToggle={(id) => setChosen(toggled(chosen, id))} />
+            )}
+          </Card>
+        ) : (
           <>
             <Card>
-              <CardBody>
-                <label htmlFor="enrollmentDate">{t('Enrollment date')}</label>
-                <Input id="enrollmentDate" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-              </CardBody>
-            </Card>
-            <Card>
               <CardHeader>
-                <h2>{t('Activities for all selected children (optional)')}</h2>
+                <h2>{t('Activities')}</h2>
               </CardHeader>
               <ActivityPicker
                 activities={activities ?? []}
@@ -134,16 +131,29 @@ export function ReenrolPage() {
                 onPrice={(id, actualPrice) => setActivityChoice({ ...activityChoice, [id]: { actualPrice } })}
               />
             </Card>
+            <Card>
+              <CardBody>
+                <label htmlFor="enrollmentDate">{t('Enrollment date')}</label>
+                <Input id="enrollmentDate" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+              </CardBody>
+            </Card>
           </>
         )}
       </StepForm>
       <WizardFooter
-        back={{ label: t('Cancel'), onClick: () => navigate(usersUrl) }}
-        next={{
-          label: t('Enrol selected ({{count}})', { count: picked.length }),
-          onClick: submit,
-          disabled: picked.length === 0,
+        back={{
+          label: choosing ? t('Cancel') : t('Back'),
+          onClick: () => (choosing ? navigate(usersUrl) : setStage('children')),
         }}
+        next={
+          choosing
+            ? {
+                label: t('Next ({{count}})', { count: picked.length }),
+                onClick: () => setStage('activities'),
+                disabled: picked.length === 0,
+              }
+            : { label: t('Enrol selected ({{count}})', { count: picked.length }), onClick: submit }
+        }
       />
     </PageFrame>
   );

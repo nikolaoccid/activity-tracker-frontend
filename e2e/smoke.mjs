@@ -227,7 +227,7 @@ async function reenrolment(page, year, label) {
   await page.goto(`${base}/${Number(year) - 1}/users/reenrol`);
   await page.getByText('There is no previous school year to re-enrol from.').waitFor();
   await page.goto(`${base}/${year}/users/reenrol`);
-  await page.getByRole('heading', { name: 'Re-enrol returning children', level: 2 }).waitFor();
+  await page.getByRole('heading', { name: 'Who is coming back?' }).waitFor();
   await page.waitForLoadState('networkidle');
   const boxes = page.getByRole('checkbox');
   if ((await boxes.count()) === 0) {
@@ -235,7 +235,9 @@ async function reenrolment(page, year, label) {
     return;
   }
   await boxes.first().check();
-  await page.getByRole('heading', { name: /^Activities for all selected children/ }).waitFor();
+  await page.screenshot({ path: `${out}${label}-14-reenrol-children.png`, fullPage: true });
+  await page.getByRole('button', { name: /^Next \(1\)/ }).click();
+  await page.getByRole('heading', { name: 'Add activities?' }).waitFor();
   await page
     .getByRole('checkbox')
     .nth((await boxes.count()) - 1)

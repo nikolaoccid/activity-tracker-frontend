@@ -299,13 +299,11 @@
     "Finish": "Finish",
     "Finish without requests": "Finish without requests",
     "Re-enrol returning children": "Re-enrol returning children",
-    "Children enrolled in {{previous}} who are not yet enrolled in {{year}}. Their enrolment basis is copied from last year.": "Children enrolled in {{previous}} who are not yet enrolled in {{year}}. Their enrolment basis is copied from last year.",
     "Children": "Children",
     "Clear selection": "Clear selection",
     "Select all": "Select all",
     "Everyone from {{previous}} is already enrolled in {{year}}.": "Everyone from {{previous}} is already enrolled in {{year}}.",
     "There is no previous school year to re-enrol from.": "There is no previous school year to re-enrol from.",
-    "Activities for all selected children (optional)": "Activities for all selected children (optional)",
     "The children were enrolled on the academic year": "The children were enrolled on the academic year",
     "Not every child could be enrolled, check the list and try again": "Not every child could be enrolled, check the list and try again",
     "Enrol selected ({{count}})": "Enrol selected ({{count}})",
@@ -316,6 +314,11 @@
     "Tick every activity the child will attend. You can skip this and add activities later.": "Tick every activity the child will attend. You can skip this and add activities later.",
     "Enrolled": "Enrolled",
     "Withdrawn": "Withdrawn",
-    "Withdrawn from {{year}}": "Withdrawn from {{year}}"
+    "Withdrawn from {{year}}": "Withdrawn from {{year}}",
+    "Who is coming back?": "Who is coming back?",
+    "Add activities?": "Add activities?",
+    "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.": "Children enrolled in {{previous}} who are not yet enrolled in {{year}}.",
+    "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.": "Optional: every child you picked joins the activities you tick. Their enrolment basis is copied from last year.",
+    "Next ({{count}})": "Next ({{count}})"
   }
 }
