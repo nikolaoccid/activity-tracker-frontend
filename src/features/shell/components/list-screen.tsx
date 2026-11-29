@@ -20,10 +20,14 @@ const Actions = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  ${media.phone} {
+  ${media.wide} {
     flex-direction: column;
-    > * {
+    gap: 12px;
+    && > * {
+      box-sizing: border-box;
+      width: 100%;
       max-width: none;
+      min-height: 48px;
     }
   }
 `;

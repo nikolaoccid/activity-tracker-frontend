@@ -32,8 +32,15 @@ export const RowContainer = styled.div`
   flex-direction: row;
   justify-content: space-between;
 
+  /* Stacked toolbar: every control (filter, search, actions) is one full-width row of the same height. */
   ${media.wide} {
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
+    && > * {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: none;
+      min-height: 48px;
+    }
   }
 `;

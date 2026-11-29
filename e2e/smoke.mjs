@@ -170,6 +170,19 @@ async function walk(page, label) {
   await page.goto(`${base}/${year}/users`);
   await page.getByRole('table').waitFor();
   await shot(page, label, '04-users');
+  if (label === 'mobile') {
+    // stacked toolbar: filter, search and both buttons have the same width
+    const widths = await Promise.all(
+      [
+        page.locator('#user-select'),
+        page.getByPlaceholder('Search'),
+        page.getByRole('button', { name: 'Re-enrol returning children' }),
+        page.getByRole('button', { name: /^Add user/ }),
+      ].map(async (control) => Math.round((await control.boundingBox())?.width ?? 0)),
+    );
+    if (Math.max(...widths) - Math.min(...widths) > 1)
+      problem(`${label}/04-users`, `toolbar controls differ in width: ${widths.join(', ')}`);
+  }
   await page.getByRole('table').getByRole('link').first().click();
   await page.getByRole('heading', { name: /^Activities/ }).waitFor();
   await shot(page, label, '05-user-page');
