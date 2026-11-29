@@ -21,9 +21,12 @@ import { WizardFooter } from '../components/wizard/wizard-footer.tsx';
 import { useAllUsers, useEnrolledUsers } from '../hooks/use-enrolled-users.ts';
 import { useReenrol } from '../hooks/use-reenrol.ts';
 
+// Doubled selector: a global `input[type="search"] { box-sizing: content-box }` (specificity 0,1,1) would beat one class.
 const SearchInput = styled(Input)`
-  box-sizing: border-box;
-  width: 100%;
+  && {
+    box-sizing: border-box;
+    width: 100%;
+  }
 `;
 
 const toggled = <T,>(items: Set<T>, item: T) => {
