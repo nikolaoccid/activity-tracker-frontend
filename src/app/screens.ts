@@ -15,7 +15,12 @@ export const Dashboard = lazyScreen(() => import('../features/dashboard'), 'Dash
 export const Statistics = lazyScreen(() => import('../features/dashboard'), 'Statistics');
 export const Settings = lazyScreen(() => import('../features/settings'), 'Settings');
 export const SchoolYearsContainer = lazyScreen(() => import('../features/settings'), 'SchoolYearsContainer');
-export const UserListContainer = lazyScreen(() => import('../features/project-user'), 'UserListContainer');
+export const UserList = lazyScreen(() => import('../features/project-user'), 'UserList');
+export const UserPage = lazyScreen(() => import('../features/project-user'), 'UserPage');
+export const WizardDetailsStep = lazyScreen(() => import('../features/project-user'), 'WizardDetailsStep');
+export const WizardEnrollStep = lazyScreen(() => import('../features/project-user'), 'WizardEnrollStep');
+export const WizardActivitiesStep = lazyScreen(() => import('../features/project-user'), 'WizardActivitiesStep');
+export const WizardRequestsStep = lazyScreen(() => import('../features/project-user'), 'WizardRequestsStep');
 export const ProjectAssociateListViewWrapper = lazyScreen(
   () => import('../features/project-associate'),
   'ProjectAssociateListViewWrapper',

@@ -48,6 +48,17 @@ export const Button = styled.button<{ backgroundColor?: string }>`
   ${touchTarget}
 `;
 
+export const SecondaryButton = styled(Button)`
+  background: ${colors.white};
+  color: ${colors.navy950};
+  border: 1px solid ${colors.borderStrong};
+  box-shadow: none;
+  &:hover:not(:disabled) {
+    background: ${colors.blue50};
+    box-shadow: none;
+  }
+`;
+
 export const CenterContent = styled.div`
   display: flex;
   flex-direction: column;

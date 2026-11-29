@@ -142,25 +142,9 @@ async function walk(page, label) {
   await page.getByRole('table').waitFor();
   await shot(page, label, '04-users');
   await page.getByRole('table').getByRole('link').first().click();
-  await page.getByText('Activities', { exact: true }).waitFor();
-  await shot(page, label, '05-user-profile');
-  // switching to the last tab must not scroll the sheet or page sideways (the strip scrolls alone)
-  await page.getByRole('button', { name: "Guardian's details" }).click();
-  await page.waitForTimeout(600);
-  const shifted = await page.evaluate(() =>
-    [...document.querySelectorAll('*')]
-      .filter((el) => el.scrollLeft > 0 && !el.hasAttribute('data-tab-strip'))
-      .map(
-        (el) =>
-          `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 24)} left ${el.scrollLeft} (${el.scrollWidth}>${
-            el.clientWidth
-          })`,
-      ),
-  );
-  if (shifted.length) problem(`${label}/05-user-profile`, `switching tabs scrolled sideways: ${shifted.join('; ')}`);
-  await page.screenshot({ path: `${out}${label}-05b-guardian-tab.png` });
-  await page.getByRole('button', { name: 'Data about the academic year' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Edit', exact: true }).first().click();
+  await page.getByRole('heading', { name: /^Activities/ }).waitFor();
+  await shot(page, label, '05-user-page');
+  await page.getByRole('button', { name: 'Edit details' }).click();
   await page.getByRole('button', { name: 'Confirm' }).waitFor();
   await page.waitForTimeout(400);
   await page.screenshot({ path: `${out}${label}-05c-edit-user.png` });
@@ -187,55 +171,57 @@ async function walk(page, label) {
   return year;
 }
 
-// The attendance flow: enroll a user on an activity, see it in their profile and in the statistics.
-async function attendanceFlow(page, year) {
+// The enrolment wizard: a new child goes through all four steps; statistics must move and the page must show the result.
+async function enrolmentWizard(page, year, label) {
   const readTotal = async () => {
     await page.goto(`${base}/${year}/dashboard`);
     await page.getByText('Total activities').first().waitFor();
     return page.locator('body').innerText();
   };
   const before = await readTotal();
+  const step = (name) => page.screenshot({ path: `${out}${label}-12-wizard-${name}.png`, fullPage: true });
 
-  await page.goto(`${base}/${year}/users`);
-  await page.getByRole('table').waitFor();
-  const firstUser = page.getByRole('table').getByRole('link').first();
-  const userName = (await firstUser.innerText()).trim();
-  await firstUser.click();
-  await page.getByText('Activities', { exact: true }).waitFor();
+  await page.goto(`${base}/${year}/users/new`);
+  await page.getByRole('heading', { name: 'Who is the child?' }).waitFor();
+  await page.getByLabel('Guardian name').fill('Wizard');
+  await page.getByLabel('Guardian surname').fill('Guardian');
+  await page.getByLabel('Phone number').fill('091 000 0000');
+  await page.getByLabel(/personal identification number/).fill(String(Date.now()).slice(-11));
+  await page.getByLabel(/^Child.s name/).fill('Walkthrough');
+  await page.getByLabel(/^Child.s surname/).fill('Child');
+  await page.getByLabel('Gender').selectOption('female');
+  await page.getByLabel('Date of birth').fill('2015-05-05');
+  await page.getByLabel('Address').fill('Test street 1');
+  await page.getByLabel('City').fill('Split');
+  await step('1-details');
+  await page.getByRole('button', { name: 'Next' }).click();
 
-  // make sure the user is enrolled in the school year, then add an activity
-  const enroll = page.getByRole('button', { name: 'Enroll on the academic year' });
-  if (await enroll.isVisible().catch(() => false)) {
-    await enroll.click();
-    await page.getByLabel('User source system').selectOption({ index: 1 });
-    await page.getByLabel('Enrollment basis').selectOption({ index: 1 });
-    await page.getByRole('button', { name: 'Confirm' }).click();
-    await page.getByText('Activities', { exact: true }).waitFor();
-  }
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Enroll user on activity' });
-  await dialog.getByText('No available activities').or(dialog.getByRole('row').first()).waitFor();
-  const rowsBefore = await dialog.getByRole('row').count();
-  notes.push(`attendance: ${userName}, ${rowsBefore} activity rows offered`);
-  await page.screenshot({ path: `${out}desktop-12-enroll-on-activity.png` });
-  if (
-    rowsBefore > 0 &&
-    !(await page
-      .getByText('No available activities')
-      .isVisible()
-      .catch(() => false))
-  ) {
-    await dialog.getByRole('row').first().click();
-    await page.getByText('Successfully enrolled on the activity').waitFor();
-    await shotProfile(page);
-  }
+  await page.getByRole('heading', { name: 'Enrol on the school year' }).waitFor();
+  await page.getByLabel('User source system').selectOption({ index: 1 });
+  await page.getByLabel('Enrollment basis').selectOption({ index: 1 });
+  await step('2-enroll');
+  await page.getByRole('button', { name: 'Next' }).click();
+
+  await page.getByRole('heading', { name: 'Choose activities' }).waitFor();
+  await page.getByRole('checkbox').first().check();
+  await step('3-activities');
+  await page.getByRole('button', { name: /^Add 1 and continue/ }).click();
+
+  await page.getByRole('heading', { name: 'Equipment requests' }).waitFor();
+  await page.getByLabel('Title').fill('Football boots');
+  await page.getByLabel('Description').fill('Size 36');
+  await page.getByLabel('Price per unit').fill('45');
+  await page.getByLabel('Store').fill('Sport shop');
+  await page.getByRole('button', { name: 'Add request' }).click();
+  await page.getByText('Requests added').waitFor();
+  await step('4-requests');
+  await page.getByRole('button', { name: 'Finish' }).click();
+
+  await page.getByRole('heading', { name: 'Walkthrough Child' }).waitFor();
+  await page.getByText('Football boots').waitFor();
+  await page.screenshot({ path: `${out}${label}-13-user-page-after-wizard.png`, fullPage: true });
   const after = await readTotal();
-  notes.push(`statistics changed after enrolling: ${before !== after}`);
-}
-
-async function shotProfile(page) {
-  await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: `${out}desktop-13-profile-after-enroll.png`, fullPage: true });
+  notes.push(`statistics changed after the wizard: ${before !== after}`);
 }
 
 const browser = await chromium.launch();
@@ -243,7 +229,7 @@ try {
   const desktop = await newSession(browser, { width: 1440, height: 900 }, 'desktop');
   desktop.page.setDefaultTimeout(15000);
   const year = await walk(desktop.page, 'desktop');
-  await attendanceFlow(desktop.page, year);
+  await enrolmentWizard(desktop.page, year, 'desktop');
   await desktop.page.goto(`${base}/logout`);
   await desktop.page.waitForURL(`${base}/`);
   await desktop.page.goto(`${base}/${year}/users`);
@@ -251,7 +237,8 @@ try {
   await landingLink.waitFor().catch(() => problem('desktop', 'signed-out user was not sent back to the landing page'));
 
   const phone = await newSession(browser, { width: 390, height: 844 }, 'mobile');
-  await walk(phone.page, 'mobile');
+  const phoneYear = await walk(phone.page, 'mobile');
+  await enrolmentWizard(phone.page, phoneYear, 'mobile');
 } catch (error) {
   problem('run', String(error).split('\n').slice(0, 4).join(' '));
 } finally {

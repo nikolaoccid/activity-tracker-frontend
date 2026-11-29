@@ -12,7 +12,12 @@ import {
   SchoolYearsContainer,
   Settings,
   Statistics,
-  UserListContainer,
+  UserList,
+  UserPage,
+  WizardActivitiesStep,
+  WizardDetailsStep,
+  WizardEnrollStep,
+  WizardRequestsStep,
 } from './screens.ts';
 
 export interface AppRoute {
@@ -23,7 +28,6 @@ export interface AppRoute {
 /** Routes that render without a signed-in user. */
 export const publicPaths = ['/', '/login', '/logout'];
 
-const userList = <UserListContainer />;
 const associateList = <ProjectAssociateListViewWrapper />;
 const categories = <CategoriesContainer />;
 const schoolYears = <SchoolYearsContainer />;
@@ -42,19 +46,20 @@ export const appRoutes: AppRoute[] = [
   { path: '/:startYear/statistics', element: <Statistics /> },
   { path: '/:startYear/settings', element: <Settings /> },
 
-  // Users: one list screen, flyouts are chosen from the URL.
+  // Users: the list, the enrolment wizard (one URL per step), and one page per child. Edit sheets open over the page.
+  { path: `${user}/`, element: <UserList /> },
+  { path: `${user}/new`, element: <WizardDetailsStep /> },
+  { path: `${user}/:userId/enroll`, element: <WizardEnrollStep /> },
+  { path: `${user}/:userId/activities/new`, element: <WizardActivitiesStep /> },
+  { path: `${user}/:userId/requests/new`, element: <WizardRequestsStep /> },
   ...[
-    '',
-    '/new',
-    '/:userId/edit',
     '/:userId',
-    '/:userId/enroll',
-    '/:userId/activities/new',
-    '/:userId/activities/:activityId/edit',
+    '/:userId/edit',
     '/:userId/activities/:activityId',
+    '/:userId/activities/:activityId/edit',
     '/:userId/activities/:activityId/request/:requestId/edit',
     '/:userId/activities/:activityId/request/new',
-  ].map((suffix) => ({ path: `${user}${suffix || '/'}`, element: userList })),
+  ].map((suffix) => ({ path: `${user}${suffix}`, element: <UserPage /> })),
 
   ...[
     '',
