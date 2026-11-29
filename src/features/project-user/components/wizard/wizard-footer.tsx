@@ -9,7 +9,7 @@ const Bar = styled.div`
   z-index: 5;
   display: flex;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: auto;
   padding: 10px 0;
   box-shadow: 0 -8px 14px -10px rgba(16, 24, 40, 0.3);
   background: ${colors.pageBg};

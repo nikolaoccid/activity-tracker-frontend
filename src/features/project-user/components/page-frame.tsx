@@ -2,9 +2,10 @@ import styled from '@emotion/styled';
 import { ReactNode } from 'react';
 
 import { media } from '../../../shared/ui/theme.ts';
-import { ContentContainer, DashboardContainer, DashboardHeader, Navigation } from '../../shell';
+import { ContentContainer, DashboardContainer, DashboardHeader, MOBILE_BAR_HEIGHT, Navigation } from '../../shell';
 
-const PageBody = styled.div`
+/** `filled`: at least one screen tall, so the step buttons of a short step still sit at the bottom edge. */
+const PageBody = styled.div<{ filled: boolean }>`
   box-sizing: border-box;
   width: 100%;
   max-width: 800px;
@@ -13,8 +14,13 @@ const PageBody = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+  ${({ filled }) => filled && 'min-height: calc(100vh - var(--root-pad)); min-height: calc(100dvh - var(--root-pad));'}
   ${media.phone} {
     padding: 20px 16px 32px;
+  }
+  ${media.compactNav} {
+    ${({ filled }) =>
+      filled && `min-height: calc(100dvh - var(--root-pad) - ${MOBILE_BAR_HEIGHT}px - env(safe-area-inset-top));`}
   }
 `;
 
@@ -34,7 +40,7 @@ export function PageFrame({
       <Navigation />
       <ContentContainer>
         {!bare && <DashboardHeader text={headerText} />}
-        <PageBody>{children}</PageBody>
+        <PageBody filled={bare}>{children}</PageBody>
       </ContentContainer>
     </DashboardContainer>
   );
