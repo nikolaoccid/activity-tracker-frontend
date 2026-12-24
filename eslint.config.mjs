@@ -7,6 +7,10 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const shared = { element: { type: 'shared' } };
+const appOrShared = { element: { type: ['app', 'shared'] } };
+const featureEntryPoint = { element: { type: 'feature', fileInternalPath: 'index.ts' } };
+
 export default tseslint.config(
   { ignores: ['dist', 'node_modules', 'src/shared/api/codegen'] },
   eslint.configs.recommended,
@@ -23,10 +27,10 @@ export default tseslint.config(
     },
     settings: {
       'boundaries/elements': [
-        { type: 'app', pattern: 'src/app', mode: 'folder' },
-        { type: 'feature', pattern: 'src/features/*', mode: 'folder', capture: ['feature'] },
-        { type: 'shared', pattern: 'src/shared', mode: 'folder' },
-        { type: 'test-support', pattern: 'src/test', mode: 'folder' },
+        { type: 'app', pattern: 'src/app' },
+        { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
+        { type: 'shared', pattern: 'src/shared' },
+        { type: 'test-support', pattern: 'src/test' },
       ],
       'boundaries/ignore': ['**/*.test.ts', '**/*.test.tsx', 'src/architecture.test.ts'],
     },
@@ -43,25 +47,15 @@ export default tseslint.config(
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
       // app -> features -> shared; features see each other only through index.ts (also covered by architecture.test.ts)
-      'boundaries/element-types': [
+      'boundaries/dependencies': [
         'error',
         {
           default: 'disallow',
-          rules: [
-            { from: 'app', allow: ['app', 'feature', 'shared'] },
-            { from: 'feature', allow: ['feature', 'shared'] },
-            { from: 'shared', allow: ['shared'] },
-            { from: 'test-support', allow: ['shared'] },
-          ],
-        },
-      ],
-      'boundaries/entry-point': [
-        'error',
-        {
-          default: 'disallow',
-          rules: [
-            { target: ['feature'], allow: 'index.ts' },
-            { target: ['app', 'shared'], allow: '**' },
+          policies: [
+            { from: { element: { type: 'app' } }, allow: { to: [appOrShared, featureEntryPoint] } },
+            { from: { element: { type: 'feature' } }, allow: { to: [shared, featureEntryPoint] } },
+            { from: { element: { type: 'shared' } }, allow: { to: shared } },
+            { from: { element: { type: 'test-support' } }, allow: { to: shared } },
           ],
         },
       ],
