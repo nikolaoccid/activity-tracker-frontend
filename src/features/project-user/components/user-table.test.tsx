@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -63,12 +63,12 @@ describe('UsersTable', () => {
   it('links the child name to the user profile of the selected school year', async () => {
     renderTable();
     await userEvent.click(await screen.findByRole('link', { name: 'Ana Horvat' }));
-    expect(screen.getByTestId('location')).toHaveTextContent('/2025/users/5');
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/2025/users/5'));
   });
 
   it('opens the edit form from the labelled edit button', async () => {
     renderTable();
     await userEvent.click(await screen.findByRole('button', { name: 'Edit' }));
-    expect(screen.getByTestId('location')).toHaveTextContent('/2025/users/5/edit');
+    await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/2025/users/5/edit'));
   });
 });

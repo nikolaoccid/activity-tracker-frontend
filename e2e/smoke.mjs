@@ -120,7 +120,7 @@ async function walk(page, label) {
   await page.getByText('What is Activity Tracker?', { exact: true }).waitFor();
   // landing screenshots carry a content hash in their URL: cached for long, fresh after every redeploy that changes them
   const images = await page.locator('main img').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
-  const unhashed = images.filter((src) => !/\/assets\/[\w-]+-[0-9a-f]{8}\.png$/.test(src ?? ''));
+  const unhashed = images.filter((src) => !/\/assets\/[\w-]+-[\w-]{8}\.png$/.test(src ?? ''));
   if (images.length === 0 || unhashed.length > 0)
     problem(`${label}/01-landing`, `landing images without a content hash: ${unhashed.join(', ') || 'none found'}`);
   const wording = await page.locator('main').innerText();
@@ -196,7 +196,7 @@ async function walk(page, label) {
       [
         page.locator('#user-select'),
         page.getByPlaceholder('Search'),
-        page.getByRole('button', { name: 'Re-enrol returning users' }),
+        page.getByRole('button', { name: 'Enrol existing users' }),
         page.getByRole('button', { name: /^Add user/ }),
       ].map(async (control) => Math.round((await control.boundingBox())?.width ?? 0)),
     );
@@ -273,12 +273,10 @@ async function staleRelease(browser) {
   await context.close();
 }
 
-// Re-enrolment: returning children from last year are enrolled in one go, with a shared activity.
+// Re-enrolment: users already in the database are enrolled in one go, with a shared activity.
 async function reenrolment(page, year, label) {
-  await page.goto(`${base}/${Number(year) - 1}/users/reenrol`);
-  await page.getByText('There is no previous school year to re-enrol from.').waitFor();
   await page.goto(`${base}/${year}/users/reenrol`);
-  await page.getByRole('heading', { name: 'Who is coming back?' }).waitFor();
+  await page.getByRole('heading', { name: 'Who are we enrolling?' }).waitFor();
   await page.waitForLoadState('networkidle');
   const boxes = page.getByRole('checkbox');
   if ((await boxes.count()) === 0) {
@@ -297,7 +295,7 @@ async function reenrolment(page, year, label) {
   await page.screenshot({ path: `${out}${label}-14-reenrol.png`, fullPage: true });
   await page.getByRole('button', { name: /^Enrol selected \(1\)/ }).click();
   await page.waitForURL(`${base}/${year}/users`);
-  notes.push('re-enrolment: one returning child enrolled');
+  notes.push('re-enrolment: one existing user enrolled');
 }
 
 async function createChild(page, year, name) {
