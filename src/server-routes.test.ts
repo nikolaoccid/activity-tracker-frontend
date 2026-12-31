@@ -6,7 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { appRoutes } from './app/routes.tsx';
 
 const nginxConf = readFileSync(join(process.cwd(), 'nginx.conf'), 'utf8');
-const appScreens = new RegExp(nginxConf.match(/location ~ (\^\/\(login\S+) \{/)?.[1] ?? 'app screen location is missing');
+const securityHeaders = readFileSync(join(process.cwd(), 'security-headers.conf'), 'utf8');
+const appScreens = new RegExp(
+  nginxConf.match(/location ~ (\^\/\(login\S+) \{/)?.[1] ?? 'app screen location is missing',
+);
 const asVisited = (path: string) => path.replace(':startYear', '2025').replace(/:\w+/g, '3f2a9c1e-7b');
 
 describe('paths nginx answers with the app', () => {
@@ -20,6 +23,22 @@ describe('paths nginx answers with the app', () => {
   it('leaves unknown addresses to the 404 answer', () => {
     for (const path of ['/nope', '/.env', '/wp-login.php', '/2025/nope', '/login.php', '/2025']) {
       expect(appScreens.test(path), path).toBe(false);
+    }
+  });
+
+  it('sends the security headers from every location that sets headers of its own', () => {
+    const locations = nginxConf.split(/\n  location /).slice(1);
+    const withoutThem = locations.filter(
+      (block) => block.includes('add_header') && !block.includes('include /etc/nginx/security-headers.conf;'),
+    );
+    expect(withoutThem.map((block) => block.split('\n')[0])).toEqual([]);
+    for (const header of [
+      'Strict-Transport-Security',
+      'X-Content-Type-Options',
+      'X-Frame-Options',
+      'Content-Security-Policy',
+    ]) {
+      expect(securityHeaders).toContain(`add_header ${header} `);
     }
   });
 
