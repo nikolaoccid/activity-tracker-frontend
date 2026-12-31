@@ -27,7 +27,7 @@ describe('paths nginx answers with the app', () => {
   });
 
   it('sends the security headers from every location that sets headers of its own', () => {
-    const locations = nginxConf.split(/\n  location /).slice(1);
+    const locations = nginxConf.split(/\n {2}location /).slice(1);
     const withoutThem = locations.filter(
       (block) => block.includes('add_header') && !block.includes('include /etc/nginx/security-headers.conf;'),
     );
